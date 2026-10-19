@@ -1,0 +1,14 @@
+{
+  "name": "رحّال",
+  "short_name": "رحّال",
+  "description": "منصة لتنسيق الرحلات المشتركة بين المدن السورية.",
+  "lang": "ar",
+  "dir": "rtl",
+  "start_url": "/",
+  "display": "browser",
+  "background_color": "#F8F3E9",
+  "theme_color": "#E6672E",
+  "icons": [
+    {"src": "/images/brand/rahal-mark.png", "sizes": "512x512", "type": "image/png"}
+  ]
+}
