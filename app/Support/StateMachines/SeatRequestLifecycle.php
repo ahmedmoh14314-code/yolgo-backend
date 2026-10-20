@@ -23,7 +23,7 @@ use App\Models\SeatRequest;
  *
  * Creation (`pending` + slot acquisition) is NOT a transition (no from-state)
  * and stays in SeatRequestService. Audit logging stays in the service, AFTER
- * the surrounding commit (see `rakeb-trust-flows`); this class only guards +
+ * the surrounding commit (see `trust-flows` notes); this class only guards +
  * writes.
  */
 final class SeatRequestLifecycle

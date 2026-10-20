@@ -20,7 +20,7 @@ use Tests\TestCase;
 
 final class BookingConcurrencyTest extends TestCase
 {
-    private string $databaseName = 'rahal_booking_concurrency_test';
+    private string $databaseName = 'yolgo_booking_concurrency_test';
 
     protected function setUp(): void
     {

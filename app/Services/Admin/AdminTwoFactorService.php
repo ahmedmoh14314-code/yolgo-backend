@@ -20,7 +20,7 @@ use PragmaRX\Google2FA\Google2FA;
  */
 final class AdminTwoFactorService
 {
-    private const ISSUER = 'Rakeb Admin';
+    private const ISSUER = 'Yolgo Admin';
 
     public function __construct(
         private readonly Google2FA $google2fa,

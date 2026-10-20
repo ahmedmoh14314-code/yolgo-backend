@@ -12,7 +12,7 @@ use Tests\TestCase;
 
 final class AtomicIdempotencyConcurrencyTest extends TestCase
 {
-    private string $databaseName = 'rahal_idempotency_test';
+    private string $databaseName = 'yolgo_idempotency_test';
 
     protected function setUp(): void
     {

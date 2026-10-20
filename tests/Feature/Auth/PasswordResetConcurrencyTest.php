@@ -15,7 +15,7 @@ use Tests\TestCase;
 
 final class PasswordResetConcurrencyTest extends TestCase
 {
-    private string $databaseName = 'rahal_password_reset_concurrency_test';
+    private string $databaseName = 'yolgo_password_reset_concurrency_test';
 
     protected function setUp(): void
     {

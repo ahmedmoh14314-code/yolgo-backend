@@ -8,7 +8,7 @@ and tracked separately.
 
 ## What changed & why
 
-### Backend (`carpooling-syria-backend`)
+### Backend (`yolgo-backend`)
 
 1. **OTP production safety**
    - `config/otp.php`: default `OTP_DRIVER` changed from `log` → `null`. A
@@ -44,7 +44,7 @@ and tracked separately.
    - `otp_too_many_attempts` is unchanged (reachable only with an existing code
      after 5 attempts + rate-limited by the `auth` limiter — not a cheap probe).
 
-### Mobile (`carpooling-syria-mobile`)
+### Mobile (`yolgo-mobile`)
 
 5. **PII / sensitive-body logging removed**
    - `src/auth/AuthContext.tsx`: removed the `[DBG auth.register]` instrumentation

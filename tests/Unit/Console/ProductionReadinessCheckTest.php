@@ -11,10 +11,10 @@ beforeEach(function (): void {
 
     file_put_contents($this->firebaseCredentials, json_encode([
         'type' => 'service_account',
-        'project_id' => 'rahal-test',
+        'project_id' => 'yolgo-test',
         'private_key_id' => 'test-key-id',
         'private_key' => $privateKeyPem,
-        'client_email' => 'firebase-adminsdk@rahal-test.iam.gserviceaccount.com',
+        'client_email' => 'firebase-adminsdk@yolgo-test.iam.gserviceaccount.com',
     ], JSON_THROW_ON_ERROR));
 
     Config::set([

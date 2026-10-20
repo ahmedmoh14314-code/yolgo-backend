@@ -17,8 +17,8 @@ use Illuminate\Support\Facades\Validator;
  * use, or the command prompts for any that are missing.
  *
  *   php artisan admin:create
- *   php artisan admin:create --first=Ahmed --last=Rahal \
- *       --email=admin@rakeb.app --password=secret123 --role=super_admin
+ *   php artisan admin:create --first=Ada --last=Admin \
+ *       --email=admin@yolgo.test --password=secret123 --role=super_admin
  */
 final class CreateAdminUser extends Command
 {

@@ -9,7 +9,7 @@ use Illuminate\Support\Facades\Schema;
 /**
  * Audit trail for trust-relevant events (the table the interim
  * `Log::info('trust.transition.*')` lines graduate into — see
- * rakeb-trust-flows and laravel-api.md §19).
+ * trust-flows notes and laravel-api.md §19).
  *
  * Additive and reversible. Rows are immutable: only `created_at`, no
  * `updated_at`. `from_state` / `to_state` are intentionally NOT added here —
@@ -34,7 +34,7 @@ return new class extends Migration
             $table->string('action');
 
             // Everything else the interim log carried (counts, post-state,
-            // cancelled_by, etc.) — no PII (see rakeb-trust-flows).
+            // cancelled_by, etc.) — no PII (see trust-flows notes).
             $table->json('metadata')->nullable();
 
             $table->timestamp('created_at')->nullable();

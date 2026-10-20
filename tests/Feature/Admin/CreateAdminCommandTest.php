@@ -8,13 +8,13 @@ use Illuminate\Support\Facades\Hash;
 it('creates a super_admin via admin:create with a hashed password', function () {
     $this->artisan('admin:create', [
         '--first' => 'Ahmed',
-        '--last' => 'Rahal',
-        '--email' => 'admin@rakeb.app',
+        '--last' => 'Admin',
+        '--email' => 'admin@yolgo.test',
         '--password' => 'secret12345',
         '--role' => 'super_admin',
     ])->assertSuccessful();
 
-    $admin = AdminUser::where('email', 'admin@rakeb.app')->firstOrFail();
+    $admin = AdminUser::where('email', 'admin@yolgo.test')->firstOrFail();
 
     expect($admin->role)->toBe('super_admin')
         ->and($admin->is_active)->toBeTrue()
@@ -26,45 +26,45 @@ it('defaults to super_admin when no role is given', function () {
     $this->artisan('admin:create', [
         '--first' => 'A',
         '--last' => 'B',
-        '--email' => 'first@rakeb.app',
+        '--email' => 'first@yolgo.test',
         '--password' => 'secret12345',
     ])->assertSuccessful();
 
-    expect(AdminUser::where('email', 'first@rakeb.app')->firstOrFail()->role)
+    expect(AdminUser::where('email', 'first@yolgo.test')->firstOrFail()->role)
         ->toBe('super_admin');
 });
 
 it('rejects a duplicate admin email', function () {
-    AdminUser::factory()->create(['email' => 'dupe@rakeb.app']);
+    AdminUser::factory()->create(['email' => 'dupe@yolgo.test']);
 
     $this->artisan('admin:create', [
         '--first' => 'A',
         '--last' => 'B',
-        '--email' => 'dupe@rakeb.app',
+        '--email' => 'dupe@yolgo.test',
         '--password' => 'secret12345',
         '--role' => 'moderator',
     ])->assertFailed();
 
-    expect(AdminUser::where('email', 'dupe@rakeb.app')->count())->toBe(1);
+    expect(AdminUser::where('email', 'dupe@yolgo.test')->count())->toBe(1);
 });
 
 it('rejects an invalid role', function () {
     $this->artisan('admin:create', [
         '--first' => 'A',
         '--last' => 'B',
-        '--email' => 'x@rakeb.app',
+        '--email' => 'x@yolgo.test',
         '--password' => 'secret12345',
         '--role' => 'wizard',
     ])->assertFailed();
 
-    expect(AdminUser::where('email', 'x@rakeb.app')->exists())->toBeFalse();
+    expect(AdminUser::where('email', 'x@yolgo.test')->exists())->toBeFalse();
 });
 
 it('rejects a too-short password', function () {
     $this->artisan('admin:create', [
         '--first' => 'A',
         '--last' => 'B',
-        '--email' => 'short@rakeb.app',
+        '--email' => 'short@yolgo.test',
         '--password' => 'short',
         '--role' => 'moderator',
     ])->assertFailed();

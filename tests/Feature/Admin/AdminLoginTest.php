@@ -8,12 +8,12 @@ use Laravel\Sanctum\PersonalAccessToken;
 
 it('logs in a valid admin and returns token + expiry + admin', function () {
     $admin = AdminUser::factory()->create([
-        'email' => 'a@rakeb.app',
+        'email' => 'a@yolgo.test',
         'password' => 'secret12345',
     ]);
 
     $res = $this->postJson('/v1/admin/auth/login', [
-        'email' => 'a@rakeb.app',
+        'email' => 'a@yolgo.test',
         'password' => 'secret12345',
     ]);
 
@@ -34,18 +34,18 @@ it('logs in a valid admin and returns token + expiry + admin', function () {
 });
 
 it('rejects a wrong password with a generic 401', function () {
-    AdminUser::factory()->create(['email' => 'a@rakeb.app', 'password' => 'secret12345']);
+    AdminUser::factory()->create(['email' => 'a@yolgo.test', 'password' => 'secret12345']);
 
-    $this->postJson('/v1/admin/auth/login', ['email' => 'a@rakeb.app', 'password' => 'WRONGpassword'])
+    $this->postJson('/v1/admin/auth/login', ['email' => 'a@yolgo.test', 'password' => 'WRONGpassword'])
         ->assertUnauthorized()
         ->assertJsonPath('error.code', 'unauthenticated');
 });
 
 it('returns an identical response for an unknown email (no enumeration)', function () {
-    AdminUser::factory()->create(['email' => 'a@rakeb.app', 'password' => 'secret12345']);
+    AdminUser::factory()->create(['email' => 'a@yolgo.test', 'password' => 'secret12345']);
 
-    $unknown = $this->postJson('/v1/admin/auth/login', ['email' => 'nobody@rakeb.app', 'password' => 'whatever123']);
-    $wrong = $this->postJson('/v1/admin/auth/login', ['email' => 'a@rakeb.app', 'password' => 'WRONGpassword']);
+    $unknown = $this->postJson('/v1/admin/auth/login', ['email' => 'nobody@yolgo.test', 'password' => 'whatever123']);
+    $wrong = $this->postJson('/v1/admin/auth/login', ['email' => 'a@yolgo.test', 'password' => 'WRONGpassword']);
 
     $unknown->assertUnauthorized();
     $wrong->assertUnauthorized();
@@ -53,28 +53,28 @@ it('returns an identical response for an unknown email (no enumeration)', functi
 });
 
 it('rejects a disabled admin with 403 account_disabled — only after valid creds', function () {
-    AdminUser::factory()->inactive()->create(['email' => 'off@rakeb.app', 'password' => 'secret12345']);
+    AdminUser::factory()->inactive()->create(['email' => 'off@yolgo.test', 'password' => 'secret12345']);
 
-    $this->postJson('/v1/admin/auth/login', ['email' => 'off@rakeb.app', 'password' => 'secret12345'])
+    $this->postJson('/v1/admin/auth/login', ['email' => 'off@yolgo.test', 'password' => 'secret12345'])
         ->assertForbidden()
         ->assertJsonPath('error.code', 'account_disabled');
 });
 
 it('does not reveal disabled status when the password is also wrong', function () {
-    AdminUser::factory()->inactive()->create(['email' => 'off@rakeb.app', 'password' => 'secret12345']);
+    AdminUser::factory()->inactive()->create(['email' => 'off@yolgo.test', 'password' => 'secret12345']);
 
     // Wrong password on a disabled account → generic 401, never account_disabled.
-    $this->postJson('/v1/admin/auth/login', ['email' => 'off@rakeb.app', 'password' => 'WRONG'])
+    $this->postJson('/v1/admin/auth/login', ['email' => 'off@yolgo.test', 'password' => 'WRONG'])
         ->assertUnauthorized()
         ->assertJsonPath('error.code', 'unauthenticated');
 });
 
 it('enforces single-session: a new login revokes the previous token', function () {
-    $admin = AdminUser::factory()->create(['email' => 'a@rakeb.app', 'password' => 'secret12345']);
+    $admin = AdminUser::factory()->create(['email' => 'a@yolgo.test', 'password' => 'secret12345']);
 
-    $first = $this->postJson('/v1/admin/auth/login', ['email' => 'a@rakeb.app', 'password' => 'secret12345'])
+    $first = $this->postJson('/v1/admin/auth/login', ['email' => 'a@yolgo.test', 'password' => 'secret12345'])
         ->json('data.token');
-    $second = $this->postJson('/v1/admin/auth/login', ['email' => 'a@rakeb.app', 'password' => 'secret12345'])
+    $second = $this->postJson('/v1/admin/auth/login', ['email' => 'a@yolgo.test', 'password' => 'secret12345'])
         ->json('data.token');
 
     // Assert revocation at the DB level (the auth guard caches the resolved
@@ -90,19 +90,19 @@ it('enforces single-session: a new login revokes the previous token', function (
 });
 
 it('does not let a mobile User log into the admin panel', function () {
-    User::factory()->create(['email' => 'rider@rakeb.app', 'password' => 'secret12345']);
+    User::factory()->create(['email' => 'rider@yolgo.test', 'password' => 'secret12345']);
 
-    $this->postJson('/v1/admin/auth/login', ['email' => 'rider@rakeb.app', 'password' => 'secret12345'])
+    $this->postJson('/v1/admin/auth/login', ['email' => 'rider@yolgo.test', 'password' => 'secret12345'])
         ->assertUnauthorized();
 });
 
 it('throttles admin login via the admin-auth limiter', function () {
-    AdminUser::factory()->create(['email' => 'a@rakeb.app', 'password' => 'secret12345']);
+    AdminUser::factory()->create(['email' => 'a@yolgo.test', 'password' => 'secret12345']);
 
     for ($i = 0; $i < 5; $i++) {
-        $this->postJson('/v1/admin/auth/login', ['email' => 'a@rakeb.app', 'password' => 'WRONG']);
+        $this->postJson('/v1/admin/auth/login', ['email' => 'a@yolgo.test', 'password' => 'WRONG']);
     }
 
-    $this->postJson('/v1/admin/auth/login', ['email' => 'a@rakeb.app', 'password' => 'WRONG'])
+    $this->postJson('/v1/admin/auth/login', ['email' => 'a@yolgo.test', 'password' => 'WRONG'])
         ->assertStatus(429);
 });
