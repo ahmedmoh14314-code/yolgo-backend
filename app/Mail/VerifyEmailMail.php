@@ -22,7 +22,7 @@ final class VerifyEmailMail extends Mailable
         // "Laravel". The address stays config-driven — deliverability
         // (SPF/DKIM alignment) is the server's concern.
         return new Envelope(
-            from: new Address((string) config('mail.from.address'), 'رحّال'),
+            from: new Address((string) config('mail.from.address'), (string) config('mail.from.name')),
             subject: 'تأكيد البريد الإلكتروني - رحّال',
         );
     }

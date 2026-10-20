@@ -6,7 +6,7 @@
 @section('content')
 <section class="error-page">
     <div class="container narrow">
-        <img src="/images/brand/rahal-mark.png" alt="" width="72" height="72">
+        <img src="/images/brand/mark.png" alt="" width="72" height="72">
         <p class="error-code">404</p>
         <h1>الطريق غير موجود</h1>
         <p>قد يكون الرابط قديماً أو كُتب بطريقة غير صحيحة. يمكنك العودة إلى الصفحة الرئيسية أو مركز المساعدة.</p>

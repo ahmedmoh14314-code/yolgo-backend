@@ -10,7 +10,7 @@
 
 <section class="section compact-section">
     <div class="container support-highlights">
-        <article><x-icon name="mail" /><div><h2>البريد</h2><a class="ltr" href="mailto:{{ config('rahal.support_email') }}">{{ config('rahal.support_email') }}</a></div></article>
+        <article><x-icon name="mail" /><div><h2>البريد</h2><a class="ltr" href="mailto:{{ config('yolgo.support_email') }}">{{ config('yolgo.support_email') }}</a></div></article>
         <article><x-icon name="clock" /><div><h2>وقت الرد</h2><p>نهدف إلى الرد خلال يومي عمل.</p></div></article>
         <article><x-icon name="alert" /><div><h2>حالات الطوارئ</h2><p>اتصل بالجهات المحلية المختصة أولاً.</p></div></article>
     </div>

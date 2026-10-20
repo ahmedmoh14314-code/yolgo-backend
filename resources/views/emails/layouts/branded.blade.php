@@ -1,6 +1,6 @@
 @php
-    $siteUrl = rtrim(config('rahal.website_url'), '/');
-    $logoCid = $message->embed(public_path('images/brand/rahal-mark.png'));
+    $siteUrl = rtrim(config('yolgo.website_url'), '/');
+    $logoCid = $message->embed(public_path('images/brand/mark.png'));
 @endphp
 <!doctype html>
 <html lang="ar" dir="rtl">
@@ -56,7 +56,7 @@
                     </tr>
                     <tr>
                         <td class="footer-cell" align="center" style="padding: 24px 32px 0; color: #6f655f; font-size: 12px; line-height: 1.8;">
-                            <p style="margin: 0 0 8px;">للمساعدة: <a href="mailto:{{ config('rahal.support_email') }}" dir="ltr" style="color: #b94719; text-decoration: underline;">{{ config('rahal.support_email') }}</a></p>
+                            <p style="margin: 0 0 8px;">للمساعدة: <a href="mailto:{{ config('yolgo.support_email') }}" dir="ltr" style="color: #b94719; text-decoration: underline;">{{ config('yolgo.support_email') }}</a></p>
                             <p style="margin: 0 0 8px;">
                                 <a href="{{ $siteUrl }}/privacy" style="color: #6f655f;">سياسة الخصوصية</a>
                                 &nbsp;·&nbsp;

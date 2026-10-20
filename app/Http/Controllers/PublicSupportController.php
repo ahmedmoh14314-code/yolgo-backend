@@ -22,7 +22,7 @@ final class PublicSupportController extends Controller
             default => 'دعم فني',
         };
 
-        Mail::to(config('rahal.support_email'))->send(new PublicSupportMessage(
+        Mail::to(config('yolgo.support_email'))->send(new PublicSupportMessage(
             senderName: $validated['name'],
             senderEmail: $validated['email'],
             category: $category,

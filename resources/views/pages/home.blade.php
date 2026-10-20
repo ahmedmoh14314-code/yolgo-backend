@@ -87,7 +87,7 @@
 
 <section class="closing-cta" aria-labelledby="closing-title">
     <div class="container">
-        <img src="/images/brand/rahal-mark.png" alt="" width="72" height="72" loading="lazy">
+        <img src="/images/brand/mark.png" alt="" width="72" height="72" loading="lazy">
         <p class="eyebrow">الطريق يجمعنا</p>
         <h2 id="closing-title">رحلتك القادمة تبدأ بخطوة أبسط.</h2>
         <p>رحّال قادم قريباً إلى Google Play.</p>

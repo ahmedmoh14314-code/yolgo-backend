@@ -42,15 +42,15 @@ function expectBrandedMultipartEmail(Email $email): void
         ->toContain('lang="ar"')
         ->toContain('dir="rtl"')
         ->toContain('رحّال')
-        ->toContain('support.rehal@gmail.com')
+        ->toContain('support@yolgo.test')
         ->toContain('cid:')
         ->and($text)
         ->toBeString()
         ->toContain('رحّال')
-        ->toContain('support.rehal@gmail.com');
+        ->toContain('support@yolgo.test');
 
     $inlineLogo = collect($email->getAttachments())->first(
-        fn ($attachment) => $attachment->getFilename() === 'rahal-mark.png'
+        fn ($attachment) => $attachment->getFilename() === 'mark.png'
             && $attachment->getDisposition() === 'inline',
     );
 
@@ -60,8 +60,9 @@ function expectBrandedMultipartEmail(Email $email): void
 beforeEach(function () {
     config([
         'mail.default' => 'array',
-        'mail.from.address' => 'admin@malath.app',
-        'rahal.support_email' => 'support.rehal@gmail.com',
+        'mail.from.address' => 'admin@yolgo.test',
+        'mail.from.name' => 'Yolgo',
+        'yolgo.support_email' => 'support@yolgo.test',
     ]);
 });
 
@@ -94,11 +95,10 @@ it('renders the verification notification with an Arabic branded subject and an 
         ->and(new VerifyEmail)->not->toBeInstanceOf(ShouldQueue::class);
 });
 
-it('identifies every mailable as رحّال with the configured address, never the Laravel defaults', function () {
-    // mail.from.address is set to admin@malath.app in beforeEach — playing
-    // the role of a server-configured value. The display NAME must be رحّال
-    // by code regardless, and the address must follow the config (so a
-    // stale server MAIL_FROM_NAME can no longer label mail as "Laravel").
+it('identifies every mailable with the configured From name and address, never the Laravel defaults', function () {
+    // mail.from.address / mail.from.name are set in beforeEach — playing the
+    // role of server-configured values. Every mailable must follow them (so
+    // a stale server env can no longer label mail as "Laravel").
     $user = User::factory()->emailUnverified()->create();
 
     $emails = [
@@ -106,10 +106,10 @@ it('identifies every mailable as رحّال with the configured address, never t
         'reset' => captureEmail(
             fn () => Mail::to('rider@example.com')->send(new PasswordResetCodeMail('123456')),
         ),
-        'support' => captureEmail(fn () => Mail::to('support.rehal@gmail.com')->send(
+        'support' => captureEmail(fn () => Mail::to('support@yolgo.test')->send(
             new PublicSupportMessage('سارة', 'sara@example.com', 'دعم', 'موضوع', 'رسالة'),
         )),
-        'contact' => captureEmail(fn () => Mail::to('support.rehal@gmail.com')->send(
+        'contact' => captureEmail(fn () => Mail::to('support@yolgo.test')->send(
             new AuthenticatedContactMessage('سارة', 'sara@example.com', '+963900000000', 'موضوع', 'رسالة'),
         )),
     ];
@@ -117,8 +117,8 @@ it('identifies every mailable as رحّال with the configured address, never t
     foreach ($emails as $email) {
         $from = $email->getFrom()[0];
 
-        expect($from->getName())->toBe('رحّال')
-            ->and($from->getAddress())->toBe('admin@malath.app')
+        expect($from->getName())->toBe('Yolgo')
+            ->and($from->getAddress())->toBe('admin@yolgo.test')
             ->and($from->getAddress())->not->toBe('hello@example.com');
     }
 });
@@ -131,8 +131,8 @@ it('ships branded fallbacks in config/mail.php, not hello@example.com / Laravel'
     $source = file_get_contents(config_path('mail.php'));
 
     expect($source)
-        ->toContain("env('MAIL_FROM_ADDRESS', 'support.rehal@gmail.com')")
-        ->toContain("env('MAIL_FROM_NAME', 'رحّال')")
+        ->toContain("env('MAIL_FROM_ADDRESS', 'support@yolgo.example')")
+        ->toContain("env('MAIL_FROM_NAME', 'Yolgo')")
         ->not->toContain('hello@example.com');
 });
 
@@ -156,11 +156,11 @@ it('preserves public support recipient reply-to subject and content in branded m
         supportMessage: 'تفاصيل <مهمة> لطلب الدعم.',
     );
 
-    $email = captureEmail(fn () => Mail::to(config('rahal.support_email'))->send($mail));
+    $email = captureEmail(fn () => Mail::to(config('yolgo.support_email'))->send($mail));
 
     expectBrandedMultipartEmail($email);
     expect($email->getSubject())->toBe('موقع رحّال | دعم فني: مشكلة في الرحلة')
-        ->and($email->getTo()[0]->getAddress())->toBe('support.rehal@gmail.com')
+        ->and($email->getTo()[0]->getAddress())->toBe('support@yolgo.test')
         ->and($email->getReplyTo()[0]->getAddress())->toBe('sara@example.com')
         ->and($email->getHtmlBody())->toContain('تفاصيل &lt;مهمة&gt; لطلب الدعم.')
         ->and($email->getTextBody())->toContain('تفاصيل <مهمة> لطلب الدعم.')
@@ -183,7 +183,7 @@ it('preserves authenticated contact behavior while sending branded multipart mai
 
     expectBrandedMultipartEmail($email);
     expect($email->getSubject())->toBe('اتصل بنا: استفسار عن الرحلة')
-        ->and($email->getTo()[0]->getAddress())->toBe('admin@malath.app')
+        ->and($email->getTo()[0]->getAddress())->toBe('admin@yolgo.test')
         ->and($email->getReplyTo())->toBe([])
         ->and($email->getHtmlBody())->toContain('سارة أحمد')
         ->toContain('sara@example.com')
