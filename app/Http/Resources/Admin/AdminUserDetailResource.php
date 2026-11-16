@@ -8,6 +8,7 @@ use App\Models\SeatRequest;
 use App\Models\Trip;
 use App\Models\User;
 use App\Models\Vehicle;
+use App\Support\Geo\TurkeyProvinces;
 use Illuminate\Http\Request;
 use Illuminate\Http\Resources\Json\JsonResource;
 
@@ -54,8 +55,10 @@ final class AdminUserDetailResource extends JsonResource
                 ->map(fn (Trip $trip): array => [
                     'id' => $trip->id,
                     'origin_city' => $trip->origin_city,
+                    'origin_city_name' => TurkeyProvinces::name($trip->origin_city),
                     'origin_area' => $trip->origin_area,
                     'destination_city' => $trip->destination_city,
+                    'destination_city_name' => TurkeyProvinces::name($trip->destination_city),
                     'destination_area' => $trip->destination_area,
                     'status' => $trip->status,
                     'departure_at' => $trip->departure_at?->toIso8601String(),
@@ -72,7 +75,9 @@ final class AdminUserDetailResource extends JsonResource
                     'trip' => $booking->trip === null ? null : [
                         'id' => $booking->trip->id,
                         'origin_city' => $booking->trip->origin_city,
+                        'origin_city_name' => TurkeyProvinces::name($booking->trip->origin_city),
                         'destination_city' => $booking->trip->destination_city,
+                        'destination_city_name' => TurkeyProvinces::name($booking->trip->destination_city),
                         'status' => $booking->trip->status,
                     ],
                 ])

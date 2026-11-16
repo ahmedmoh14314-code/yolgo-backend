@@ -13,9 +13,9 @@ use Illuminate\Support\Carbon;
 
 /**
  * Seeds a realistic, testable dataset:
- *   - 2 published mixed trips (Ahmad, Mohammad) with pending + accepted requests
- *   - 2 published women-only trips (Fatima) — only Sara / Layla can book
- *   - 1 full trip (to test the "ممتلئة" state)
+ *   - 2 published mixed trips (Mehmet, Ahmet) with pending + accepted requests
+ *   - 2 published women-only trips (Ayşe) — only Elif / Zeynep can book
+ *   - 1 full trip (to test the "Full" state)
  *   - 1 in_progress trip (to test start → complete)
  *   - 1 completed trip (to test the archived state + ratings later)
  *   - 1 cancelled trip (to test cancellation-side messaging)
@@ -46,15 +46,15 @@ final class DemoTripsSeeder extends Seeder
     private function loadDemoUsers(): bool
     {
         $emails = [
-            'ahmad' => 'ahmad.driver@demo.test',
-            'mohammad' => 'mohammad.driver@demo.test',
-            'fatima' => 'fatima.driver@demo.test',
-            'hasan' => 'hasan.rider@demo.test',
-            'omar' => 'omar.rider@demo.test',
-            'khaled' => 'khaled.rider@demo.test',
-            'abdulrahman' => 'abdulrahman.rider@demo.test',
-            'sara' => 'sara.rider@demo.test',
-            'layla' => 'layla.rider@demo.test',
+            'mehmet' => 'mehmet.driver@demo.test',
+            'ahmet' => 'ahmet.driver@demo.test',
+            'ayse' => 'ayse.driver@demo.test',
+            'emre' => 'emre.rider@demo.test',
+            'can' => 'can.rider@demo.test',
+            'burak' => 'burak.rider@demo.test',
+            'murat' => 'murat.rider@demo.test',
+            'elif' => 'elif.rider@demo.test',
+            'zeynep' => 'zeynep.rider@demo.test',
         ];
 
         foreach ($emails as $key => $email) {
@@ -76,24 +76,24 @@ final class DemoTripsSeeder extends Seeder
     {
         $trips = [
             // --- Published mixed trips ---
-            ['ahmad',    'دمشق', 'المزة',      'حلب',   'الحمدانية',   '+3 hours',         4, 65000, false, ['ac', 'music_allowed'],             Trip::STATUS_PUBLISHED, 'رحلة مريحة، وصول قبل المساء إن شاء الله.'],
-            ['mohammad', 'حلب',  'الجميلية',   'دمشق',  'أبو رمانة',   '+1 day 8 hours',   3, 70000, false, ['ac', 'luggage_large'],             Trip::STATUS_PUBLISHED, null],
+            ['mehmet', 'istanbul', 'Kadıköy',   'ankara',   'Kızılay',     '+3 hours',         4, 550, false, ['ac', 'music_allowed'], Trip::STATUS_PUBLISHED, 'Comfortable ride, arriving before evening.'],
+            ['ahmet',  'ankara',   'Çankaya',   'istanbul', 'Beşiktaş',    '+1 day 8 hours',   3, 600, false, ['ac', 'luggage_large'], Trip::STATUS_PUBLISHED, null],
 
-            // --- Published women-only trips (Fatima) ---
-            ['fatima',   'دمشق', 'الميدان',    'حمص',   'كرم الزيتون', '+1 day 15 hours',  3, 45000, true,  ['ac', 'women_only'],                Trip::STATUS_PUBLISHED, 'رحلة للنساء فقط.'],
-            ['fatima',   'دمشق', 'المالكي',    'اللاذقية', 'الأمريكان', '+2 days 12 hours', 3, 55000, true,  ['ac', 'women_only'],               Trip::STATUS_PUBLISHED, 'رحلة للنساء فقط — انطلاق صباحاً.'],
+            // --- Published women-only trips (Ayşe) ---
+            ['ayse',   'istanbul', 'Üsküdar',   'bursa',    'Nilüfer',     '+1 day 15 hours',  3, 350, true,  ['ac', 'women_only'], Trip::STATUS_PUBLISHED, 'Women-only trip.'],
+            ['ayse',   'istanbul', 'Şişli',     'izmir',    'Alsancak',    '+2 days 12 hours', 3, 450, true,  ['ac', 'women_only'], Trip::STATUS_PUBLISHED, 'Women-only trip — morning departure.'],
 
             // --- Full trip (0 seats left) ---
-            ['ahmad',    'دمشق', 'كفرسوسة',    'حلب',   'السبيل',      '+1 day 9 hours',   0, 65000, false, ['ac'],                              Trip::STATUS_FULL, 'ممتلئة — الحجز مغلق.'],
+            ['mehmet', 'istanbul', 'Bakırköy',  'ankara',   'Yenimahalle', '+1 day 9 hours',   0, 550, false, ['ac'], Trip::STATUS_FULL, 'Full — booking closed.'],
 
             // --- In-progress trip (already departed) ---
-            ['mohammad', 'حلب',  'الحمدانية',  'حمص',   'الإنشاءات',   '-30 minutes',      2, 55000, false, ['ac'],                              Trip::STATUS_IN_PROGRESS, null],
+            ['ahmet',  'ankara',   'Keçiören',  'bursa',    'Osmangazi',   '-30 minutes',      2, 450, false, ['ac'], Trip::STATUS_IN_PROGRESS, null],
 
             // --- Completed trip (past) ---
-            ['ahmad',    'دمشق', 'أبو رمانة',  'حمص',   'الوعر',       '-3 days',          3, 60000, false, ['ac'],                              Trip::STATUS_COMPLETED, null],
+            ['mehmet', 'istanbul', 'Kadıköy',   'bursa',    'Yıldırım',    '-3 days',          3, 500, false, ['ac'], Trip::STATUS_COMPLETED, null],
 
             // --- Cancelled trip ---
-            ['mohammad', 'حلب',  'السليمانية', 'اللاذقية', 'الرمل',      '+1 day 14 hours',  4, 50000, false, ['ac'],                              Trip::STATUS_CANCELLED, 'اعتذر السائق عن الرحلة.'],
+            ['ahmet',  'ankara',   'Bahçelievler', 'izmir', 'Karşıyaka',  '+1 day 14 hours',  4, 400, false, ['ac'], Trip::STATUS_CANCELLED, 'The driver had to cancel this trip.'],
         ];
 
         $inserted = 0;
@@ -120,7 +120,7 @@ final class DemoTripsSeeder extends Seeder
                 'departure_at' => $departureAt,
                 'available_seats' => $seats,
                 'price' => $price,
-                'currency' => 'SYP',
+                'currency' => Trip::CURRENCY_TRY,
                 'notes' => $notes,
                 'features' => $features,
                 'is_women_only' => $isWomenOnly,
@@ -135,45 +135,45 @@ final class DemoTripsSeeder extends Seeder
     private function seedRequestsAndMessages(): void
     {
         $plan = [
-            // Ahmad's دمشق→حلب in 3h: 2 pending (driver can test accept/reject).
-            'ahmad|دمشق|حلب|+3 hours' => [
-                'hasan' => ['seats' => 1, 'status' => SeatRequest::STATUS_PENDING, 'messages' => []],
-                'omar' => ['seats' => 2, 'status' => SeatRequest::STATUS_PENDING, 'messages' => []],
+            // Mehmet's istanbul→ankara in 3h: 2 pending (driver can test accept/reject).
+            'mehmet|istanbul|ankara|+3 hours' => [
+                'emre' => ['seats' => 1, 'status' => SeatRequest::STATUS_PENDING, 'messages' => []],
+                'can' => ['seats' => 2, 'status' => SeatRequest::STATUS_PENDING, 'messages' => []],
             ],
-            // Mohammad's حلب→دمشق: 1 accepted (rider can test ActiveTrip + contact unlock + chat).
-            'mohammad|حلب|دمشق|+1 day 8 hours' => [
-                'khaled' => ['seats' => 1, 'status' => SeatRequest::STATUS_ACCEPTED, 'messages' => [
-                    ['sender' => 'khaled',   'body' => 'مرحباً، حابب أتأكد من نقطة الانطلاق.'],
-                    ['sender' => 'mohammad', 'body' => 'أهلاً، الانطلاق من كراج الجميلية الساعة 8 صباحاً.'],
-                    ['sender' => 'khaled',   'body' => 'تمام، شكراً لك.'],
+            // Ahmet's ankara→istanbul: 1 accepted (rider can test ActiveTrip + contact unlock + chat).
+            'ahmet|ankara|istanbul|+1 day 8 hours' => [
+                'burak' => ['seats' => 1, 'status' => SeatRequest::STATUS_ACCEPTED, 'messages' => [
+                    ['sender' => 'burak',   'body' => 'Hi, I would like to confirm the pick-up point.'],
+                    ['sender' => 'ahmet', 'body' => 'Hi! We leave from the AŞTİ bus terminal at 8 am.'],
+                    ['sender' => 'burak',   'body' => 'Great, thank you.'],
                 ]],
-                'abdulrahman' => ['seats' => 1, 'status' => SeatRequest::STATUS_PENDING, 'messages' => []],
+                'murat' => ['seats' => 1, 'status' => SeatRequest::STATUS_PENDING, 'messages' => []],
             ],
-            // Fatima's women-only trip: Sara accepted, Layla pending (test women-only flow + accept).
-            'fatima|دمشق|حمص|+1 day 15 hours' => [
-                'sara' => ['seats' => 1, 'status' => SeatRequest::STATUS_ACCEPTED, 'messages' => [
-                    ['sender' => 'sara',   'body' => 'السلام عليكم، وصلني تأكيد الحجز.'],
-                    ['sender' => 'fatima', 'body' => 'وعليكم السلام، أهلاً بك. رحلة موفقة مقدماً.'],
+            // Ayşe's women-only trip: Elif accepted, Zeynep pending (test women-only flow + accept).
+            'ayse|istanbul|bursa|+1 day 15 hours' => [
+                'elif' => ['seats' => 1, 'status' => SeatRequest::STATUS_ACCEPTED, 'messages' => [
+                    ['sender' => 'elif',   'body' => 'Hello, I got the booking confirmation.'],
+                    ['sender' => 'ayse', 'body' => 'Welcome aboard, see you on the day!'],
                 ]],
-                'layla' => ['seats' => 1, 'status' => SeatRequest::STATUS_PENDING, 'messages' => []],
+                'zeynep' => ['seats' => 1, 'status' => SeatRequest::STATUS_PENDING, 'messages' => []],
             ],
-            // Ahmad's full trip: 3 accepted (already counted in available_seats=0).
-            'ahmad|دمشق|حلب|+1 day 9 hours' => [
-                'hasan' => ['seats' => 1, 'status' => SeatRequest::STATUS_ACCEPTED, 'messages' => []],
-                'omar' => ['seats' => 2, 'status' => SeatRequest::STATUS_ACCEPTED, 'messages' => []],
-                'khaled' => ['seats' => 1, 'status' => SeatRequest::STATUS_ACCEPTED, 'messages' => []],
+            // Mehmet's full trip: 3 accepted (already counted in available_seats=0).
+            'mehmet|istanbul|ankara|+1 day 9 hours' => [
+                'emre' => ['seats' => 1, 'status' => SeatRequest::STATUS_ACCEPTED, 'messages' => []],
+                'can' => ['seats' => 2, 'status' => SeatRequest::STATUS_ACCEPTED, 'messages' => []],
+                'burak' => ['seats' => 1, 'status' => SeatRequest::STATUS_ACCEPTED, 'messages' => []],
             ],
             // Completed trip archive entry.
-            'ahmad|دمشق|حمص|-3 days' => [
-                'hasan' => ['seats' => 1, 'status' => SeatRequest::STATUS_ACCEPTED, 'messages' => []],
+            'mehmet|istanbul|bursa|-3 days' => [
+                'emre' => ['seats' => 1, 'status' => SeatRequest::STATUS_ACCEPTED, 'messages' => []],
             ],
-            // Mohammad's in-progress trip: 1 accepted (driver can test complete flow).
-            'mohammad|حلب|حمص|-30 minutes' => [
-                'abdulrahman' => ['seats' => 1, 'status' => SeatRequest::STATUS_ACCEPTED, 'messages' => []],
+            // Ahmet's in-progress trip: 1 accepted (driver can test complete flow).
+            'ahmet|ankara|bursa|-30 minutes' => [
+                'murat' => ['seats' => 1, 'status' => SeatRequest::STATUS_ACCEPTED, 'messages' => []],
             ],
             // Cancelled trip — 1 accepted rider was notified.
-            'mohammad|حلب|اللاذقية|+1 day 14 hours' => [
-                'khaled' => ['seats' => 1, 'status' => SeatRequest::STATUS_CANCELLED, 'messages' => []],
+            'ahmet|ankara|izmir|+1 day 14 hours' => [
+                'burak' => ['seats' => 1, 'status' => SeatRequest::STATUS_CANCELLED, 'messages' => []],
             ],
         ];
 

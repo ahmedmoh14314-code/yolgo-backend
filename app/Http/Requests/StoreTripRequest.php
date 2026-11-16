@@ -7,6 +7,7 @@ namespace App\Http\Requests;
 use App\Exceptions\DriverNotEligibleException;
 use App\Models\Trip;
 use App\Services\Driver\DriverEligibilityService;
+use App\Support\Geo\TurkeyProvinces;
 use Illuminate\Foundation\Http\FormRequest;
 use Illuminate\Validation\Rule;
 
@@ -36,9 +37,10 @@ final class StoreTripRequest extends FormRequest
         $maxSeats = $this->user()->vehicle?->seat_count ?? 0;
 
         return [
-            'origin_city' => ['required', 'string', 'max:100'],
+            // Stable province ids from resources/data/turkey-provinces.json.
+            'origin_city' => ['required', 'string', Rule::in(TurkeyProvinces::ids())],
             'origin_area' => ['required', 'string', 'max:100'],
-            'destination_city' => ['required', 'string', 'max:100'],
+            'destination_city' => ['required', 'string', Rule::in(TurkeyProvinces::ids()), 'different:origin_city'],
             'destination_area' => ['required', 'string', 'max:100'],
             'departure_at' => ['required', 'date', 'after:now'],
             'available_seats' => ['required', 'integer', 'min:1', 'max:'.$maxSeats],
@@ -63,6 +65,9 @@ final class StoreTripRequest extends FormRequest
             'origin_city.required' => __('trips.validation.origin_city_required'),
             'origin_area.required' => __('trips.validation.origin_area_required'),
             'destination_city.required' => __('trips.validation.destination_city_required'),
+            'origin_city.in' => __('trips.validation.city_unknown'),
+            'destination_city.in' => __('trips.validation.city_unknown'),
+            'destination_city.different' => __('trips.validation.same_city'),
             'destination_area.required' => __('trips.validation.destination_area_required'),
             'departure_at.required' => __('trips.validation.departure_at_required'),
             'departure_at.after' => __('trips.validation.departure_at_future'),

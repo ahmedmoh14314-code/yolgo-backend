@@ -7,6 +7,7 @@ namespace App\Http\Resources;
 use App\Models\Message;
 use App\Models\Trip;
 use App\Models\User;
+use App\Support\Geo\TurkeyProvinces;
 use Illuminate\Http\Request;
 use Illuminate\Http\Resources\Json\JsonResource;
 use Illuminate\Support\Carbon;
@@ -94,8 +95,10 @@ final class SeatRequestResource extends JsonResource
             'trip' => $this->whenLoaded('trip', fn () => [
                 'id' => $this->trip->id,
                 'origin_city' => $this->trip->origin_city,
+                'origin_city_name' => TurkeyProvinces::name($this->trip->origin_city),
                 'origin_area' => $this->trip->origin_area,
                 'destination_city' => $this->trip->destination_city,
+                'destination_city_name' => TurkeyProvinces::name($this->trip->destination_city),
                 'destination_area' => $this->trip->destination_area,
                 'departure_at' => $this->trip->departure_at->toIso8601String(),
                 'available_seats' => $this->trip->available_seats,

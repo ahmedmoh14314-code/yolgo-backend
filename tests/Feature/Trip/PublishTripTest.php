@@ -29,13 +29,13 @@ function eligibleDriver(array $overrides = []): User
 function validTripPayload(array $overrides = []): array
 {
     return array_merge([
-        'origin_city' => 'دمشق',
-        'origin_area' => 'المزة',
-        'destination_city' => 'حلب',
-        'destination_area' => 'الحمدانية',
+        'origin_city' => 'istanbul',
+        'origin_area' => 'Kadıköy',
+        'destination_city' => 'ankara',
+        'destination_area' => 'Kızılay',
         'departure_at' => now()->addDay()->format('Y-m-d H:i:s'),
         'available_seats' => 3,
-        'price' => 50000,
+        'price' => 500,
         'notes' => 'رحلة مريحة',
     ], $overrides);
 }
@@ -227,7 +227,7 @@ it('publishes a trip and returns 201 with TripResource', function () {
             'notes', 'status', 'created_at',
         ],
     ]);
-    $response->assertJsonPath('data.origin_city', 'دمشق');
+    $response->assertJsonPath('data.origin_city', 'istanbul');
     $response->assertJsonPath('data.status', 'published');
     $response->assertJsonPath('data.driver.id', $user->id);
     $response->assertJsonPath('data.driver.first_name', $user->first_name);
