@@ -22,11 +22,11 @@ it('serves every public website page with its canonical URL', function (string $
         ->assertSee($title, false)
         ->assertSee(SITE_URL.($path === '/' ? '' : $path), false);
 })->with([
-    'landing page' => ['/', 'رحّال'],
-    'privacy policy' => ['/privacy', 'سياسة الخصوصية'],
-    'terms of service' => ['/terms', 'شروط الاستخدام'],
-    'support' => ['/support', 'مركز المساعدة'],
-    'contact' => ['/contact', 'تواصل معنا'],
+    'landing page' => ['/', 'Yolgo'],
+    'privacy policy' => ['/privacy', 'Privacy Policy'],
+    'terms of service' => ['/terms', 'Terms of Use'],
+    'support' => ['/support', 'Help center'],
+    'contact' => ['/contact', 'Contact us'],
 ]);
 
 it('ships every static asset referenced by the public website', function (string $path) {
@@ -66,24 +66,33 @@ it('builds non-empty Vite files for every website entry point', function () {
     }
 });
 
-it('publishes bilingual legal policies and the support address', function () {
+it('publishes legal page drafts marked for owner approval, with the support address', function () {
+    // The Yolgo legal text is owner-supplied; until it is approved the pages
+    // keep their structure but must not present another product's terms.
     $this->get('/privacy')
         ->assertOk()
-        ->assertSee('طلب حذف الحساب')
         ->assertSee('Privacy Policy')
-        ->assertSee(SUPPORT_EMAIL);
+        ->assertSee('Pending owner approval')
+        ->assertSee('Your rights and account deletion')
+        ->assertSee('href="'.route('account-deletion').'"', false)
+        ->assertSee(SUPPORT_EMAIL)
+        ->assertDontSee('Rahal')
+        ->assertDontSee('Syria');
 
     $this->get('/terms')
         ->assertOk()
-        ->assertSee('مسؤوليات السائق')
-        ->assertSee('Terms of Service')
-        ->assertSee(SUPPORT_EMAIL);
+        ->assertSee('Terms of Use')
+        ->assertSee('Pending owner approval')
+        ->assertSee('Driver responsibilities')
+        ->assertSee(SUPPORT_EMAIL)
+        ->assertDontSee('Rahal')
+        ->assertDontSee('Syrian Arab Republic');
 });
 
 it('provides a stable account deletion URL', function () {
     $this->get('/account-deletion')
         ->assertOk()
-        ->assertSee('طلب حذف الحساب')
+        ->assertSee('Account deletion request')
         ->assertSee('name="category"', false)
         ->assertSee('value="account_deletion" selected', false);
 });
@@ -103,7 +112,7 @@ it('submits a public support request without requiring an account', function () 
 
     Mail::assertSent(PublicSupportMessage::class, function (PublicSupportMessage $mail) {
         return $mail->senderEmail === 'sara@example.com'
-            && $mail->category === 'حذف الحساب والبيانات';
+            && $mail->category === 'Account and data deletion';
     });
 });
 
@@ -132,6 +141,6 @@ it('keeps API validation responses in the JSON error envelope', function () {
 it('renders a branded HTML error page for unknown website routes', function () {
     $this->get('/page-that-does-not-exist')
         ->assertNotFound()
-        ->assertSee('الطريق غير موجود')
+        ->assertSee('This road does not exist')
         ->assertHeader('content-type', 'text/html; charset=UTF-8');
 });
