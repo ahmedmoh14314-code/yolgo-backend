@@ -209,7 +209,7 @@ it('deletes the user tokens on suspend and invalidates the old token', function 
 // --- audit -----------------------------------------------------------------
 
 it('writes exactly one audit row per action with safe metadata', function () {
-    $user = User::factory()->create(['email' => 'target@example.com', 'phone' => '+963900000999']);
+    $user = User::factory()->create(['email' => 'target@example.com', 'phone' => '+905300000999']);
     $token = superAdminToken();
 
     $this->withToken($token)->postJson("/v1/admin/users/{$user->id}/suspend", [
@@ -228,7 +228,7 @@ it('writes exactly one audit row per action with safe metadata', function () {
     // No PII (email/phone/note text) in the audit metadata.
     $blob = json_encode([$suspendLog->metadata, $unsuspendLog->metadata]);
     expect($blob)->not->toContain('target@example.com')
-        ->and($blob)->not->toContain('+963900000999')
+        ->and($blob)->not->toContain('+905300000999')
         ->and($blob)->not->toContain('internal');
 });
 

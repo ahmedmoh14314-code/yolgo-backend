@@ -275,7 +275,7 @@ it('still notifies the counterpart after the trip is terminal (lifelong chat)', 
 it('NewMessage payload carries type + seat_request_id + sender name and leaks no phone', function () {
     Notification::fake();
     [$driver, $rider, $sr] = acceptedBookingForChat();
-    $rider->forceFill(['first_name' => 'راكب', 'phone' => '+963900000123'])->save();
+    $rider->forceFill(['first_name' => 'راكب', 'phone' => '+905300000123'])->save();
     Sanctum::actingAs($rider);
 
     $this->postJson("/v1/seat-requests/{$sr->id}/messages", ['body' => 'مرحبا كيف الحال؟'])
@@ -288,6 +288,6 @@ it('NewMessage payload carries type + seat_request_id + sender name and leaks no
         return $data['type'] === 'new_message'
             && $data['seat_request_id'] === $sr->id
             && $data['sender_name'] === 'راكب'
-            && ! str_contains((string) $json, '963900000123'); // no phone leak
+            && ! str_contains((string) $json, '905300000123'); // no phone leak
     });
 });

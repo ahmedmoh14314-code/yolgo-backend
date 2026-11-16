@@ -54,13 +54,13 @@ it('returns a 404 not_found envelope for a missing id', function () {
 
 it('returns a stable trip detail shape with driver, vehicle and a rider seat-request sample', function () {
     $driver = User::factory()->driver()->create([
-        'email' => 'driver@example.com', 'phone' => '+963900111000',
+        'email' => 'driver@example.com', 'phone' => '+905300111000',
     ]);
     Vehicle::factory()->withPhoto()->for($driver)->create(['plate_number' => '737373']);
     $trip = Trip::factory()->create(['driver_id' => $driver->id]);
 
     $rider = User::factory()->create([
-        'first_name' => 'Lina', 'last_name' => 'Haddad', 'phone' => '+963900222111',
+        'first_name' => 'Lina', 'last_name' => 'Haddad', 'phone' => '+905300222111',
     ]);
     SeatRequest::factory()->accepted()->create([
         'trip_id' => $trip->id, 'user_id' => $rider->id, 'seats_count' => 2,
@@ -89,10 +89,10 @@ it('returns a stable trip detail shape with driver, vehicle and a rider seat-req
 
     // Intentional T&S PII: driver email/phone + vehicle plate + rider phone.
     expect($res->json('data.driver.email'))->toBe('driver@example.com')
-        ->and($res->json('data.driver.phone'))->toBe('+963900111000')
+        ->and($res->json('data.driver.phone'))->toBe('+905300111000')
         ->and($res->json('data.vehicle_summary.plate_number'))->toBe('737373')
         ->and($res->json('data.seat_requests.0.rider.full_name'))->toBe('Lina Haddad')
-        ->and($res->json('data.seat_requests.0.rider.phone'))->toBe('+963900222111');
+        ->and($res->json('data.seat_requests.0.rider.phone'))->toBe('+905300222111');
 });
 
 it('returns a null vehicle_summary when the driver has no current vehicle', function () {

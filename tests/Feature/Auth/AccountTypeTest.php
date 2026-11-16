@@ -14,7 +14,7 @@ it('registers a rider with account_type=rider', function () {
         'first_name' => 'سارة',
         'last_name' => 'حسن',
         'email' => 'sara@example.com',
-        'phone' => '+963912345678',
+        'phone' => '+905312345678',
         'password' => 'password123',
         'password_confirmation' => 'password123',
     ]);
@@ -33,7 +33,7 @@ it('registers a driver with account_type=driver', function () {
         'first_name' => 'محمد',
         'last_name' => 'أحمد',
         'email' => 'driver@example.com',
-        'phone' => '+963911111111',
+        'phone' => '+905311111111',
         'password' => 'password123',
         'password_confirmation' => 'password123',
     ]);
@@ -51,7 +51,7 @@ it('rejects registration without account_type', function () {
         'first_name' => 'Test',
         'last_name' => 'User',
         'email' => 'noacctype@example.com',
-        'phone' => '+963922222222',
+        'phone' => '+905322222222',
         'password' => 'password123',
         'password_confirmation' => 'password123',
     ]);
@@ -67,7 +67,7 @@ it('rejects registration with invalid account_type', function () {
         'first_name' => 'Test',
         'last_name' => 'User',
         'email' => 'badtype@example.com',
-        'phone' => '+963933333333',
+        'phone' => '+905333333333',
         'password' => 'password123',
         'password_confirmation' => 'password123',
     ]);
@@ -83,7 +83,7 @@ it('prevents mass-assignment of account_type on existing user', function () {
         'first_name' => 'Sneaky',
         'last_name' => 'User',
         'email' => 'sneaky2@example.com',
-        'phone' => '+963944444444',
+        'phone' => '+905344444444',
         'password' => 'password123',
         'password_confirmation' => 'password123',
         'email_verified_at' => now()->toIso8601String(),

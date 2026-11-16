@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Http\Requests\Auth;
 
+use App\Support\Phone\TurkishPhone;
 use Illuminate\Foundation\Http\FormRequest;
 
 final class UpdateProfileRequest extends FormRequest
@@ -21,6 +22,17 @@ final class UpdateProfileRequest extends FormRequest
      *
      * @return array<string, array<int, string>>
      */
+    /**
+     * Normalize common Turkish phone shapes to E.164 before validation, so
+     * the uniqueness check sees one canonical form.
+     */
+    protected function prepareForValidation(): void
+    {
+        if ($this->has('phone') && is_string($this->input('phone'))) {
+            $this->merge(['phone' => TurkishPhone::normalize($this->input('phone'))]);
+        }
+    }
+
     public function rules(): array
     {
         $userId = $this->user()->id;
@@ -29,7 +41,7 @@ final class UpdateProfileRequest extends FormRequest
             'first_name' => ['sometimes', 'string', 'max:100'],
             'last_name' => ['sometimes', 'string', 'max:100'],
             'email' => ['sometimes', 'string', 'email', 'max:255', 'unique:users,email,'.$userId],
-            'phone' => ['sometimes', 'string', 'regex:/^\+[1-9]\d{7,14}$/', 'unique:users,phone,'.$userId],
+            'phone' => ['sometimes', 'string', 'regex:'.TurkishPhone::E164_PATTERN, 'unique:users,phone,'.$userId],
         ];
     }
 

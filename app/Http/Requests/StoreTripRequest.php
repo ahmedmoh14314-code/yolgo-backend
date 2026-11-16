@@ -42,7 +42,7 @@ final class StoreTripRequest extends FormRequest
             'destination_area' => ['required', 'string', 'max:100'],
             'departure_at' => ['required', 'date', 'after:now'],
             'available_seats' => ['required', 'integer', 'min:1', 'max:'.$maxSeats],
-            'price' => ['required', 'integer', 'min:1', 'max:10000000'],
+            'price' => ['required', 'integer', 'min:1', 'max:'.Trip::PRICE_MAX],
             'currency' => ['sometimes', 'string', Rule::in(Trip::CURRENCIES)],
             'notes' => ['nullable', 'string', 'max:500'],
             'features' => ['nullable', 'array'],

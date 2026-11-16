@@ -27,12 +27,26 @@ class Trip extends Model
     /** @use HasFactory<TripFactory> */
     use HasFactory;
 
-    // Currency allowlist — mirrored in StoreTripRequest / UpdateTripRequest.
+    // Yolgo operates in Turkey: Turkish lira only. Prices are whole lira
+    // stored as integers (no kuruş, no floats). Mirrored in
+    // StoreTripRequest / UpdateTripRequest.
+    public const CURRENCY_TRY = 'TRY';
+
+    public const CURRENCIES = [self::CURRENCY_TRY];
+
+    /** Highest per-seat price accepted, in whole lira. */
+    public const PRICE_MAX = 100000;
+
+    // Legacy codes from the inherited data model. Never accepted for new
+    // trips; kept only so old rows remain readable.
     public const CURRENCY_SYP = 'SYP';
 
     public const CURRENCY_USD = 'USD';
 
-    public const CURRENCIES = [self::CURRENCY_SYP, self::CURRENCY_USD];
+    /** @var array<string, mixed> */
+    protected $attributes = [
+        'currency' => self::CURRENCY_TRY,
+    ];
 
     // Status constants — no raw strings anywhere outside this model.
     public const STATUS_PUBLISHED = 'published';

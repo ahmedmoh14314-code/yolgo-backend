@@ -110,7 +110,7 @@ it('identifies every mailable with the configured From name and address, never t
             new PublicSupportMessage('سارة', 'sara@example.com', 'دعم', 'موضوع', 'رسالة'),
         )),
         'contact' => captureEmail(fn () => Mail::to('support@yolgo.test')->send(
-            new AuthenticatedContactMessage('سارة', 'sara@example.com', '+963900000000', 'موضوع', 'رسالة'),
+            new AuthenticatedContactMessage('سارة', 'sara@example.com', '+905300000000', 'موضوع', 'رسالة'),
         )),
     ];
 
@@ -172,7 +172,7 @@ it('preserves authenticated contact behavior while sending branded multipart mai
         'first_name' => 'سارة',
         'last_name' => 'أحمد',
         'email' => 'sara@example.com',
-        'phone' => '+963900000000',
+        'phone' => '+905300000000',
     ]);
     Sanctum::actingAs($user);
 
@@ -187,14 +187,14 @@ it('preserves authenticated contact behavior while sending branded multipart mai
         ->and($email->getReplyTo())->toBe([])
         ->and($email->getHtmlBody())->toContain('سارة أحمد')
         ->toContain('sara@example.com')
-        ->toContain('+963900000000')
+        ->toContain('+905300000000')
         ->toContain('أحتاج إلى مساعدة في تفاصيل الرحلة.')
         ->and($email->getTextBody())->toContain('أحتاج إلى مساعدة في تفاصيل الرحلة.');
 
     expect(new AuthenticatedContactMessage(
         senderName: 'سارة أحمد',
         senderEmail: 'sara@example.com',
-        senderPhone: '+963900000000',
+        senderPhone: '+905300000000',
         contactSubject: 'استفسار',
         contactMessage: 'رسالة',
     ))->not->toBeInstanceOf(ShouldQueue::class);

@@ -76,13 +76,13 @@ it('keeps the list light — no eligibility/vehicle/ratings on a row', function 
 it('searches by name, email and phone (case-insensitive)', function () {
     $zaid = User::factory()->create([
         'first_name' => 'Zaid', 'last_name' => 'Hello',
-        'email' => 'zaid@example.com', 'phone' => '+963900111222',
+        'email' => 'zaid@example.com', 'phone' => '+905300111222',
     ]);
     User::factory()->create([
-        'first_name' => 'Omar', 'email' => 'omar@example.com', 'phone' => '+963900999888',
+        'first_name' => 'Omar', 'email' => 'omar@example.com', 'phone' => '+905300999888',
     ]);
 
-    foreach (['ZAID', 'zaid@example', '900111'] as $q) {
+    foreach (['ZAID', 'zaid@example', '300111'] as $q) {
         $res = $this->withToken(adminUsersListToken())->getJson('/v1/admin/users?q='.$q)->assertOk();
         expect($res->json('data'))->toHaveCount(1)
             ->and($res->json('data.0.id'))->toBe($zaid->id);
@@ -157,11 +157,11 @@ it('accepts a whitelisted sort', function () {
 // --- PII + empty -----------------------------------------------------------
 
 it('intentionally exposes email and phone in the list', function () {
-    User::factory()->create(['email' => 'visible@example.com', 'phone' => '+963900000001']);
+    User::factory()->create(['email' => 'visible@example.com', 'phone' => '+905300000001']);
 
     $res = $this->withToken(adminUsersListToken())->getJson('/v1/admin/users')->assertOk();
     expect($res->json('data.0.email'))->toBe('visible@example.com')
-        ->and($res->json('data.0.phone'))->toBe('+963900000001');
+        ->and($res->json('data.0.phone'))->toBe('+905300000001');
 });
 
 it('returns an empty data array when nothing matches', function () {

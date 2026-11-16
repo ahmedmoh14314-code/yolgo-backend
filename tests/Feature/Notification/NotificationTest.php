@@ -100,7 +100,7 @@ it('dispatches SeatRequestRejected to the rider when the driver rejects', functi
 it('notification payload does NOT contain phone numbers', function () {
     Notification::fake();
     [$driver, $trip] = driverWithTrip();
-    $rider = User::factory()->create(['phone' => '+963955555555']);
+    $rider = User::factory()->create(['phone' => '+905355555555']);
 
     app(SeatRequestService::class)->create($rider, $trip->id);
 
@@ -108,7 +108,7 @@ it('notification payload does NOT contain phone numbers', function () {
         $data = $notification->toArray($driver);
         $json = json_encode($data);
 
-        return ! str_contains($json, '+963');
+        return ! str_contains($json, '+905');
     });
 });
 

@@ -101,16 +101,16 @@ it('flags has_vehicle_photo from a vehicle_photos row', function () {
 it('searches by name, email, phone and vehicle plate', function () {
     $zaid = User::factory()->driver()->create([
         'first_name' => 'Zaid', 'last_name' => 'Hello',
-        'email' => 'zaid@example.com', 'phone' => '+963900111222',
+        'email' => 'zaid@example.com', 'phone' => '+905300111222',
     ]);
     Vehicle::factory()->for($zaid)->create(['plate_number' => '987654']);
 
     $other = User::factory()->driver()->create([
-        'first_name' => 'Omar', 'email' => 'omar@example.com', 'phone' => '+963900999888',
+        'first_name' => 'Omar', 'email' => 'omar@example.com', 'phone' => '+905300999888',
     ]);
     Vehicle::factory()->for($other)->create(['plate_number' => '111222']);
 
-    foreach (['ZAID', 'zaid@example', '900111', '987654'] as $q) {
+    foreach (['ZAID', 'zaid@example', '300111', '987654'] as $q) {
         $res = $this->withToken(adminDriversListToken())->getJson('/v1/admin/drivers?q='.$q)->assertOk();
         expect(collect($res->json('data'))->pluck('id')->all())
             ->toContain($zaid->id)
@@ -229,12 +229,12 @@ it('computes list rating + completed-trip aggregates (null rating when unrated)'
 // --- PII + empty -----------------------------------------------------------
 
 it('intentionally exposes email, phone and plate in the list', function () {
-    $driver = User::factory()->driver()->create(['email' => 'visible@example.com', 'phone' => '+963900000001']);
+    $driver = User::factory()->driver()->create(['email' => 'visible@example.com', 'phone' => '+905300000001']);
     Vehicle::factory()->for($driver)->create(['plate_number' => '424242']);
 
     $res = $this->withToken(adminDriversListToken())->getJson('/v1/admin/drivers')->assertOk();
     expect($res->json('data.0.email'))->toBe('visible@example.com')
-        ->and($res->json('data.0.phone'))->toBe('+963900000001')
+        ->and($res->json('data.0.phone'))->toBe('+905300000001')
         ->and($res->json('data.0.plate_number'))->toBe('424242');
 });
 
