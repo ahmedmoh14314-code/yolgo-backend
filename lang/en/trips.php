@@ -32,6 +32,8 @@ return [
         'origin_area_required' => 'The departure area is required.',
         'destination_city_required' => 'The destination city is required.',
         'destination_area_required' => 'The destination area is required.',
+        'city_unknown' => 'Choose a province from the list.',
+        'same_city' => 'The destination must be different from the departure city.',
         'departure_at_required' => 'The departure time is required.',
         'departure_at_future' => 'The departure time must be in the future.',
         'available_seats_required' => 'The number of available seats is required.',

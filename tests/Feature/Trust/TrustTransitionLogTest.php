@@ -171,13 +171,13 @@ it('records trip.published on publish', function () {
 
     $response = $this->withHeader('Idempotency-Key', 'tl-published')
         ->postJson('/v1/trips', [
-            'origin_city' => 'دمشق',
-            'origin_area' => 'المزة',
-            'destination_city' => 'حلب',
-            'destination_area' => 'الحمدانية',
+            'origin_city' => 'istanbul',
+            'origin_area' => 'Kadıköy',
+            'destination_city' => 'ankara',
+            'destination_area' => 'Kızılay',
             'departure_at' => now()->addDay()->format('Y-m-d H:i:s'),
             'available_seats' => 3,
-            'price' => 50000,
+            'price' => 500,
             'notes' => 'رحلة',
         ])
         ->assertStatus(201);

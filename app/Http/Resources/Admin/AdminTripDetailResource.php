@@ -8,6 +8,7 @@ use App\Models\SeatRequest;
 use App\Models\Trip;
 use App\Models\Vehicle;
 use App\Models\VehiclePhoto;
+use App\Support\Geo\TurkeyProvinces;
 use Illuminate\Http\Request;
 use Illuminate\Http\Resources\Json\JsonResource;
 
@@ -56,8 +57,11 @@ final class AdminTripDetailResource extends JsonResource
             'status' => $this->status,
 
             'origin_city' => $this->origin_city,
+
+            'origin_city_name' => TurkeyProvinces::name($this->origin_city),
             'origin_area' => $this->origin_area,
             'destination_city' => $this->destination_city,
+            'destination_city_name' => TurkeyProvinces::name($this->destination_city),
             'destination_area' => $this->destination_area,
 
             'departure_at' => $this->departure_at?->toIso8601String(),

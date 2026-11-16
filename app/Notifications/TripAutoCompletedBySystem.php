@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace App\Notifications;
 
 use App\Models\Trip;
+use App\Support\Geo\TurkeyProvinces;
 use Illuminate\Bus\Queueable;
 use Illuminate\Contracts\Queue\ShouldQueue;
 use Illuminate\Notifications\Notification;
@@ -50,8 +51,8 @@ final class TripAutoCompletedBySystem extends Notification implements ShouldQueu
      */
     public function toFcm(object $notifiable): array
     {
-        $from = (string) $this->trip->origin_city;
-        $to = (string) $this->trip->destination_city;
+        $from = TurkeyProvinces::name($this->trip->origin_city);
+        $to = TurkeyProvinces::name($this->trip->destination_city);
 
         return [
             'title' => __('notifications.trip_auto_completed.title'),
