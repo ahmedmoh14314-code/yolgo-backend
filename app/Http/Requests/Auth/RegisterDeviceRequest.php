@@ -36,9 +36,9 @@ class RegisterDeviceRequest extends FormRequest
     public function messages(): array
     {
         return [
-            'token.required' => 'رمز الجهاز مطلوب.',
-            'platform.required' => 'نوع الجهاز مطلوب.',
-            'platform.in' => 'نوع الجهاز يجب أن يكون ios أو android.',
+            'token.required' => __('auth.validation.device_token_required'),
+            'platform.required' => __('auth.validation.platform_required'),
+            'platform.in' => __('auth.validation.platform_in'),
         ];
     }
 }

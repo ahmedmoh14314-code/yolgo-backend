@@ -86,6 +86,30 @@ return [
 
     /*
     |--------------------------------------------------------------------------
+    | Request Locale Negotiation
+    |--------------------------------------------------------------------------
+    |
+    | `default_locale` is the per-request baseline. It mirrors APP_LOCALE but,
+    | unlike `app.locale`, is never mutated at runtime (App::setLocale()
+    | rewrites `app.locale`), so every request and every queued job starts
+    | from the same value and a previous locale can never leak forward.
+    |
+    | `supported_locales` lists the locales SetLocale may select from the
+    | Accept-Language header (comma-separated in APP_SUPPORTED_LOCALES).
+    | Anything else falls back to `default_locale`. Add "tr" once the Turkish
+    | lang/tr files exist.
+    |
+    */
+
+    'default_locale' => env('APP_LOCALE', 'en'),
+
+    'supported_locales' => array_values(array_filter(array_map(
+        'trim',
+        explode(',', (string) env('APP_SUPPORTED_LOCALES', 'en')),
+    ))),
+
+    /*
+    |--------------------------------------------------------------------------
     | Encryption Key
     |--------------------------------------------------------------------------
     |

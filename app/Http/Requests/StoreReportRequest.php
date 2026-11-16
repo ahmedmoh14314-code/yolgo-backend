@@ -46,11 +46,11 @@ class StoreReportRequest extends FormRequest
 
             $model = ModerationCase::SUBJECT_TYPES[$type] ?? null;
             if ($model !== null && ! $model::query()->whereKey($id)->exists()) {
-                $validator->errors()->add('subject_id', 'الهدف المُبلَّغ عنه غير موجود.');
+                $validator->errors()->add('subject_id', __('reports.validation.subject_not_found'));
             }
 
             if ($type === ModerationCase::SUBJECT_USER && $id === (int) $this->user()?->getKey()) {
-                $validator->errors()->add('subject_id', 'لا يمكنك الإبلاغ عن نفسك.');
+                $validator->errors()->add('subject_id', __('reports.validation.self_report'));
             }
         });
     }

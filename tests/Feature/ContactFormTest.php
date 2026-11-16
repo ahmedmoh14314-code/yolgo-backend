@@ -24,7 +24,7 @@ it('accepts a valid contact submission', function () {
         'subject' => 'استفسار',
         'message' => 'عندي سؤال عن الرحلات.',
     ])->assertOk()
-        ->assertJsonPath('data.message', 'تم إرسال رسالتك بنجاح. سنتواصل معك قريباً.');
+        ->assertJsonPath('data.message', 'Your message has been sent. We will get back to you soon.');
 });
 
 it('rejects a submission missing subject and message with 422', function () {

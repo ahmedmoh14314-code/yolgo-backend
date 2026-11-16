@@ -39,14 +39,16 @@ function expectBrandedMultipartEmail(Email $email): void
 
     expect($html)
         ->toBeString()
-        ->toContain('lang="ar"')
-        ->toContain('dir="rtl"')
-        ->toContain('رحّال')
+        ->toContain('lang="en"')
+        ->toContain('dir="ltr"')
+        ->toContain('Yolgo')
+        ->not->toContain('رحّال')
         ->toContain('support@yolgo.test')
         ->toContain('cid:')
         ->and($text)
         ->toBeString()
-        ->toContain('رحّال')
+        ->toContain('Yolgo')
+        ->not->toContain('رحّال')
         ->toContain('support@yolgo.test');
 
     $inlineLogo = collect($email->getAttachments())->first(
@@ -70,7 +72,7 @@ afterEach(function () {
     Carbon::setTestNow();
 });
 
-it('renders the verification notification with an Arabic branded subject and an intact signed URL', function () {
+it('renders the verification notification with an English branded subject and an intact signed URL', function () {
     Carbon::setTestNow('2026-07-20 12:00:00');
     $user = User::factory()->emailUnverified()->create(['email' => 'rider@example.com']);
 
@@ -86,9 +88,7 @@ it('renders the verification notification with an Arabic branded subject and an 
     $email = captureEmail(fn () => $user->notify(new VerifyEmail));
 
     expectBrandedMultipartEmail($email);
-    // Subject deliberately changed from the old English
-    // 'Verify your email address' — the one non-Arabic subject left.
-    expect($email->getSubject())->toBe('تأكيد البريد الإلكتروني - رحّال')
+    expect($email->getSubject())->toBe('Confirm your email address - Yolgo')
         ->and($email->getTo()[0]->getAddress())->toBe('rider@example.com')
         ->and($email->getTextBody())->toContain($expectedUrl)
         ->and(URL::hasValidSignature(request()->create($expectedUrl)))->toBeTrue()
@@ -141,7 +141,7 @@ it('renders the password reset code unchanged in branded HTML and plain text', f
     $email = captureEmail(fn () => Mail::to('rider@example.com')->send($mail));
 
     expectBrandedMultipartEmail($email);
-    expect($email->getSubject())->toBe('رمز استعادة كلمة المرور - رحّال')
+    expect($email->getSubject())->toBe('Your password reset code - Yolgo')
         ->and($email->getHtmlBody())->toContain('123456')
         ->and($email->getTextBody())->toContain('123456')
         ->and($mail)->not->toBeInstanceOf(ShouldQueue::class);
@@ -159,7 +159,7 @@ it('preserves public support recipient reply-to subject and content in branded m
     $email = captureEmail(fn () => Mail::to(config('yolgo.support_email'))->send($mail));
 
     expectBrandedMultipartEmail($email);
-    expect($email->getSubject())->toBe('موقع رحّال | دعم فني: مشكلة في الرحلة')
+    expect($email->getSubject())->toBe('Yolgo website | دعم فني: مشكلة في الرحلة')
         ->and($email->getTo()[0]->getAddress())->toBe('support@yolgo.test')
         ->and($email->getReplyTo()[0]->getAddress())->toBe('sara@example.com')
         ->and($email->getHtmlBody())->toContain('تفاصيل &lt;مهمة&gt; لطلب الدعم.')
@@ -182,7 +182,7 @@ it('preserves authenticated contact behavior while sending branded multipart mai
     ])->assertOk());
 
     expectBrandedMultipartEmail($email);
-    expect($email->getSubject())->toBe('اتصل بنا: استفسار عن الرحلة')
+    expect($email->getSubject())->toBe('Contact us: استفسار عن الرحلة')
         ->and($email->getTo()[0]->getAddress())->toBe('admin@yolgo.test')
         ->and($email->getReplyTo())->toBe([])
         ->and($email->getHtmlBody())->toContain('سارة أحمد')

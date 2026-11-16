@@ -46,8 +46,8 @@ final class SeatRequestRejected extends Notification implements ShouldQueue
     public function toFcm(object $notifiable): array
     {
         return [
-            'title' => 'تم رفض طلبك',
-            'body' => 'لم يتم قبول طلب الحجز على هذه الرحلة.',
+            'title' => __('notifications.seat_request_rejected.title'),
+            'body' => __('notifications.seat_request_rejected.body'),
             'data' => $this->toArray($notifiable),
         ];
     }

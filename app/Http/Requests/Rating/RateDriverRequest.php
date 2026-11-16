@@ -34,11 +34,11 @@ final class RateDriverRequest extends FormRequest
     public function messages(): array
     {
         return [
-            'seat_request_id.required' => 'الحجز مطلوب.',
-            'seat_request_id.exists' => 'الحجز غير موجود.',
-            'rating.required' => 'التقييم مطلوب.',
-            'rating.in' => 'التقييم يجب أن يكون بين 1 و 5.',
-            'comment.max' => 'التعليق لا يمكن أن يتجاوز 1000 حرف.',
+            'seat_request_id.required' => __('ratings.validation.seat_request_required'),
+            'seat_request_id.exists' => __('ratings.validation.seat_request_exists'),
+            'rating.required' => __('ratings.validation.rating_required'),
+            'rating.in' => __('ratings.validation.rating_in'),
+            'comment.max' => __('ratings.validation.comment_max'),
         ];
     }
 }

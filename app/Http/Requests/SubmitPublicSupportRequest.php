@@ -35,19 +35,19 @@ final class SubmitPublicSupportRequest extends FormRequest
     public function messages(): array
     {
         return [
-            'name.required' => 'الاسم مطلوب.',
-            'name.max' => 'الاسم طويل جداً.',
-            'email.required' => 'البريد الإلكتروني مطلوب.',
-            'email.email' => 'أدخل بريداً إلكترونياً صحيحاً.',
-            'category.required' => 'اختر نوع الطلب.',
-            'category.in' => 'نوع الطلب غير صالح.',
-            'subject.required' => 'الموضوع مطلوب.',
-            'subject.max' => 'الموضوع طويل جداً.',
-            'subject.not_regex' => 'الموضوع يحتوي على أحرف غير صالحة.',
-            'message.required' => 'اكتب تفاصيل الطلب.',
-            'message.min' => 'يرجى إضافة تفاصيل كافية لمساعدتك.',
-            'message.max' => 'الرسالة طويلة جداً.',
-            'website.max' => 'تعذّر إرسال الطلب.',
+            'name.required' => __('support.validation.name_required'),
+            'name.max' => __('support.validation.name_too_long'),
+            'email.required' => __('support.validation.email_required'),
+            'email.email' => __('support.validation.email_invalid'),
+            'category.required' => __('support.validation.category_required'),
+            'category.in' => __('support.validation.category_invalid'),
+            'subject.required' => __('support.validation.subject_required'),
+            'subject.max' => __('support.validation.subject_too_long'),
+            'subject.not_regex' => __('support.validation.subject_invalid_characters'),
+            'message.required' => __('support.validation.details_required'),
+            'message.min' => __('support.validation.message_too_short'),
+            'message.max' => __('support.validation.message_too_long'),
+            'website.max' => __('support.validation.submission_failed'),
         ];
     }
 }

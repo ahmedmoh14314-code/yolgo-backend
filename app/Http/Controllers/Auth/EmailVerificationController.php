@@ -73,21 +73,21 @@ final class EmailVerificationController extends Controller
     {
         [$title, $headline, $body, $color] = match ($state) {
             'success' => [
-                'تم التحقق من البريد الإلكتروني',
-                'تم التحقق بنجاح',
-                'تم تأكيد بريدك الإلكتروني. يمكنك الآن العودة إلى التطبيق ومتابعة استخدامه.',
+                __('auth.email_verification.success_title'),
+                __('auth.email_verification.success_headline'),
+                __('auth.email_verification.success_body'),
                 '#2D6A4F',
             ],
             'already' => [
-                'البريد الإلكتروني مُحقَّق مسبقاً',
-                'تم التحقق مسبقاً',
-                'بريدك الإلكتروني مُحقَّق بالفعل. يمكنك العودة إلى التطبيق.',
+                __('auth.email_verification.already_title'),
+                __('auth.email_verification.already_headline'),
+                __('auth.email_verification.already_body'),
                 '#2D6A4F',
             ],
             default => [
-                'رابط غير صالح',
-                'تعذّر التحقق',
-                'الرابط غير صالح أو انتهت صلاحيته. افتح التطبيق واطلب رابط تحقق جديد.',
+                __('auth.email_verification.invalid_title'),
+                __('auth.email_verification.invalid_headline'),
+                __('auth.email_verification.invalid_body'),
                 '#B91C1C',
             ],
         };
@@ -101,10 +101,11 @@ final class EmailVerificationController extends Controller
         $title = htmlspecialchars($title, ENT_QUOTES | ENT_HTML5, 'UTF-8');
         $headline = htmlspecialchars($headline, ENT_QUOTES | ENT_HTML5, 'UTF-8');
         $body = htmlspecialchars($body, ENT_QUOTES | ENT_HTML5, 'UTF-8');
+        $lang = htmlspecialchars(str_replace('_', '-', app()->getLocale()), ENT_QUOTES | ENT_HTML5, 'UTF-8');
 
         $html = <<<HTML
 <!doctype html>
-<html lang="ar" dir="rtl">
+<html lang="{$lang}" dir="ltr">
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">

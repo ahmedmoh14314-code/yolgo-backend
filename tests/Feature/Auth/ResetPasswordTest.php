@@ -33,7 +33,7 @@ it('resets the password with a valid code, burns the code, and revokes sessions'
         'password' => 'new-password-2',
         'password_confirmation' => 'new-password-2',
     ])->assertOk()
-        ->assertJsonPath('data.message', 'تم تحديث كلمة المرور بنجاح. يمكنك تسجيل الدخول الآن.');
+        ->assertJsonPath('data.message', 'Your password has been updated. You can sign in now.');
 
     $user->refresh();
     expect(Hash::check('new-password-2', (string) $user->password))->toBeTrue();

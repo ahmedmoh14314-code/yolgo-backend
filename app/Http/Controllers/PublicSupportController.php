@@ -14,15 +14,19 @@ final class PublicSupportController extends Controller
     public function __invoke(SubmitPublicSupportRequest $request): RedirectResponse
     {
         $validated = $request->validated();
+
+        // The message goes to the Yolgo team, so it is written in the default
+        // locale — not in whatever language the visitor's browser asked for.
+        $staffLocale = (string) config('app.default_locale', 'en');
         $category = match ($validated['category']) {
-            'safety' => 'بلاغ أمان أو إساءة',
-            'account_deletion' => 'حذف الحساب والبيانات',
-            'privacy' => 'خصوصية وبيانات',
-            'other' => 'طلب آخر',
-            default => 'دعم فني',
+            'safety' => __('support.categories.safety', [], $staffLocale),
+            'account_deletion' => __('support.categories.account_deletion', [], $staffLocale),
+            'privacy' => __('support.categories.privacy', [], $staffLocale),
+            'other' => __('support.categories.other', [], $staffLocale),
+            default => __('support.categories.support', [], $staffLocale),
         };
 
-        Mail::to(config('yolgo.support_email'))->send(new PublicSupportMessage(
+        Mail::to(config('yolgo.support_email'))->locale($staffLocale)->send(new PublicSupportMessage(
             senderName: $validated['name'],
             senderEmail: $validated['email'],
             category: $category,
@@ -32,7 +36,7 @@ final class PublicSupportController extends Controller
 
         return redirect('/support#support-form')->with(
             'status',
-            'وصلت رسالتك. سيراجعها فريق رحّال ويرد عبر بريدك الإلكتروني.',
+            __('support.public_sent'),
         );
     }
 }

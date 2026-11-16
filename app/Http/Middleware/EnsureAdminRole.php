@@ -27,7 +27,7 @@ class EnsureAdminRole
         $admin = $request->user();
 
         if (! $admin instanceof AdminUser || ! in_array($admin->role, $roles, true)) {
-            throw new AuthorizationException('ليست لديك صلاحية لتنفيذ هذه العملية.');
+            throw new AuthorizationException(__('errors.forbidden'));
         }
 
         return $next($request);

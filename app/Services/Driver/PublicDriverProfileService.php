@@ -120,7 +120,7 @@ final class PublicDriverProfileService
         $first = trim($first);
         $last = trim($last);
         if ($first === '' && $last === '') {
-            return 'مستخدم';
+            return __('common.fallback_user_name');
         }
         $initial = $last !== '' ? mb_substr($last, 0, 1).'.' : '';
 

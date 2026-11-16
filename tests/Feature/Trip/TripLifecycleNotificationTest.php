@@ -255,7 +255,7 @@ it('declares database + fcm channels and a leak-free payload shape', function ()
     expect($started->via($driver))->toContain('database')->toContain('fcm');
     $startedFcm = $started->toFcm($driver);
     expect($startedFcm)->toHaveKeys(['title', 'body', 'data']);
-    expect($startedFcm['title'])->toBe('بدأت رحلتك');
+    expect($startedFcm['title'])->toBe('Your trip has started');
     expect($startedFcm['data']['type'])->toBe('trip_started');
     expect($startedFcm['data']['trip_id'])->toBe($trip->id);
     expect($startedFcm['data']['seat_request_id'])->toBe(42);
@@ -264,7 +264,7 @@ it('declares database + fcm channels and a leak-free payload shape', function ()
     $completed = new TripCompleted($trip, 42);
     expect($completed->via($driver))->toContain('database')->toContain('fcm');
     $completedFcm = $completed->toFcm($driver);
-    expect($completedFcm['title'])->toBe('تم انتهاء رحلتك');
+    expect($completedFcm['title'])->toBe('Your trip is complete');
     expect($completedFcm['data']['type'])->toBe('trip_completed');
     expect($completedFcm['data']['trip_id'])->toBe($trip->id);
     expect($completed->toArray($driver))->not->toHaveKey('phone');

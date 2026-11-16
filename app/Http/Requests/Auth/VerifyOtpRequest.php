@@ -29,8 +29,8 @@ final class VerifyOtpRequest extends FormRequest
     public function messages(): array
     {
         return [
-            'code.required' => 'رمز التحقق مطلوب.',
-            'code.regex' => 'رمز التحقق يجب أن يكون 6 أرقام.',
+            'code.required' => __('auth.validation.otp_required'),
+            'code.regex' => __('auth.validation.otp_format'),
         ];
     }
 }

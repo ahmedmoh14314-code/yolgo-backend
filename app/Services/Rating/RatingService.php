@@ -33,7 +33,7 @@ final class RatingService
         // a forged self-booking can never reach the write.
         if ($caller->id === $driverId) {
             throw ValidationException::withMessages([
-                'seat_request_id' => 'لا يمكنك تقييم نفسك.',
+                'seat_request_id' => __('ratings.errors.self_rating'),
             ]);
         }
 
@@ -44,17 +44,17 @@ final class RatingService
 
         if ($seatRequest->user_id !== $caller->id) {
             throw ValidationException::withMessages([
-                'seat_request_id' => 'هذا الحجز ليس خاصاً بك.',
+                'seat_request_id' => __('ratings.errors.not_your_booking'),
             ]);
         }
         if ($seatRequest->trip->driver_id !== $driverId) {
             throw ValidationException::withMessages([
-                'seat_request_id' => 'هذا الحجز ليس مع هذا السائق.',
+                'seat_request_id' => __('ratings.errors.wrong_driver'),
             ]);
         }
         if ($seatRequest->status !== SeatRequest::STATUS_ACCEPTED) {
             throw ValidationException::withMessages([
-                'seat_request_id' => 'يمكن التقييم فقط بعد قبول الحجز.',
+                'seat_request_id' => __('ratings.errors.not_accepted'),
             ]);
         }
         // A rating must reflect a ride that actually happened. Auto-completed
@@ -62,7 +62,7 @@ final class RatingService
         // system-completion.
         if ($seatRequest->trip->status !== Trip::STATUS_COMPLETED) {
             throw ValidationException::withMessages([
-                'seat_request_id' => 'يمكن التقييم فقط بعد اكتمال الرحلة.',
+                'seat_request_id' => __('ratings.errors.trip_not_completed'),
             ]);
         }
 

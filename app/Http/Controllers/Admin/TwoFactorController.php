@@ -68,7 +68,7 @@ class TwoFactorController extends Controller
         $admin = $request->user();
 
         if (! $this->twoFactor->verify($admin, (string) $request->validated('code'))) {
-            throw ValidationException::withMessages(['code' => 'الرمز غير صحيح.']);
+            throw ValidationException::withMessages(['code' => __('admin.two_factor.invalid_code')]);
         }
 
         $session = $this->auth->issueSession($admin);

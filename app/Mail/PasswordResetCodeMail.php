@@ -23,7 +23,7 @@ final class PasswordResetCodeMail extends Mailable
     {
         return new Envelope(
             from: new Address((string) config('mail.from.address'), (string) config('mail.from.name')),
-            subject: 'رمز استعادة كلمة المرور - رحّال',
+            subject: __('mail.password_reset.subject'),
         );
     }
 

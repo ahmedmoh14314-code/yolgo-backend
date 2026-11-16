@@ -12,6 +12,7 @@ use App\Exceptions\StateConflictException;
 use App\Http\Middleware\EnsureAdminRole;
 use App\Http\Middleware\EnsureIdempotency;
 use App\Http\Middleware\EnsureNotSuspended;
+use App\Http\Middleware\SetLocale;
 use App\Support\ApiResponse\ErrorEnvelope;
 use Illuminate\Auth\Access\AuthorizationException;
 use Illuminate\Auth\AuthenticationException;
@@ -45,6 +46,9 @@ return Application::configure(basePath: dirname(__DIR__))
         },
     )
     ->withMiddleware(function (Middleware $middleware): void {
+        // Global so pre-routing errors (404, 405) are localized too.
+        $middleware->prepend(SetLocale::class);
+
         $middleware->alias([
             'idempotency' => EnsureIdempotency::class,
             'admin.role' => EnsureAdminRole::class,
@@ -84,7 +88,7 @@ return Application::configure(basePath: dirname(__DIR__))
 
             return ErrorEnvelope::make(
                 code: 'validation_error',
-                message: 'البيانات المقدمة غير صالحة.',
+                message: __('errors.validation_error'),
                 status: 422,
                 details: $details,
             );
@@ -93,7 +97,7 @@ return Application::configure(basePath: dirname(__DIR__))
         $exceptions->render(function (AuthenticationException $e) {
             return ErrorEnvelope::make(
                 code: 'unauthenticated',
-                message: 'يجب تسجيل الدخول للقيام بهذه العملية.',
+                message: __('errors.unauthenticated'),
                 status: 401,
             );
         });
@@ -103,7 +107,7 @@ return Application::configure(basePath: dirname(__DIR__))
             // audience / issuer / expiry / unverified email).
             return ErrorEnvelope::make(
                 code: 'invalid_google_token',
-                message: 'تعذّر التحقق من حساب Google. حاول مرة أخرى.',
+                message: __('errors.invalid_google_token'),
                 status: 401,
             );
         });
@@ -111,7 +115,7 @@ return Application::configure(basePath: dirname(__DIR__))
         $exceptions->render(function (AuthorizationException $e) {
             return ErrorEnvelope::make(
                 code: 'forbidden',
-                message: 'ليست لديك صلاحية لتنفيذ هذه العملية.',
+                message: __('errors.forbidden'),
                 status: 403,
             );
         });
@@ -119,7 +123,7 @@ return Application::configure(basePath: dirname(__DIR__))
         $exceptions->render(function (AccessDeniedHttpException $e) {
             return ErrorEnvelope::make(
                 code: 'forbidden',
-                message: 'ليست لديك صلاحية لتنفيذ هذه العملية.',
+                message: __('errors.forbidden'),
                 status: 403,
             );
         });
@@ -131,7 +135,7 @@ return Application::configure(basePath: dirname(__DIR__))
 
             return ErrorEnvelope::make(
                 code: 'not_found',
-                message: 'المسار أو العنصر المطلوب غير موجود.',
+                message: __('errors.not_found'),
                 status: 404,
             );
         });
@@ -143,7 +147,7 @@ return Application::configure(basePath: dirname(__DIR__))
 
             return ErrorEnvelope::make(
                 code: 'rate_limited',
-                message: 'عدد كبير من المحاولات. حاول لاحقاً.',
+                message: __('errors.rate_limited'),
                 status: 429,
             );
         });
@@ -151,7 +155,7 @@ return Application::configure(basePath: dirname(__DIR__))
         $exceptions->render(function (IdempotencyConflictException $e) {
             return ErrorEnvelope::make(
                 code: 'idempotency_conflict',
-                message: 'مفتاح التكرار مستخدم مع محتوى مختلف.',
+                message: __('errors.idempotency_conflict'),
                 status: 409,
             );
         });
@@ -159,7 +163,7 @@ return Application::configure(basePath: dirname(__DIR__))
         $exceptions->render(function (AdminAccountDisabledException $e) {
             return ErrorEnvelope::make(
                 code: 'account_disabled',
-                message: 'هذا الحساب الإداري معطّل.',
+                message: __('errors.account_disabled'),
                 status: 403,
             );
         });
@@ -169,7 +173,7 @@ return Application::configure(basePath: dirname(__DIR__))
             // admin, or the suspension window to the (suspended) user.
             return ErrorEnvelope::make(
                 code: 'account_suspended',
-                message: 'تم إيقاف هذا الحساب. لمزيد من المعلومات تواصل مع الدعم.',
+                message: __('errors.account_suspended'),
                 status: 403,
             );
         });
@@ -177,7 +181,7 @@ return Application::configure(basePath: dirname(__DIR__))
         $exceptions->render(function (StateConflictException $e) {
             return ErrorEnvelope::make(
                 code: 'state_conflict',
-                message: $e->getMessage() ?: 'لا يمكن تنفيذ هذه العملية في الحالة الراهنة.',
+                message: $e->getMessage() ?: __('errors.state_conflict'),
                 status: 409,
             );
         });
@@ -185,15 +189,15 @@ return Application::configure(basePath: dirname(__DIR__))
         $exceptions->render(function (CannotBookWithActiveTripException $e) {
             return ErrorEnvelope::make(
                 code: 'cannot_book_with_active_trip',
-                message: 'لا يمكنك حجز رحلة أخرى أثناء وجود رحلة نشطة لديك كسائق. أنهِ أو ألغِ رحلتك أولًا.',
+                message: __('errors.cannot_book_with_active_trip'),
                 status: 409,
             );
         });
 
         $exceptions->render(function (DriverNotEligibleException $e) {
             // Surface the specific blocker codes to the client so the
-            // mobile app can show an actionable message (e.g. "أضف صورة
-            // شخصية") instead of a generic "complete your profile".
+            // mobile app can show an actionable message (e.g. "add a profile
+            // photo") instead of a generic "complete your profile".
             $details = array_map(
                 static fn (string $code): array => [
                     'field' => 'profile',
@@ -205,7 +209,7 @@ return Application::configure(basePath: dirname(__DIR__))
 
             return ErrorEnvelope::make(
                 code: 'driver_not_eligible',
-                message: 'يجب إكمال ملفك الشخصي قبل نشر رحلة.',
+                message: __('errors.driver_not_eligible'),
                 status: 403,
                 details: $details,
             );
@@ -222,7 +226,7 @@ return Application::configure(basePath: dirname(__DIR__))
 
             return ErrorEnvelope::make(
                 code: 'internal_error',
-                message: 'حدث خطأ غير متوقع.',
+                message: __('errors.internal_error'),
                 status: 500,
             );
         });

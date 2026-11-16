@@ -38,10 +38,10 @@ final class ChangeEmailRequest extends FormRequest
     public function messages(): array
     {
         return [
-            'email.required' => 'البريد الإلكتروني مطلوب.',
-            'email.email' => 'أدخل بريداً إلكترونياً صحيحاً.',
-            'email.unique' => 'هذا البريد مستخدم من قبل مستخدم آخر.',
-            'email.max' => 'البريد طويل جداً.',
+            'email.required' => __('auth.validation.email_required'),
+            'email.email' => __('auth.validation.email_enter_valid'),
+            'email.unique' => __('auth.validation.email_used_by_another'),
+            'email.max' => __('auth.validation.email_too_long'),
         ];
     }
 }

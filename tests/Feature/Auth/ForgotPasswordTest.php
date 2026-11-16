@@ -16,7 +16,7 @@ it('issues a reset code and emails it to a registered address', function () {
 
     $this->postJson('/v1/auth/forgot-password', ['email' => 'u@demo.test'])
         ->assertOk()
-        ->assertJsonPath('data.message', 'إذا كان هذا البريد مسجلاً لدينا، فستصلك رسالة تحتوي على رمز الاستعادة.');
+        ->assertJsonPath('data.message', 'If this email address is registered with us, you will receive an email with a reset code.');
 
     expect(PasswordResetCode::where('email', 'u@demo.test')->count())->toBe(1);
     Mail::assertSent(PasswordResetCodeMail::class);
@@ -25,7 +25,7 @@ it('issues a reset code and emails it to a registered address', function () {
 it('returns the same neutral 200 for an unknown email and sends nothing (enumeration-safe)', function () {
     $this->postJson('/v1/auth/forgot-password', ['email' => 'nobody@demo.test'])
         ->assertOk()
-        ->assertJsonPath('data.message', 'إذا كان هذا البريد مسجلاً لدينا، فستصلك رسالة تحتوي على رمز الاستعادة.');
+        ->assertJsonPath('data.message', 'If this email address is registered with us, you will receive an email with a reset code.');
 
     expect(PasswordResetCode::count())->toBe(0);
     Mail::assertNothingSent();

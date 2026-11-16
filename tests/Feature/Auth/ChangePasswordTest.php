@@ -19,7 +19,7 @@ it('changes the password when current password is correct', function () {
     ]);
 
     $response->assertOk();
-    $response->assertJsonPath('data.message', 'تم تحديث كلمة المرور بنجاح.');
+    $response->assertJsonPath('data.message', 'Your password has been updated.');
 
     $user->refresh();
     expect(Hash::check('new-password-456', (string) $user->password))->toBeTrue();
@@ -111,7 +111,7 @@ it('rejects a Google-only account with password_unavailable, not a wrong-passwor
 
     $response->assertStatus(422);
     $response->assertJsonPath('error.code', 'password_unavailable');
-    expect($response->json('error.message'))->toContain('استعادة كلمة المرور عبر البريد الإلكتروني');
+    expect($response->json('error.message'))->toContain('Use password reset by email');
 });
 
 it('rejects unauthenticated callers with 401', function () {

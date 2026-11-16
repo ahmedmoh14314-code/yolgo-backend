@@ -1,7 +1,7 @@
 
 --
-رحّال
-للمساعدة: {{ config('yolgo.support_email') }}
-سياسة الخصوصية: {{ rtrim(config('yolgo.website_url'), '/') }}/privacy
-شروط الاستخدام: {{ rtrim(config('yolgo.website_url'), '/') }}/terms
-الدعم: {{ rtrim(config('yolgo.website_url'), '/') }}/support
+{{ __('mail.brand') }}
+{{ __('mail.footer.help') }} {{ config('yolgo.support_email') }}
+{{ __('mail.footer.privacy') }}: {{ rtrim(config('yolgo.website_url'), '/') }}/privacy
+{{ __('mail.footer.terms') }}: {{ rtrim(config('yolgo.website_url'), '/') }}/terms
+{{ __('mail.footer.support') }}: {{ rtrim(config('yolgo.website_url'), '/') }}/support

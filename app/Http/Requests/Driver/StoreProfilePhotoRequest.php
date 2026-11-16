@@ -52,13 +52,13 @@ final class StoreProfilePhotoRequest extends FormRequest
     public function messages(): array
     {
         return [
-            'photo.required_without' => 'الصورة مطلوبة.',
-            'photo.image' => 'الملف يجب أن يكون صورة.',
-            'photo.mimes' => 'يجب أن تكون الصورة بصيغة jpeg أو png أو webp.',
-            'photo.max' => 'حجم الصورة لا يجب أن يتجاوز 5 ميغابايت.',
-            'photo_base64.required_without' => 'الصورة مطلوبة.',
-            'photo_base64.string' => 'صيغة الصورة غير صالحة.',
-            'photo_name.required_with' => 'اسم الملف مطلوب.',
+            'photo.required_without' => __('drivers.validation.photo_required'),
+            'photo.image' => __('drivers.validation.photo_image'),
+            'photo.mimes' => __('drivers.validation.photo_mimes'),
+            'photo.max' => __('drivers.validation.photo_max_size'),
+            'photo_base64.required_without' => __('drivers.validation.photo_required'),
+            'photo_base64.string' => __('drivers.validation.photo_invalid_format'),
+            'photo_name.required_with' => __('drivers.validation.photo_name_required'),
         ];
     }
 }

@@ -16,8 +16,8 @@ use Illuminate\Notifications\Notification;
  * Example usage from a future admin controller:
  *
  *   $user->notify(new AdminBroadcast(
- *       title: 'تحديث الشروط',
- *       body:  'تم تحديث شروط الاستخدام. يرجى مراجعتها.',
+ *       title: 'Terms updated',
+ *       body:  'Our Terms of Use have been updated. Please review them.',
  *       cta:   ['screen' => 'Terms'],
  *   ));
  */

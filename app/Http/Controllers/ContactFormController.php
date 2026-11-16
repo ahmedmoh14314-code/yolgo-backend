@@ -16,7 +16,9 @@ final class ContactFormController extends Controller
         $validated = $request->validated();
         $user = $request->user();
 
-        Mail::to(config('mail.from.address'))->send(
+        // Addressed to the Yolgo team: written in the default locale, not the
+        // sender's request language.
+        Mail::to(config('mail.from.address'))->locale((string) config('app.default_locale', 'en'))->send(
             new AuthenticatedContactMessage(
                 senderName: "{$user->first_name} {$user->last_name}",
                 senderEmail: $user->email,
@@ -27,7 +29,7 @@ final class ContactFormController extends Controller
         );
 
         return new JsonResponse([
-            'data' => ['message' => 'تم إرسال رسالتك بنجاح. سنتواصل معك قريباً.'],
+            'data' => ['message' => __('support.contact_sent')],
         ]);
     }
 }

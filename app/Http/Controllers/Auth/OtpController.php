@@ -51,22 +51,22 @@ final class OtpController extends Controller
             OtpVerificationResult::Verified => response()->noContent(),
             OtpVerificationResult::Invalid => ErrorEnvelope::make(
                 code: 'otp_invalid',
-                message: 'رمز التحقق غير صحيح.',
+                message: __('auth.otp.invalid'),
                 status: 422,
             ),
             OtpVerificationResult::Expired => ErrorEnvelope::make(
                 code: 'otp_expired',
-                message: 'انتهت صلاحية رمز التحقق. اطلب رمزاً جديداً.',
+                message: __('auth.otp.expired'),
                 status: 422,
             ),
             OtpVerificationResult::TooManyAttempts => ErrorEnvelope::make(
                 code: 'otp_too_many_attempts',
-                message: 'تم تجاوز عدد المحاولات المسموح به. اطلب رمزاً جديداً.',
+                message: __('auth.otp.too_many_attempts'),
                 status: 422,
             ),
             OtpVerificationResult::NotFound => ErrorEnvelope::make(
                 code: 'otp_not_found',
-                message: 'لا يوجد رمز تحقق نشط. اطلب رمزاً جديداً.',
+                message: __('auth.otp.not_found'),
                 status: 404,
             ),
         };

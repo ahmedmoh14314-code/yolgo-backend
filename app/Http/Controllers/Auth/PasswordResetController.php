@@ -31,7 +31,7 @@ final class PasswordResetController extends Controller
     {
         return ErrorEnvelope::make(
             code: 'otp_invalid',
-            message: 'الرمز غير صحيح أو منتهي الصلاحية. تأكد من الرمز أو اطلب رمزاً جديداً.',
+            message: __('auth.password_reset.invalid_code'),
             status: 422,
         );
     }
@@ -54,8 +54,8 @@ final class PasswordResetController extends Controller
         $request->validate([
             'email' => ['required', 'string', 'email', 'max:255'],
         ], [
-            'email.required' => 'البريد الإلكتروني مطلوب.',
-            'email.email' => 'البريد الإلكتروني غير صالح.',
+            'email.required' => __('auth.validation.email_required'),
+            'email.email' => __('auth.validation.email_invalid'),
         ]);
 
         $email = strtolower(trim((string) $request->input('email')));
@@ -82,7 +82,7 @@ final class PasswordResetController extends Controller
 
         return new JsonResponse([
             'data' => [
-                'message' => 'إذا كان هذا البريد مسجلاً لدينا، فستصلك رسالة تحتوي على رمز الاستعادة.',
+                'message' => __('auth.password_reset.code_sent'),
             ],
         ]);
     }
@@ -103,14 +103,14 @@ final class PasswordResetController extends Controller
             'code' => ['required', 'string', 'size:6', 'regex:/^[0-9]{6}$/'],
             'password' => ['required', 'string', 'min:8', 'confirmed'],
         ], [
-            'email.required' => 'البريد الإلكتروني مطلوب.',
-            'email.email' => 'البريد الإلكتروني غير صالح.',
-            'code.required' => 'رمز الاستعادة مطلوب.',
-            'code.size' => 'الرمز يجب أن يتكون من 6 أرقام.',
-            'code.regex' => 'الرمز يجب أن يتكون من 6 أرقام.',
-            'password.required' => 'كلمة المرور الجديدة مطلوبة.',
-            'password.min' => 'كلمة المرور يجب أن تكون 8 أحرف على الأقل.',
-            'password.confirmed' => 'تأكيد كلمة المرور غير مطابق.',
+            'email.required' => __('auth.validation.email_required'),
+            'email.email' => __('auth.validation.email_invalid'),
+            'code.required' => __('auth.validation.reset_code_required'),
+            'code.size' => __('auth.validation.reset_code_format'),
+            'code.regex' => __('auth.validation.reset_code_format'),
+            'password.required' => __('auth.validation.new_password_required'),
+            'password.min' => __('auth.validation.password_min'),
+            'password.confirmed' => __('auth.validation.password_confirmed'),
         ]);
 
         $email = strtolower(trim((string) $request->input('email')));
@@ -138,7 +138,7 @@ final class PasswordResetController extends Controller
                 // otp_too_many_attempts. 429 stays reserved for throttling.
                 return ErrorEnvelope::make(
                     code: 'otp_too_many_attempts',
-                    message: 'تم تجاوز عدد المحاولات المسموح. يرجى طلب رمز جديد.',
+                    message: __('auth.password_reset.too_many_attempts'),
                     status: 422,
                 );
             }
@@ -157,7 +157,7 @@ final class PasswordResetController extends Controller
 
                 return ErrorEnvelope::make(
                     code: 'not_found',
-                    message: 'الحساب غير موجود.',
+                    message: __('auth.password_reset.account_not_found'),
                     status: 404,
                 );
             }
@@ -183,7 +183,7 @@ final class PasswordResetController extends Controller
 
         return new JsonResponse([
             'data' => [
-                'message' => 'تم تحديث كلمة المرور بنجاح. يمكنك تسجيل الدخول الآن.',
+                'message' => __('auth.password_reset.reset_success'),
             ],
         ]);
     }
@@ -211,7 +211,7 @@ final class PasswordResetController extends Controller
         if (! $request->user()->hasUsablePassword()) {
             return ErrorEnvelope::make(
                 code: 'password_unavailable',
-                message: 'لا يمكنك تغيير كلمة المرور الحالية لهذا الحساب. استخدم استعادة كلمة المرور عبر البريد الإلكتروني لتعيين كلمة مرور جديدة.',
+                message: __('auth.password_change.no_current_password'),
                 status: 422,
             );
         }
@@ -220,11 +220,11 @@ final class PasswordResetController extends Controller
             'current_password' => ['required', 'string'],
             'password' => ['required', 'string', 'min:8', 'confirmed', 'different:current_password'],
         ], [
-            'current_password.required' => 'كلمة المرور الحالية مطلوبة.',
-            'password.required' => 'كلمة المرور الجديدة مطلوبة.',
-            'password.min' => 'كلمة المرور يجب أن تكون 8 أحرف على الأقل.',
-            'password.confirmed' => 'تأكيد كلمة المرور غير مطابق.',
-            'password.different' => 'كلمة المرور الجديدة يجب أن تختلف عن الحالية.',
+            'current_password.required' => __('auth.validation.current_password_required'),
+            'password.required' => __('auth.validation.new_password_required'),
+            'password.min' => __('auth.validation.password_min'),
+            'password.confirmed' => __('auth.validation.password_confirmed'),
+            'password.different' => __('auth.validation.password_different'),
         ]);
 
         $user = $request->user();
@@ -235,7 +235,7 @@ final class PasswordResetController extends Controller
             // Field-scoped validation error via the central handler — same
             // envelope shape as every other validation failure in the app.
             throw ValidationException::withMessages([
-                'current_password' => 'كلمة المرور الحالية غير صحيحة.',
+                'current_password' => __('auth.password_change.current_password_incorrect'),
             ]);
         }
 
@@ -251,7 +251,7 @@ final class PasswordResetController extends Controller
 
         return new JsonResponse([
             'data' => [
-                'message' => 'تم تحديث كلمة المرور بنجاح.',
+                'message' => __('auth.password_change.success'),
             ],
         ]);
     }

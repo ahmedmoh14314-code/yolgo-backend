@@ -49,7 +49,7 @@ class StoreModerationCaseRequest extends FormRequest
             }
 
             if (! $modelClass::query()->whereKey((int) $id)->exists()) {
-                $validator->errors()->add('subject_id', 'الهدف المحدد غير موجود.');
+                $validator->errors()->add('subject_id', __('admin.validation.subject_not_found'));
             }
         });
     }

@@ -53,10 +53,10 @@ final class SeatRequestCreated extends Notification implements ShouldQueue
         $riderName = (string) $this->seatRequest->user?->first_name;
 
         return [
-            'title' => 'طلب حجز جديد',
+            'title' => __('notifications.seat_request_created.title'),
             'body' => $riderName !== ''
-                ? "طلب {$riderName} الانضمام إلى رحلتك."
-                : 'وصلك طلب حجز جديد.',
+                ? __('notifications.seat_request_created.body_with_rider', ['rider' => $riderName])
+                : __('notifications.seat_request_created.body'),
             'data' => $this->toArray($notifiable),
         ];
     }

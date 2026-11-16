@@ -30,9 +30,9 @@ final class LoginRequest extends FormRequest
     public function messages(): array
     {
         return [
-            'email.required' => 'البريد الإلكتروني مطلوب.',
-            'email.email' => 'البريد الإلكتروني غير صالح.',
-            'password.required' => 'كلمة المرور مطلوبة.',
+            'email.required' => __('auth.validation.email_required'),
+            'email.email' => __('auth.validation.email_invalid'),
+            'password.required' => __('auth.validation.password_required'),
         ];
     }
 }

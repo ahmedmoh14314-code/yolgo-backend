@@ -50,6 +50,12 @@ jobs:
       - name: Validate Composer metadata
         run: composer validate --strict --no-check-publish
 
+      # Laravel's bootstrap reads .env; without one, phpdotenv's suppressed
+      # file read surfaces as a PHPUnit warning on every test and hides real
+      # warnings. phpunit.xml and the job env still take precedence.
+      - name: Prepare environment file
+        run: cp .env.example .env
+
       - name: Install dependencies
         run: composer install --prefer-dist --no-interaction --no-progress
 

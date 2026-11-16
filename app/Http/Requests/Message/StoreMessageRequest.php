@@ -31,8 +31,8 @@ final class StoreMessageRequest extends FormRequest
     public function messages(): array
     {
         return [
-            'body.required' => 'نص الرسالة مطلوب.',
-            'body.max' => 'الرسالة لا يمكن أن تتجاوز 2000 حرف.',
+            'body.required' => __('chat.validation.body_required'),
+            'body.max' => __('chat.validation.body_max'),
         ];
     }
 }

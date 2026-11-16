@@ -71,7 +71,7 @@ final class TripLifecycle
 
         if (! in_array($to, $allowed, true)) {
             throw new StateConflictException(
-                $conflictMessage ?? 'لا يمكن تنفيذ هذا الإجراء على الرحلة في حالتها الحالية.'
+                $conflictMessage ?? __('trips.errors.invalid_transition')
             );
         }
 

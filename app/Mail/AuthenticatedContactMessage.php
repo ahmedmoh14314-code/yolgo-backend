@@ -23,7 +23,7 @@ final class AuthenticatedContactMessage extends Mailable
     {
         return new Envelope(
             from: new Address((string) config('mail.from.address'), (string) config('mail.from.name')),
-            subject: 'اتصل بنا: '.$this->contactSubject,
+            subject: __('mail.contact.subject', ['subject' => $this->contactSubject]),
         );
     }
 

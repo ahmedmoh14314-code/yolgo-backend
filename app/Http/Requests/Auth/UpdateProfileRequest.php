@@ -39,12 +39,12 @@ final class UpdateProfileRequest extends FormRequest
     public function messages(): array
     {
         return [
-            'first_name.max' => 'الاسم الأول طويل جداً.',
-            'last_name.max' => 'اسم العائلة طويل جداً.',
-            'email.email' => 'البريد الإلكتروني غير صالح.',
-            'email.unique' => 'البريد الإلكتروني مستخدم بالفعل.',
-            'phone.regex' => 'رقم الهاتف غير صالح.',
-            'phone.unique' => 'رقم الهاتف مستخدم بالفعل.',
+            'first_name.max' => __('auth.validation.first_name_too_long'),
+            'last_name.max' => __('auth.validation.last_name_too_long'),
+            'email.email' => __('auth.validation.email_invalid'),
+            'email.unique' => __('auth.validation.email_taken'),
+            'phone.regex' => __('auth.validation.phone_invalid'),
+            'phone.unique' => __('auth.validation.phone_taken'),
         ];
     }
 }

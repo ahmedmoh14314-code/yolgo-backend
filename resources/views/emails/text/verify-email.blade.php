@@ -1,11 +1,11 @@
-رحّال
+{{ __('mail.brand') }}
 
-تأكيد البريد الإلكتروني
+{{ __('mail.verify_email.heading') }}
 
-مرحباً،
+{{ __('mail.verify_email.greeting') }}
 
-استخدم الرابط التالي لتأكيد بريدك الإلكتروني ومتابعة استخدام رحّال:
+{{ __('mail.verify_email.text_intro') }}
 {!! $verificationUrl !!}
 
-إذا لم تنشئ حساباً في رحّال، يمكنك تجاهل هذه الرسالة.
+{{ __('mail.verify_email.ignore') }}
 @include('emails.text.footer')

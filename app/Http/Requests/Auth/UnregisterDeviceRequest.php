@@ -29,7 +29,7 @@ class UnregisterDeviceRequest extends FormRequest
     public function messages(): array
     {
         return [
-            'token.required' => 'رمز الجهاز مطلوب.',
+            'token.required' => __('auth.validation.device_token_required'),
         ];
     }
 }
