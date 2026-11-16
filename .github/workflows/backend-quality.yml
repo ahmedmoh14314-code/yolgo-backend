@@ -3,7 +3,7 @@ name: Yolgo Backend Quality
 on:
   pull_request:
     branches:
-      - main
+      - "**"
   workflow_call:
 
 concurrency:
