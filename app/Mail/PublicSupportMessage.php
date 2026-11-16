@@ -24,7 +24,7 @@ final class PublicSupportMessage extends Mailable
         return new Envelope(
             from: new Address((string) config('mail.from.address'), (string) config('mail.from.name')),
             replyTo: [new Address($this->senderEmail, $this->senderName)],
-            subject: "موقع رحّال | {$this->category}: {$this->supportSubject}",
+            subject: __('mail.public_support.subject', ['category' => $this->category, 'subject' => $this->supportSubject]),
         );
     }
 

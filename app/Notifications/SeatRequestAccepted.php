@@ -49,10 +49,10 @@ final class SeatRequestAccepted extends Notification implements ShouldQueue
         $driverName = (string) $this->seatRequest->trip?->driver?->first_name;
 
         return [
-            'title' => 'تم قبول طلبك',
+            'title' => __('notifications.seat_request_accepted.title'),
             'body' => $driverName !== ''
-                ? "وافق {$driverName} على طلب حجزك."
-                : 'تم قبول طلب الحجز.',
+                ? __('notifications.seat_request_accepted.body_with_driver', ['driver' => $driverName])
+                : __('notifications.seat_request_accepted.body'),
             'data' => $this->toArray($notifiable),
         ];
     }

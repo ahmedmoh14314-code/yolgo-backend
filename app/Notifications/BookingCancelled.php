@@ -54,17 +54,17 @@ final class BookingCancelled extends Notification implements ShouldQueue
             // Pending withdrawal — only the rider can withdraw their own
             // request, so the recipient is always the driver.
             return [
-                'title' => 'تم سحب طلب الحجز',
-                'body' => 'سحب الراكب طلب حجزه قبل أن تقبله.',
+                'title' => __('notifications.booking_withdrawn.title'),
+                'body' => __('notifications.booking_withdrawn.body'),
                 'data' => $this->toArray($notifiable),
             ];
         }
 
         return [
-            'title' => 'تم إلغاء الحجز',
+            'title' => __('notifications.booking_cancelled.title'),
             'body' => $this->cancelledBy === 'rider'
-                ? 'ألغى الراكب حجزه قبل بدء الرحلة.'
-                : 'ألغى السائق حجزك قبل بدء الرحلة.',
+                ? __('notifications.booking_cancelled.body_by_rider')
+                : __('notifications.booking_cancelled.body_by_driver'),
             'data' => $this->toArray($notifiable),
         ];
     }

@@ -101,8 +101,8 @@ it('pending withdrawal push body says the request was withdrawn, not a booking c
         function ($notification) use ($driver) {
             $fcm = $notification->toFcm($driver);
 
-            return $fcm['title'] === 'تم سحب طلب الحجز'
-                && $fcm['body'] === 'سحب الراكب طلب حجزه قبل أن تقبله.';
+            return $fcm['title'] === 'Booking request withdrawn'
+                && $fcm['body'] === 'The rider withdrew their booking request before you accepted it.';
         },
     );
 });

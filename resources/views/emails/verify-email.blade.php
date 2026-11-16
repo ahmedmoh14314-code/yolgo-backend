@@ -1,16 +1,16 @@
 @extends('emails.layouts.branded')
 
-@section('title', 'تأكيد البريد الإلكتروني')
-@section('preheader', 'أكد بريدك الإلكتروني للمتابعة في رحّال.')
+@section('title', __('mail.verify_email.heading'))
+@section('preheader', __('mail.verify_email.preheader'))
 
 @section('content')
-    <h1 style="margin: 0 0 18px; color: #25211e; font-size: 25px; line-height: 1.5;">تأكيد البريد الإلكتروني</h1>
-    <p style="margin: 0 0 14px; color: #4f4742; font-size: 16px; line-height: 1.9;">مرحباً،</p>
-    <p style="margin: 0; color: #4f4742; font-size: 16px; line-height: 1.9;">اضغط على الزر التالي لتأكيد بريدك الإلكتروني ومتابعة استخدام رحّال.</p>
+    <h1 style="margin: 0 0 18px; color: #25211e; font-size: 25px; line-height: 1.5;">{{ __('mail.verify_email.heading') }}</h1>
+    <p style="margin: 0 0 14px; color: #4f4742; font-size: 16px; line-height: 1.9;">{{ __('mail.verify_email.greeting') }}</p>
+    <p style="margin: 0; color: #4f4742; font-size: 16px; line-height: 1.9;">{{ __('mail.verify_email.intro') }}</p>
 
-    @include('emails.components.action', ['url' => $verificationUrl, 'label' => 'تأكيد البريد الإلكتروني'])
+    @include('emails.components.action', ['url' => $verificationUrl, 'label' => __('mail.verify_email.action')])
 
-    <p style="margin: 0 0 18px; color: #6f655f; font-size: 14px; line-height: 1.8;">إذا لم تنشئ حساباً في رحّال، يمكنك تجاهل هذه الرسالة.</p>
-    <p style="margin: 0 0 8px; color: #6f655f; font-size: 13px; line-height: 1.8;">إذا تعذّر فتح الزر، انسخ الرابط التالي والصقه في المتصفح:</p>
+    <p style="margin: 0 0 18px; color: #6f655f; font-size: 14px; line-height: 1.8;">{{ __('mail.verify_email.ignore') }}</p>
+    <p style="margin: 0 0 8px; color: #6f655f; font-size: 13px; line-height: 1.8;">{{ __('mail.verify_email.fallback') }}</p>
     <p dir="ltr" style="margin: 0; color: #6f655f; font-size: 12px; line-height: 1.7; overflow-wrap: anywhere; text-align: left;"><a href="{{ $verificationUrl }}" style="color: #b94719;">{{ $verificationUrl }}</a></p>
 @endsection

@@ -52,11 +52,12 @@ final class TripStarted extends Notification implements ShouldQueue
     {
         $from = (string) $this->trip->origin_city;
         $to = (string) $this->trip->destination_city;
-        $route = ($from !== '' && $to !== '') ? " من {$from} إلى {$to}" : '';
 
         return [
-            'title' => 'بدأت رحلتك',
-            'body' => "انطلقت رحلتك{$route}.",
+            'title' => __('notifications.trip_started.title'),
+            'body' => ($from !== '' && $to !== '')
+                ? __('notifications.trip_started.body_with_route', ['from' => $from, 'to' => $to])
+                : __('notifications.trip_started.body'),
             'data' => $this->toArray($notifiable),
         ];
     }

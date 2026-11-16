@@ -50,8 +50,8 @@ final class TripCompleted extends Notification implements ShouldQueue
     public function toFcm(object $notifiable): array
     {
         return [
-            'title' => 'تم انتهاء رحلتك',
-            'body' => 'نتمنى لك رحلة موفقة — يمكنك الآن تقييم الرحلة.',
+            'title' => __('notifications.trip_completed.title'),
+            'body' => __('notifications.trip_completed.body'),
             'data' => $this->toArray($notifiable),
         ];
     }

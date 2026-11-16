@@ -17,13 +17,12 @@ final class VerifyEmailMail extends Mailable
 
     public function envelope(): Envelope
     {
-        // Explicit branded From: the display name is رحّال by code, so a
-        // stale MAIL_FROM_NAME on the server can never label this mail as
-        // "Laravel". The address stays config-driven — deliverability
-        // (SPF/DKIM alignment) is the server's concern.
+        // Explicit branded From, both parts config-driven (config/mail.php
+        // defaults the display name to "Yolgo"). Deliverability (SPF/DKIM
+        // alignment) is the server's concern.
         return new Envelope(
             from: new Address((string) config('mail.from.address'), (string) config('mail.from.name')),
-            subject: 'تأكيد البريد الإلكتروني - رحّال',
+            subject: __('mail.verify_email.subject'),
         );
     }
 

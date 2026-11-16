@@ -57,8 +57,8 @@ final class NewMessage extends Notification implements ShouldQueue
         $preview = (string) mb_substr($this->message->body, 0, 120);
 
         return [
-            'title' => $senderName !== '' ? $senderName : 'رسالة جديدة',
-            'body' => $preview !== '' ? $preview : 'وصلتك رسالة جديدة.',
+            'title' => $senderName !== '' ? $senderName : __('notifications.new_message.title'),
+            'body' => $preview !== '' ? $preview : __('notifications.new_message.body'),
             'data' => $this->toArray($notifiable),
         ];
     }

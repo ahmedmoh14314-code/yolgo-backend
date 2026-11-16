@@ -12,7 +12,7 @@ use Illuminate\Notifications\Notification;
 /**
  * Sent by the `trips:expire-stale` scheduler when it auto-completes a
  * zombie `in_progress` trip (the driver started it but never tapped
- * "اكتمل", and the zombie threshold passed). Goes to the trip's driver
+ * "Complete", and the zombie threshold passed). Goes to the trip's driver
  * AND every rider with an accepted seat request. No phone in payload.
  *
  * Payload mirrors the SeatRequest* convention: `toArray()` for the in-app
@@ -52,11 +52,12 @@ final class TripAutoCompletedBySystem extends Notification implements ShouldQueu
     {
         $from = (string) $this->trip->origin_city;
         $to = (string) $this->trip->destination_city;
-        $route = ($from !== '' && $to !== '') ? " من {$from} إلى {$to}" : '';
 
         return [
-            'title' => 'اكتملت الرحلة',
-            'body' => "تم إنهاء الرحلة{$route} تلقائياً بعد انتهاء وقتها.",
+            'title' => __('notifications.trip_auto_completed.title'),
+            'body' => ($from !== '' && $to !== '')
+                ? __('notifications.trip_auto_completed.body_with_route', ['from' => $from, 'to' => $to])
+                : __('notifications.trip_auto_completed.body'),
             'data' => $this->toArray($notifiable),
         ];
     }

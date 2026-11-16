@@ -1,10 +1,10 @@
-رحّال
+{{ __('mail.brand') }}
 
-رمز استعادة كلمة المرور
+{{ __('mail.password_reset.heading') }}
 
-استخدم الرمز التالي لإعادة تعيين كلمة المرور. الرمز صالح لمدة 15 دقيقة.
+{{ __('mail.password_reset.intro') }}
 
 {{ $code }}
 
-إذا لم تطلب استعادة كلمة المرور، يمكنك تجاهل هذا البريد.
+{{ __('mail.password_reset.ignore') }}
 @include('emails.text.footer')

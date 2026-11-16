@@ -45,10 +45,10 @@ final class TripCancelled extends Notification implements ShouldQueue
         $driverName = (string) $this->trip->driver?->first_name;
 
         return [
-            'title' => 'تم إلغاء الرحلة',
+            'title' => __('notifications.trip_cancelled.title'),
             'body' => $driverName !== ''
-                ? "ألغى {$driverName} الرحلة."
-                : 'ألغى السائق الرحلة.',
+                ? __('notifications.trip_cancelled.body_with_driver', ['driver' => $driverName])
+                : __('notifications.trip_cancelled.body'),
             'data' => $this->toArray($notifiable),
         ];
     }

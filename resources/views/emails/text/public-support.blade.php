@@ -1,11 +1,11 @@
-رحّال
+{{ __('mail.brand') }}
 
-رسالة من موقع رحّال
+{{ __('mail.public_support.heading') }}
 
-الاسم: {!! $senderName !!}
-البريد: {!! $senderEmail !!}
-التصنيف: {!! $category !!}
-الموضوع: {!! $supportSubject !!}
+{{ __('mail.labels.name') }}: {!! $senderName !!}
+{{ __('mail.labels.email') }}: {!! $senderEmail !!}
+{{ __('mail.labels.category') }}: {!! $category !!}
+{{ __('mail.labels.subject') }}: {!! $supportSubject !!}
 
 {!! $supportMessage !!}
 @include('emails.text.footer')

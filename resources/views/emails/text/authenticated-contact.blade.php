@@ -1,11 +1,11 @@
-رحّال
+{{ __('mail.brand') }}
 
-رسالة من تطبيق رحّال
+{{ __('mail.contact.heading') }}
 
-الاسم: {!! $senderName !!}
-البريد: {!! $senderEmail !!}
-الهاتف: {!! $senderPhone !!}
-الموضوع: {!! $contactSubject !!}
+{{ __('mail.labels.name') }}: {!! $senderName !!}
+{{ __('mail.labels.email') }}: {!! $senderEmail !!}
+{{ __('mail.labels.phone') }}: {!! $senderPhone !!}
+{{ __('mail.labels.subject') }}: {!! $contactSubject !!}
 
 {!! $contactMessage !!}
 @include('emails.text.footer')
