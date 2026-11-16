@@ -37,12 +37,16 @@ class User extends Authenticatable implements HasLocalePreference, MustVerifyEma
      * Laravel's notification sender renders every notification (push, email
      * verification) inside this locale, so the copy follows the recipient —
      * never the language of whoever's request triggered the event. There is
-     * no stored per-user preference yet, so every user gets the default
-     * locale; a future language setting only needs to change this method.
+     * stored `locale` is used when it is one of the supported locales;
+     * otherwise (unset, or a language no longer offered) the default.
      */
     public function preferredLocale(): string
     {
-        return (string) config('app.default_locale', 'en');
+        $supported = (array) config('app.supported_locales', []);
+
+        return is_string($this->locale) && in_array($this->locale, $supported, true)
+            ? $this->locale
+            : (string) config('app.default_locale', 'en');
     }
 
     /**

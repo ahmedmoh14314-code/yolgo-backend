@@ -16,9 +16,8 @@ return [
         'already_cancelled' => 'Trip is already cancelled.',
         'already_completed' => 'Trip is already completed.',
         'ended_cannot_edit' => 'This trip has ended and can no longer be edited.',
-        // The mobile EditTripScreen currently matches "4" in this message and
-        // "seat" in the two seat messages below to pick a UI response. Keep
-        // them until the app switches to stable error codes.
+        // Mobile builds before error.reason existed matched "4" here and
+        // "seat" in the two seat messages below; current builds use reasons.
         'edit_window_closed' => 'A trip cannot be edited less than 4 hours before departure.',
         'seats_exceed_capacity' => 'The number of seats cannot exceed the vehicle capacity.',
         'seats_below_accepted' => 'The number of seats cannot be lower than the number of accepted passengers.',

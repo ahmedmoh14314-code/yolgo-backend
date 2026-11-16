@@ -96,8 +96,8 @@ return [
     |
     | `supported_locales` lists the locales SetLocale may select from the
     | Accept-Language header (comma-separated in APP_SUPPORTED_LOCALES).
-    | Anything else falls back to `default_locale`. Add "tr" once the Turkish
-    | lang/tr files exist.
+    | Anything else falls back to `default_locale`. English and Turkish ship
+    | complete lang/en and lang/tr files.
     |
     */
 
@@ -105,7 +105,7 @@ return [
 
     'supported_locales' => array_values(array_filter(array_map(
         'trim',
-        explode(',', (string) env('APP_SUPPORTED_LOCALES', 'en')),
+        explode(',', (string) env('APP_SUPPORTED_LOCALES', 'en,tr')),
     ))),
 
     /*
