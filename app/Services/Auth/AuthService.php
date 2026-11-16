@@ -99,6 +99,9 @@ final class AuthService
         if (array_key_exists('last_name', $data)) {
             $user->last_name = $data['last_name'];
         }
+        if (array_key_exists('locale', $data)) {
+            $user->locale = $data['locale'];
+        }
         if (array_key_exists('phone', $data) && $data['phone'] !== $user->phone) {
             $user->phone = $data['phone'];
             // Sensitive field — set explicitly here, never mass-assigned.

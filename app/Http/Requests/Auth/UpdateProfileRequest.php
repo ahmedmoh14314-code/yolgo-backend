@@ -6,6 +6,7 @@ namespace App\Http\Requests\Auth;
 
 use App\Support\Phone\TurkishPhone;
 use Illuminate\Foundation\Http\FormRequest;
+use Illuminate\Validation\Rule;
 
 final class UpdateProfileRequest extends FormRequest
 {
@@ -42,6 +43,7 @@ final class UpdateProfileRequest extends FormRequest
             'last_name' => ['sometimes', 'string', 'max:100'],
             'email' => ['sometimes', 'string', 'email', 'max:255', 'unique:users,email,'.$userId],
             'phone' => ['sometimes', 'string', 'regex:'.TurkishPhone::E164_PATTERN, 'unique:users,phone,'.$userId],
+            'locale' => ['sometimes', 'nullable', 'string', Rule::in((array) config('app.supported_locales', []))],
         ];
     }
 

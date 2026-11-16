@@ -41,6 +41,8 @@ final class UserResource extends JsonResource
             'last_name' => $this->last_name,
             'email' => $this->email,
             'phone' => $this->phone,
+            // UI language for notifications/emails sent to this user (null = default).
+            'locale' => $this->locale,
             'account_type' => $this->account_type,
             // Lets the client tell a password account from a Google-only one,
             // so it can route to the email-code flow instead of asking for a
