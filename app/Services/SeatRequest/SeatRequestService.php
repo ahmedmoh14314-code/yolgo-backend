@@ -52,7 +52,7 @@ final class SeatRequestService
             }
 
             if ($lockedTrip->status !== Trip::STATUS_PUBLISHED) {
-                throw new StateConflictException(__('seat_requests.errors.trip_unavailable'));
+                throw StateConflictException::because('trip_unavailable', __('seat_requests.errors.trip_unavailable'));
             }
 
             // Block requests on a trip whose departure has already passed,
@@ -61,11 +61,11 @@ final class SeatRequestService
             // Mirrors the rider-facing visibility rule (`departure_at > now()`)
             // in TripQueryService so the feed, details, and request paths agree.
             if (! $lockedTrip->departure_at->isFuture()) {
-                throw new StateConflictException(__('seat_requests.errors.trip_departed'));
+                throw StateConflictException::because('trip_departed', __('seat_requests.errors.trip_departed'));
             }
 
             if ($lockedTrip->available_seats < $seatsCount) {
-                throw new StateConflictException(__('seat_requests.errors.not_enough_seats_for_count'));
+                throw StateConflictException::because('not_enough_seats', __('seat_requests.errors.not_enough_seats_for_count'));
             }
 
             $exists = SeatRequest::where('user_id', $rider->id)
@@ -74,7 +74,7 @@ final class SeatRequestService
                 ->exists();
 
             if ($exists) {
-                throw new StateConflictException(__('seat_requests.errors.duplicate_active'));
+                throw StateConflictException::because('duplicate_request', __('seat_requests.errors.duplicate_active'));
             }
 
             $seatRequest = new SeatRequest;
@@ -132,23 +132,23 @@ final class SeatRequestService
             }
 
             if ($locked->status !== SeatRequest::STATUS_PENDING) {
-                throw new StateConflictException(__('seat_requests.errors.only_pending_can_be_accepted'));
+                throw StateConflictException::because('request_not_pending', __('seat_requests.errors.only_pending_can_be_accepted'));
             }
 
             if ($trip->status !== Trip::STATUS_PUBLISHED && $trip->status !== Trip::STATUS_FULL) {
-                throw new StateConflictException(__('seat_requests.errors.trip_unavailable'));
+                throw StateConflictException::because('trip_unavailable', __('seat_requests.errors.trip_unavailable'));
             }
 
             // A request can only be accepted while the trip is still future-dated.
             // A just-departed trip may linger as published/full until the expire
             // scheduler runs, but booking decisions must still reject it.
             if (! $trip->departure_at->isFuture()) {
-                throw new StateConflictException(__('seat_requests.errors.trip_departed'));
+                throw StateConflictException::because('trip_departed', __('seat_requests.errors.trip_departed'));
             }
 
             $needed = $locked->seats_count ?? 1;
             if ($trip->available_seats < $needed) {
-                throw new StateConflictException(__('seat_requests.errors.not_enough_seats'));
+                throw StateConflictException::because('not_enough_seats', __('seat_requests.errors.not_enough_seats'));
             }
 
             $trip->available_seats -= $needed;
@@ -230,7 +230,7 @@ final class SeatRequestService
         $this->authorizeParticipant($actor, $seatRequest);
 
         if (! in_array($seatRequest->status, [SeatRequest::STATUS_PENDING, SeatRequest::STATUS_ACCEPTED], true)) {
-            throw new StateConflictException(__('seat_requests.errors.only_pending_or_accepted_can_be_cancelled'));
+            throw StateConflictException::because('request_not_cancellable', __('seat_requests.errors.only_pending_or_accepted_can_be_cancelled'));
         }
 
         $result = DB::transaction(function () use ($seatRequest, $actor): array {
@@ -243,7 +243,7 @@ final class SeatRequestService
             $this->authorizeParticipant($actor, $locked);
 
             if (! in_array($locked->status, [SeatRequest::STATUS_PENDING, SeatRequest::STATUS_ACCEPTED], true)) {
-                throw new StateConflictException(__('seat_requests.errors.only_pending_or_accepted_can_be_cancelled'));
+                throw StateConflictException::because('request_not_cancellable', __('seat_requests.errors.only_pending_or_accepted_can_be_cancelled'));
             }
 
             $wasAccepted = $locked->status === SeatRequest::STATUS_ACCEPTED;
@@ -366,7 +366,7 @@ final class SeatRequestService
     private function assertTripOpenForAcceptedCancellation(Trip $trip): void
     {
         if (! in_array($trip->status, [Trip::STATUS_PUBLISHED, Trip::STATUS_FULL], true)) {
-            throw new StateConflictException(
+            throw StateConflictException::because('booking_cancel_window_closed',
                 __('seat_requests.errors.cannot_cancel_after_start')
             );
         }

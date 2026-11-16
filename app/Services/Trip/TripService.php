@@ -81,7 +81,7 @@ final class TripService
             }
 
             if ($trip->status === Trip::STATUS_CANCELLED || $trip->status === Trip::STATUS_COMPLETED) {
-                throw new StateConflictException(__('trips.errors.ended_cannot_edit'));
+                throw StateConflictException::because('trip_ended', __('trips.errors.ended_cannot_edit'));
             }
 
             // Sum of seats actually booked by accepted requests. A single
@@ -103,7 +103,7 @@ final class TripService
                 ? $trip->departure_at->getTimestamp()
                 : (int) strtotime((string) $trip->departure_at);
             if ($acceptedSeats > 0 && $departureTs - now()->getTimestamp() < 4 * 3600) {
-                throw new StateConflictException(
+                throw StateConflictException::because('trip_edit_window_closed',
                     __('trips.errors.edit_window_closed')
                 );
             }
@@ -120,13 +120,13 @@ final class TripService
 
                 $capacity = $trip->driver->vehicle?->seat_count;
                 if ($capacity !== null && $requested > $capacity) {
-                    throw new StateConflictException(
+                    throw StateConflictException::because('trip_seats_exceed_capacity',
                         __('trips.errors.seats_exceed_capacity')
                     );
                 }
 
                 if ($requested < $acceptedSeats) {
-                    throw new StateConflictException(
+                    throw StateConflictException::because('trip_seats_below_accepted',
                         __('trips.errors.seats_below_accepted')
                     );
                 }
@@ -185,19 +185,19 @@ final class TripService
             $lockedTrip = Trip::lockForUpdate()->findOrFail($trip->id);
 
             if ($lockedTrip->status === Trip::STATUS_CANCELLED) {
-                throw new StateConflictException(__('trips.errors.already_cancelled'));
+                throw StateConflictException::because('trip_already_cancelled', __('trips.errors.already_cancelled'));
             }
 
             if ($lockedTrip->status === Trip::STATUS_COMPLETED) {
-                throw new StateConflictException(__('trips.errors.already_completed'));
+                throw StateConflictException::because('trip_already_completed', __('trips.errors.already_completed'));
             }
 
             if ($lockedTrip->status === Trip::STATUS_EXPIRED) {
-                throw new StateConflictException(__('trips.errors.expired_cannot_cancel'));
+                throw StateConflictException::because('trip_expired', __('trips.errors.expired_cannot_cancel'));
             }
 
             if ($lockedTrip->status === Trip::STATUS_IN_PROGRESS) {
-                throw new StateConflictException(__('trips.errors.active_cannot_cancel'));
+                throw StateConflictException::because('trip_in_progress', __('trips.errors.active_cannot_cancel'));
             }
 
             // Collect accepted riders AFTER the trip lock and BEFORE the bulk
@@ -248,7 +248,7 @@ final class TripService
                 throw new AuthorizationException('Only the trip driver can start this trip.');
             }
 
-            $this->tripLifecycle->transition($trip, Trip::STATUS_IN_PROGRESS, __('trips.errors.cannot_start'));
+            $this->tripLifecycle->transition($trip, Trip::STATUS_IN_PROGRESS, __('trips.errors.cannot_start'), 'trip_cannot_start');
 
             return $trip->fresh(['driver.vehicle.photos']);
         }, 3);
@@ -275,7 +275,7 @@ final class TripService
                 throw new AuthorizationException('Only the trip driver can complete this trip.');
             }
 
-            $this->tripLifecycle->transition($trip, Trip::STATUS_COMPLETED, __('trips.errors.not_in_progress'));
+            $this->tripLifecycle->transition($trip, Trip::STATUS_COMPLETED, __('trips.errors.not_in_progress'), 'trip_not_in_progress');
 
             return $trip->fresh(['driver.vehicle.photos']);
         }, 3);

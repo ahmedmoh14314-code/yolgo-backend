@@ -14,7 +14,8 @@ use Illuminate\Http\JsonResponse;
  * {
  *   "error": {
  *     "code": "machine_readable",
- *     "message": "Human-readable Arabic message",
+ *     "message": "Human-readable message in the request locale",
+ *     "reason": "trip_edit_window_closed",                          // optional, stable
  *     "details": [{"field": "...", "code": "...", "message": "..."}]  // optional
  *   }
  * }
@@ -29,6 +30,7 @@ final class ErrorEnvelope
         string $message,
         int $status,
         array $details = [],
+        ?string $reason = null,
     ): JsonResponse {
         $payload = [
             'error' => [
@@ -36,6 +38,10 @@ final class ErrorEnvelope
                 'message' => $message,
             ],
         ];
+
+        if ($reason !== null) {
+            $payload['error']['reason'] = $reason;
+        }
 
         if ($details !== []) {
             $payload['error']['details'] = $details;

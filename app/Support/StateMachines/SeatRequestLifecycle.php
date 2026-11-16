@@ -68,7 +68,8 @@ final class SeatRequestLifecycle
         $allowed = self::TRANSITIONS[$seatRequest->status] ?? [];
 
         if (! in_array($to, $allowed, true)) {
-            throw new StateConflictException(
+            throw StateConflictException::because(
+                'seat_request_invalid_transition',
                 $conflictMessage ?? __('seat_requests.errors.invalid_transition')
             );
         }

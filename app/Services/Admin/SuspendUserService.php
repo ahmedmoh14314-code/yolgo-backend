@@ -99,7 +99,7 @@ final class SuspendUserService
         ?string $ip = null,
     ): User {
         if (! $user->isSuspended()) {
-            throw new StateConflictException(__('admin.errors.user_not_suspended'));
+            throw StateConflictException::because('user_not_suspended', __('admin.errors.user_not_suspended'));
         }
 
         DB::transaction(function () use ($user): void {

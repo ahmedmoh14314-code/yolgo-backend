@@ -121,12 +121,12 @@ final class AuthService
     public function changeUnverifiedEmail(User $user, string $newEmail): User
     {
         if ($user->hasVerifiedEmail()) {
-            throw new StateConflictException(__('auth.change_email.already_verified'));
+            throw StateConflictException::because('email_already_verified', __('auth.change_email.already_verified'));
         }
 
         $normalized = strtolower(trim($newEmail));
         if ($normalized === strtolower($user->email)) {
-            throw new StateConflictException(__('auth.change_email.same_email'));
+            throw StateConflictException::because('email_unchanged', __('auth.change_email.same_email'));
         }
 
         // Race guard — the Form Request already validated uniqueness,
@@ -136,7 +136,7 @@ final class AuthService
             ->where('id', '!=', $user->id)
             ->exists();
         if ($taken) {
-            throw new StateConflictException(__('auth.change_email.taken'));
+            throw StateConflictException::because('email_taken', __('auth.change_email.taken'));
         }
 
         $user->email = $normalized;
