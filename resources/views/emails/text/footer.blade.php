@@ -1,7 +1,7 @@
 
 --
 رحّال
-للمساعدة: {{ config('rahal.support_email') }}
-سياسة الخصوصية: {{ rtrim(config('rahal.website_url'), '/') }}/privacy
-شروط الاستخدام: {{ rtrim(config('rahal.website_url'), '/') }}/terms
-الدعم: {{ rtrim(config('rahal.website_url'), '/') }}/support
+للمساعدة: {{ config('yolgo.support_email') }}
+سياسة الخصوصية: {{ rtrim(config('yolgo.website_url'), '/') }}/privacy
+شروط الاستخدام: {{ rtrim(config('yolgo.website_url'), '/') }}/terms
+الدعم: {{ rtrim(config('yolgo.website_url'), '/') }}/support

@@ -4,9 +4,15 @@ declare(strict_types=1);
 
 use App\Models\AdminUser;
 
-const ADMIN_ORIGIN = 'https://mangerr.loqtasy.com';
+// A development fixture: the real admin origin is environment-driven
+// (ADMIN_PANEL_ORIGINS), so the test injects its own value into the config.
+const ADMIN_ORIGIN = 'https://admin.yolgo.test';
 
-it('allows the production admin origin to preflight the login endpoint', function () {
+beforeEach(function () {
+    config(['cors.allowed_origins' => [ADMIN_ORIGIN, 'http://localhost:5173', 'http://127.0.0.1:5173']]);
+});
+
+it('allows the configured admin origin to preflight the login endpoint', function () {
     $this->withHeaders([
         'Origin' => ADMIN_ORIGIN,
         'Access-Control-Request-Method' => 'POST',
@@ -20,7 +26,7 @@ it('allows the production admin origin to preflight the login endpoint', functio
         ->assertHeaderMissing('Access-Control-Allow-Credentials');
 });
 
-it('adds the production admin origin to a successful login response', function () {
+it('adds the configured admin origin to a successful login response', function () {
     $admin = AdminUser::factory()->create();
 
     $this->withHeader('Origin', ADMIN_ORIGIN)
@@ -32,7 +38,7 @@ it('adds the production admin origin to a successful login response', function (
         ->assertHeader('Access-Control-Allow-Origin', ADMIN_ORIGIN);
 });
 
-it('adds the production admin origin to an authenticated response', function () {
+it('adds the configured admin origin to an authenticated response', function () {
     $admin = AdminUser::factory()->create();
     $token = $admin->createToken('cors-test', ['admin'])->plainTextToken;
 

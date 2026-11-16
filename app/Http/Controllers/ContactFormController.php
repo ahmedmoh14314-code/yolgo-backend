@@ -16,7 +16,7 @@ final class ContactFormController extends Controller
         $validated = $request->validated();
         $user = $request->user();
 
-        Mail::to(config('mail.from.address', 'admin@malath.app'))->send(
+        Mail::to(config('mail.from.address'))->send(
             new AuthenticatedContactMessage(
                 senderName: "{$user->first_name} {$user->last_name}",
                 senderEmail: $user->email,

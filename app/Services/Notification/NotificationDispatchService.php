@@ -22,7 +22,7 @@ use Illuminate\Support\Facades\Log;
 /**
  * The single owner of recipient targeting for trust-sensitive notifications.
  *
- * "Wrong recipient = privacy breach" is a trust rule (see rakeb-trust-flows).
+ * "Wrong recipient = privacy breach" is a trust rule (see trust-flows notes).
  * Centralising the "who receives this event" decision here means there is one
  * audited place to reason about it, instead of each domain service hand-picking
  * `->notify()` targets.

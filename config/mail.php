@@ -111,13 +111,14 @@ return [
     */
 
     // Branded fallbacks on purpose: if the server forgets MAIL_FROM_*, mail
-    // must still identify as رحّال — never as the framework placeholders.
+    // must still identify as Yolgo — never as the framework placeholders.
     // Note ContactFormController also uses this address as the RECIPIENT
     // inbox for authenticated contact mail, so the fallback doubles as the
-    // support inbox (same value as rahal.support_email).
+    // support inbox (same value as yolgo.support_email). The address is a
+    // development placeholder — TODO(owner): real inbox via MAIL_FROM_ADDRESS.
     'from' => [
-        'address' => env('MAIL_FROM_ADDRESS', 'support.rehal@gmail.com'),
-        'name' => env('MAIL_FROM_NAME', 'رحّال'),
+        'address' => env('MAIL_FROM_ADDRESS', 'support@yolgo.example'),
+        'name' => env('MAIL_FROM_NAME', 'Yolgo'),
     ],
 
 ];

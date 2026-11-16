@@ -24,7 +24,7 @@ use App\Models\Trip;
  * `whereIn` guard rather than looping per-row.
  *
  * Audit logging stays in the calling service, AFTER the surrounding commit —
- * see `rakeb-trust-flows`. This class does not log; it only guards + writes.
+ * see `trust-flows` notes. This class does not log; it only guards + writes.
  */
 final class TripLifecycle
 {

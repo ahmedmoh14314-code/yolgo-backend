@@ -14,7 +14,7 @@
             <span class="feature-icon"><x-icon name="mail" /></span>
             <p class="eyebrow">البريد الرسمي</p>
             <h2>فريق رحّال</h2>
-            <a class="contact-email ltr" href="mailto:{{ config('rahal.support_email') }}">{{ config('rahal.support_email') }}</a>
+            <a class="contact-email ltr" href="mailto:{{ config('yolgo.support_email') }}">{{ config('yolgo.support_email') }}</a>
             <p>للدعم الفني، الحسابات، الخصوصية، البلاغات، والاستفسارات العامة.</p>
             <a class="button button-primary" href="{{ route('support') }}#support-form">أرسل طلب دعم <x-icon name="arrow" size="18" /></a>
         </article>

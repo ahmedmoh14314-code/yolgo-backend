@@ -65,4 +65,4 @@ Do **not** set it to `log` (boot will refuse) or `whatsapp_n8n` (no webhook yet)
    entry point) and update its "(تجريبي)" copy.
 5. Run the full auth suite; smoke send-otp → verify-otp against the live webhook.
 
-<!-- TODO(rakeb): re-enable WhatsApp OTP once n8n + Meta WhatsApp Business API are configured. -->
+<!-- TODO(yolgo): re-enable WhatsApp OTP once n8n + Meta WhatsApp Business API are configured. -->

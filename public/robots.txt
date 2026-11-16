@@ -1,3 +1,4 @@
+# TODO(owner): replace http://localhost:8000 with the production website URL in the deployment phase.
 User-agent: *
 Disallow:
-Sitemap: https://rehal.loqtasy.com/sitemap.xml
+Sitemap: http://localhost:8000/sitemap.xml

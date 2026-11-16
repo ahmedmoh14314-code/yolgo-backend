@@ -22,7 +22,7 @@ final class PublicSupportMessage extends Mailable
     public function envelope(): Envelope
     {
         return new Envelope(
-            from: new Address((string) config('mail.from.address'), 'رحّال'),
+            from: new Address((string) config('mail.from.address'), (string) config('mail.from.name')),
             replyTo: [new Address($this->senderEmail, $this->senderName)],
             subject: "موقع رحّال | {$this->category}: {$this->supportSubject}",
         );

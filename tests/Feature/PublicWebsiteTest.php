@@ -6,15 +6,21 @@ use App\Mail\PublicSupportMessage;
 use Illuminate\Routing\Middleware\ThrottleRequests;
 use Illuminate\Support\Facades\Mail;
 
+// Development fixtures: the real website URL and support inbox are owner
+// values set through the environment (YOLGO_*), so the tests inject their own.
+const SITE_URL = 'https://www.yolgo.test';
+const SUPPORT_EMAIL = 'support@yolgo.test';
+
 beforeEach(function () {
     test()->withoutMiddleware(ThrottleRequests::class);
+    config(['yolgo.website_url' => SITE_URL, 'yolgo.support_email' => SUPPORT_EMAIL]);
 });
 
 it('serves every public website page with its canonical URL', function (string $path, string $title) {
     $this->get($path)
         ->assertOk()
         ->assertSee($title, false)
-        ->assertSee('https://rehal.loqtasy.com'.($path === '/' ? '' : $path), false);
+        ->assertSee(SITE_URL.($path === '/' ? '' : $path), false);
 })->with([
     'landing page' => ['/', 'رحّال'],
     'privacy policy' => ['/privacy', 'سياسة الخصوصية'],
@@ -36,7 +42,7 @@ it('ships every static asset referenced by the public website', function (string
     'semibold font' => 'fonts/ReadexPro-SemiBold.ttf',
     'bold font' => 'fonts/ReadexPro-Bold.ttf',
     'monospace font' => 'fonts/DMMono-Medium.ttf',
-    'brand mark' => 'images/brand/rahal-mark.png',
+    'brand mark' => 'images/brand/mark.png',
     'hero image' => 'images/site/hero-car.jpg',
     'road image' => 'images/site/road-scene.jpg',
     'map image' => 'images/site/syria-map.jpg',
@@ -65,13 +71,13 @@ it('publishes bilingual legal policies and the support address', function () {
         ->assertOk()
         ->assertSee('طلب حذف الحساب')
         ->assertSee('Privacy Policy')
-        ->assertSee('support.rehal@gmail.com');
+        ->assertSee(SUPPORT_EMAIL);
 
     $this->get('/terms')
         ->assertOk()
         ->assertSee('مسؤوليات السائق')
         ->assertSee('Terms of Service')
-        ->assertSee('support.rehal@gmail.com');
+        ->assertSee(SUPPORT_EMAIL);
 });
 
 it('provides a stable account deletion URL', function () {

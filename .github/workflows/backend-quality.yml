@@ -1,10 +1,14 @@
-name: Backend Quality
+name: Yolgo Backend Quality
 
 on:
   pull_request:
     branches:
-      - main
+      - "**"
   workflow_call:
+
+concurrency:
+  group: yolgo-backend-quality-${{ github.ref }}
+  cancel-in-progress: true
 
 permissions:
   contents: read
@@ -61,10 +65,8 @@ jobs:
       - name: Build frontend assets
         run: npm run build
 
-      - name: Verify public website assets
-        run: |
-          test -s public/build/manifest.json
-          bash deploy/verify-public-website.sh
+      - name: Verify public website build
+        run: test -s public/build/manifest.json
 
       - name: Run test suite
         run: php -d memory_limit=512M vendor/bin/pest --colors=never

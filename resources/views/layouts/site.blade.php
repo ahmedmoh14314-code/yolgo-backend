@@ -1,5 +1,5 @@
 @php
-    $siteUrl = rtrim(config('rahal.website_url'), '/');
+    $siteUrl = rtrim(config('yolgo.website_url'), '/');
     $path = $canonicalPath ?? (request()->path() === '/' ? '' : '/'.request()->path());
     $canonical = $siteUrl.$path;
     $pageTitle = trim($__env->yieldContent('title', 'رحّال'));
@@ -41,7 +41,7 @@
     <header class="site-header" data-header>
         <div class="container header-inner">
             <a class="brand" href="{{ route('home') }}" aria-label="رحّال - الصفحة الرئيسية">
-                <img src="/images/brand/rahal-mark.png" alt="" width="44" height="44">
+                <img src="/images/brand/mark.png" alt="" width="44" height="44">
                 <span>رحّال</span>
             </a>
 
@@ -68,7 +68,7 @@
         <div class="container footer-grid">
             <div class="footer-brand">
                 <a class="brand brand-light" href="{{ route('home') }}">
-                    <img src="/images/brand/rahal-mark.png" alt="" width="44" height="44">
+                    <img src="/images/brand/mark.png" alt="" width="44" height="44">
                     <span>رحّال</span>
                 </a>
                 <p>رحلات مشتركة بين المدن، بتنسيق أوضح وتجربة أكثر اطمئناناً.</p>
@@ -83,7 +83,7 @@
                 <h2>المساعدة</h2>
                 <a href="{{ route('support') }}">مركز المساعدة</a>
                 <a href="{{ route('contact') }}">تواصل معنا</a>
-                <a class="ltr" href="mailto:{{ config('rahal.support_email') }}">{{ config('rahal.support_email') }}</a>
+                <a class="ltr" href="mailto:{{ config('yolgo.support_email') }}">{{ config('yolgo.support_email') }}</a>
             </div>
         </div>
         <div class="container footer-bottom">
