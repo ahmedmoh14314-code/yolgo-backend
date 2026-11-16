@@ -30,10 +30,10 @@ final class SubmitContactRequest extends FormRequest
     public function messages(): array
     {
         return [
-            'subject.required' => 'الموضوع مطلوب.',
-            'subject.max' => 'الموضوع طويل جداً.',
-            'message.required' => 'الرسالة مطلوبة.',
-            'message.max' => 'الرسالة طويلة جداً.',
+            'subject.required' => __('support.validation.subject_required'),
+            'subject.max' => __('support.validation.subject_too_long'),
+            'message.required' => __('support.validation.message_required'),
+            'message.max' => __('support.validation.message_too_long'),
         ];
     }
 }

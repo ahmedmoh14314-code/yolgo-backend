@@ -37,8 +37,8 @@ final class SwitchAccountTypeRequest extends FormRequest
     public function messages(): array
     {
         return [
-            'account_type.required' => 'نوع الحساب مطلوب.',
-            'account_type.in' => 'نوع الحساب يجب أن يكون راكب أو سائق.',
+            'account_type.required' => __('auth.validation.account_type_required'),
+            'account_type.in' => __('auth.validation.account_type_in'),
         ];
     }
 }

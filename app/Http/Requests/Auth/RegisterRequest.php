@@ -44,19 +44,19 @@ final class RegisterRequest extends FormRequest
     public function messages(): array
     {
         return [
-            'account_type.required' => 'نوع الحساب مطلوب.',
-            'account_type.in' => 'نوع الحساب يجب أن يكون راكب أو سائق.',
-            'first_name.required' => 'الاسم الأول مطلوب.',
-            'last_name.required' => 'الاسم الأخير مطلوب.',
-            'email.required' => 'البريد الإلكتروني مطلوب.',
-            'email.email' => 'البريد الإلكتروني غير صالح.',
-            'email.unique' => 'هذا البريد الإلكتروني مستخدم بالفعل.',
-            'phone.required' => 'رقم الهاتف مطلوب.',
-            'phone.regex' => 'أدخل رقم هاتف دولي صحيح يبدأ بـ + ورمز الدولة.',
-            'phone.unique' => 'رقم الهاتف مستخدم بالفعل.',
-            'password.required' => 'كلمة المرور مطلوبة.',
-            'password.min' => 'كلمة المرور يجب أن تكون على الأقل 8 أحرف.',
-            'password.confirmed' => 'تأكيد كلمة المرور غير مطابق.',
+            'account_type.required' => __('auth.validation.account_type_required'),
+            'account_type.in' => __('auth.validation.account_type_in'),
+            'first_name.required' => __('auth.validation.first_name_required'),
+            'last_name.required' => __('auth.validation.last_name_required'),
+            'email.required' => __('auth.validation.email_required'),
+            'email.email' => __('auth.validation.email_invalid'),
+            'email.unique' => __('auth.validation.email_taken'),
+            'phone.required' => __('auth.validation.phone_required'),
+            'phone.regex' => __('auth.validation.phone_international'),
+            'phone.unique' => __('auth.validation.phone_taken'),
+            'password.required' => __('auth.validation.password_required'),
+            'password.min' => __('auth.validation.password_min'),
+            'password.confirmed' => __('auth.validation.password_confirmed'),
         ];
     }
 }

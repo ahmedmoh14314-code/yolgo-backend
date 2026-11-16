@@ -110,7 +110,7 @@ final class GoogleAuthService
 
         if ($first === '') {
             $local = Str::before((string) $google->email, '@');
-            $first = $local !== '' ? $local : 'مستخدم';
+            $first = $local !== '' ? $local : __('common.fallback_user_name');
         }
 
         return [Str::limit($first, 100, ''), Str::limit($last, 100, '')];

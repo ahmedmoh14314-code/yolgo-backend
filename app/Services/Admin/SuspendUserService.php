@@ -45,7 +45,7 @@ final class SuspendUserService
 
         // Locked authorization rule: moderators cannot permanent-suspend.
         if ($isPermanent && ! $actor->isSuperAdmin()) {
-            throw new AuthorizationException('فقط المشرف العام يمكنه الإيقاف الدائم.');
+            throw new AuthorizationException(__('admin.errors.permanent_suspension_super_admin_only'));
         }
 
         $wasSuspended = $user->suspended_at !== null;
@@ -99,7 +99,7 @@ final class SuspendUserService
         ?string $ip = null,
     ): User {
         if (! $user->isSuspended()) {
-            throw new StateConflictException('هذا المستخدم غير موقوف حالياً.');
+            throw new StateConflictException(__('admin.errors.user_not_suspended'));
         }
 
         DB::transaction(function () use ($user): void {

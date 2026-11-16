@@ -43,13 +43,13 @@ final class StoreVehiclePhotoRequest extends FormRequest
     public function messages(): array
     {
         return [
-            'kind.required' => 'نوع الصورة مطلوب.',
-            'kind.in' => 'نوع الصورة غير صالح.',
-            'photo.required_without' => 'صورة السيارة مطلوبة.',
-            'photo.image' => 'الملف يجب أن يكون صورة.',
-            'photo.max' => 'حجم الصورة يجب ألا يتجاوز 5 ميغابايت.',
-            'photo_base64.required_without' => 'صورة السيارة مطلوبة.',
-            'photo_name.required_with' => 'اسم الملف مطلوب.',
+            'kind.required' => __('drivers.validation.photo_kind_required'),
+            'kind.in' => __('drivers.validation.photo_kind_in'),
+            'photo.required_without' => __('drivers.validation.vehicle_photo_required'),
+            'photo.image' => __('drivers.validation.photo_image'),
+            'photo.max' => __('drivers.validation.photo_max_size'),
+            'photo_base64.required_without' => __('drivers.validation.vehicle_photo_required'),
+            'photo_name.required_with' => __('drivers.validation.photo_name_required'),
         ];
     }
 }

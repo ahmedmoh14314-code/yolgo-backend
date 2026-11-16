@@ -149,13 +149,13 @@ final class AdminManagementService
 
         if (array_key_exists('role', $data) && $data['role'] !== $actor->role) {
             throw ValidationException::withMessages([
-                'role' => 'لا يمكنك تغيير دور حسابك الخاص.',
+                'role' => __('admin.errors.cannot_change_own_role'),
             ]);
         }
 
         if (array_key_exists('is_active', $data) && (bool) $data['is_active'] === false) {
             throw ValidationException::withMessages([
-                'is_active' => 'لا يمكنك تعطيل حسابك الخاص.',
+                'is_active' => __('admin.errors.cannot_disable_self'),
             ]);
         }
     }

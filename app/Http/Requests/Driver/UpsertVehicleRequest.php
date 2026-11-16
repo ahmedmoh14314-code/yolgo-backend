@@ -61,15 +61,15 @@ final class UpsertVehicleRequest extends FormRequest
     public function messages(): array
     {
         return [
-            'make.required' => 'نوع المركبة مطلوب.',
-            'model.required' => 'موديل المركبة مطلوب.',
-            'color.required' => 'لون المركبة مطلوب.',
-            'seat_count.required' => 'عدد المقاعد مطلوب.',
-            'seat_count.min' => 'عدد المقاعد يجب أن يكون 1 على الأقل.',
-            'seat_count.max' => 'عدد المقاعد لا يجب أن يتجاوز 8.',
-            'year.min' => 'سنة الصنع يجب أن تكون بعد 1990.',
-            'features.array' => 'صيغة المميزات غير صحيحة.',
-            'features.*.in' => 'إحدى المميزات المحددة غير مسموحة.',
+            'make.required' => __('drivers.validation.make_required'),
+            'model.required' => __('drivers.validation.model_required'),
+            'color.required' => __('drivers.validation.color_required'),
+            'seat_count.required' => __('drivers.validation.seat_count_required'),
+            'seat_count.min' => __('drivers.validation.seat_count_min'),
+            'seat_count.max' => __('drivers.validation.seat_count_max'),
+            'year.min' => __('drivers.validation.year_min'),
+            'features.array' => __('drivers.validation.features_array'),
+            'features.*.in' => __('drivers.validation.features_in'),
         ];
     }
 }

@@ -117,12 +117,12 @@ final class DriverProfileService
         $vehicle = $user->vehicle;
 
         if ($vehicle === null) {
-            throw new StateConflictException('يجب إضافة معلومات السيارة أولاً.');
+            throw new StateConflictException(__('drivers.errors.vehicle_required'));
         }
 
         if ($vehicle->photos()->count() >= self::MAX_PHOTOS_PER_VEHICLE) {
             throw new StateConflictException(
-                'وصلت للحد الأقصى من الصور ('.self::MAX_PHOTOS_PER_VEHICLE.').'
+                __('drivers.errors.max_photos', ['max' => self::MAX_PHOTOS_PER_VEHICLE])
             );
         }
 
@@ -149,7 +149,7 @@ final class DriverProfileService
 
         $vehicle = $user->vehicle;
         if ($vehicle === null) {
-            throw new AuthorizationException('لا تملك مركبة مسجلة.');
+            throw new AuthorizationException(__('drivers.errors.no_vehicle'));
         }
 
         /** @var VehiclePhoto|null $photo */
@@ -177,7 +177,7 @@ final class DriverProfileService
     private function assertDriver(User $user): void
     {
         if (! $user->isDriver()) {
-            throw new AuthorizationException('هذا الإجراء متاح للسائقين فقط.');
+            throw new AuthorizationException(__('drivers.errors.drivers_only'));
         }
     }
 
@@ -217,7 +217,7 @@ final class DriverProfileService
             $estimatedBytes = intdiv($len, 4) * 3 - $padding;
             if ($estimatedBytes > $maxBytes) {
                 throw ValidationException::withMessages([
-                    'photo_base64' => ['حجم الصورة لا يجب أن يتجاوز 5 ميغابايت.'],
+                    'photo_base64' => [__('drivers.validation.photo_max_size')],
                 ]);
             }
 
@@ -227,7 +227,7 @@ final class DriverProfileService
 
             if ($binary === false || $binary === '') {
                 throw ValidationException::withMessages([
-                    'photo_base64' => ['صيغة الصورة غير صالحة.'],
+                    'photo_base64' => [__('drivers.validation.photo_invalid_format')],
                 ]);
             }
 
@@ -236,7 +236,7 @@ final class DriverProfileService
             // passed it.
             if (strlen($binary) > $maxBytes) {
                 throw ValidationException::withMessages([
-                    'photo_base64' => ['حجم الصورة لا يجب أن يتجاوز 5 ميغابايت.'],
+                    'photo_base64' => [__('drivers.validation.photo_max_size')],
                 ]);
             }
 
@@ -244,7 +244,7 @@ final class DriverProfileService
             $ext = strtolower((string) pathinfo($name, PATHINFO_EXTENSION));
             if (! in_array($ext, ['jpg', 'jpeg', 'png', 'webp'], true)) {
                 throw ValidationException::withMessages([
-                    'photo_name' => ['يجب أن تكون الصورة بصيغة jpeg أو png أو webp.'],
+                    'photo_name' => [__('drivers.validation.photo_mimes')],
                 ]);
             }
 
@@ -258,7 +258,7 @@ final class DriverProfileService
 
             if (! is_int($imageType) || ! array_key_exists($imageType, $canonicalExtensions)) {
                 throw ValidationException::withMessages([
-                    'photo_base64' => ['الملف يجب أن يكون صورة jpeg أو png أو webp صالحة.'],
+                    'photo_base64' => [__('drivers.validation.photo_valid_image')],
                 ]);
             }
 

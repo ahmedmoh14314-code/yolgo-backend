@@ -60,20 +60,20 @@ final class StoreTripRequest extends FormRequest
     public function messages(): array
     {
         return [
-            'origin_city.required' => 'مدينة الانطلاق مطلوبة.',
-            'origin_area.required' => 'منطقة الانطلاق مطلوبة.',
-            'destination_city.required' => 'مدينة الوصول مطلوبة.',
-            'destination_area.required' => 'منطقة الوصول مطلوبة.',
-            'departure_at.required' => 'وقت المغادرة مطلوب.',
-            'departure_at.after' => 'وقت المغادرة يجب أن يكون في المستقبل.',
-            'available_seats.required' => 'عدد المقاعد المتاحة مطلوب.',
-            'available_seats.min' => 'عدد المقاعد يجب أن يكون 1 على الأقل.',
-            'available_seats.max' => 'عدد المقاعد لا يمكن أن يتجاوز سعة المركبة.',
-            'price.required' => 'السعر مطلوب.',
-            'price.min' => 'السعر يجب أن يكون 1 على الأقل.',
-            'price.max' => 'السعر يتجاوز الحد الأقصى المسموح.',
-            'currency.in' => 'العملة غير مدعومة.',
-            'notes.max' => 'الملاحظات لا يمكن أن تتجاوز 500 حرف.',
+            'origin_city.required' => __('trips.validation.origin_city_required'),
+            'origin_area.required' => __('trips.validation.origin_area_required'),
+            'destination_city.required' => __('trips.validation.destination_city_required'),
+            'destination_area.required' => __('trips.validation.destination_area_required'),
+            'departure_at.required' => __('trips.validation.departure_at_required'),
+            'departure_at.after' => __('trips.validation.departure_at_future'),
+            'available_seats.required' => __('trips.validation.available_seats_required'),
+            'available_seats.min' => __('trips.validation.available_seats_min'),
+            'available_seats.max' => __('trips.validation.available_seats_capacity'),
+            'price.required' => __('trips.validation.price_required'),
+            'price.min' => __('trips.validation.price_min'),
+            'price.max' => __('trips.validation.price_max'),
+            'currency.in' => __('trips.validation.currency_unsupported'),
+            'notes.max' => __('trips.validation.notes_max'),
         ];
     }
 }

@@ -44,15 +44,15 @@ final class UpdateTripRequest extends FormRequest
     public function messages(): array
     {
         return [
-            'price.integer' => 'السعر يجب أن يكون رقماً صحيحاً.',
-            'price.min' => 'السعر يجب أن يكون أكبر من صفر.',
-            'currency.in' => 'العملة غير مدعومة.',
-            'available_seats.integer' => 'عدد المقاعد يجب أن يكون رقماً صحيحاً.',
-            'available_seats.min' => 'عدد المقاعد يجب أن يكون 1 على الأقل.',
-            'available_seats.max' => 'عدد المقاعد لا يمكن أن يتجاوز 10.',
-            'departure_at.date' => 'صيغة التاريخ غير صحيحة.',
-            'departure_at.after' => 'موعد الانطلاق يجب أن يكون في المستقبل.',
-            'notes.max' => 'الملاحظات لا يمكن أن تتجاوز 500 حرف.',
+            'price.integer' => __('trips.validation.price_integer'),
+            'price.min' => __('trips.validation.price_positive'),
+            'currency.in' => __('trips.validation.currency_unsupported'),
+            'available_seats.integer' => __('trips.validation.available_seats_integer'),
+            'available_seats.min' => __('trips.validation.available_seats_min'),
+            'available_seats.max' => __('trips.validation.available_seats_max'),
+            'departure_at.date' => __('trips.validation.departure_at_date'),
+            'departure_at.after' => __('trips.validation.departure_at_future'),
+            'notes.max' => __('trips.validation.notes_max'),
         ];
     }
 }

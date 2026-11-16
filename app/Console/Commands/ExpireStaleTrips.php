@@ -25,7 +25,7 @@ use Throwable;
  *                 departure_at < now() - <expire_grace_hours>
  *       Action:   status = 'expired', expired_at = now()
  *       Why:      The driver let the trip pass without ever tapping
- *                 "بدء الرحلة". The trip is now ghost-data — visible
+ *                 "Start trip". The trip is now ghost-data — visible
  *                 to no one in the public feed (TripQueryService
  *                 already filters by future departure or in_progress)
  *                 but still polluting status='published' counts and
@@ -39,7 +39,7 @@ use Throwable;
  *       Targets:  status = in_progress
  *                 departure_at < now() - <zombie_complete_hours>
  *       Action:   status = 'completed', auto_completed_at = now()
- *       Why:      Driver started but never tapped "اكتمل". The trip
+ *       Why:      Driver started but never tapped "Complete". The trip
  *                 *did* physically happen (driver engaged), so
  *                 `completed` is the honest terminal state. The
  *                 separate `auto_completed_at` flag lets analytics

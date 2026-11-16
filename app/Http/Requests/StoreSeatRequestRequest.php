@@ -30,8 +30,8 @@ final class StoreSeatRequestRequest extends FormRequest
     public function messages(): array
     {
         return [
-            'trip_id.required' => 'معرّف الرحلة مطلوب.',
-            'trip_id.exists' => 'الرحلة المحددة غير موجودة.',
+            'trip_id.required' => __('seat_requests.validation.trip_id_required'),
+            'trip_id.exists' => __('seat_requests.validation.trip_id_exists'),
         ];
     }
 }

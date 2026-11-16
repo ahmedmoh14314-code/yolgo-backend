@@ -60,11 +60,11 @@ final class AdminTwoFactorService
     public function confirm(AdminUser $admin, string $code, ?string $ip = null): void
     {
         if ($admin->two_factor_secret === null || $admin->hasTwoFactorEnabled()) {
-            throw ValidationException::withMessages(['code' => 'لا يوجد إعداد قيد الانتظار للتأكيد.']);
+            throw ValidationException::withMessages(['code' => __('admin.two_factor.no_pending_setup')]);
         }
 
         if (! $this->google2fa->verifyKey($admin->two_factor_secret, $code)) {
-            throw ValidationException::withMessages(['code' => 'الرمز غير صحيح.']);
+            throw ValidationException::withMessages(['code' => __('admin.two_factor.invalid_code')]);
         }
 
         $admin->forceFill(['two_factor_confirmed_at' => now()])->save();
@@ -89,7 +89,7 @@ final class AdminTwoFactorService
     public function disable(AdminUser $admin, string $code, ?string $ip = null): void
     {
         if (! $this->verify($admin, $code)) {
-            throw ValidationException::withMessages(['code' => 'الرمز غير صحيح.']);
+            throw ValidationException::withMessages(['code' => __('admin.two_factor.invalid_code')]);
         }
 
         $this->clear($admin);

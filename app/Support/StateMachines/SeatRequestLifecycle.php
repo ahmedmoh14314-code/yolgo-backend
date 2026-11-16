@@ -69,7 +69,7 @@ final class SeatRequestLifecycle
 
         if (! in_array($to, $allowed, true)) {
             throw new StateConflictException(
-                $conflictMessage ?? 'لا يمكن تنفيذ هذا الإجراء على الطلب في حالته الحالية.'
+                $conflictMessage ?? __('seat_requests.errors.invalid_transition')
             );
         }
 

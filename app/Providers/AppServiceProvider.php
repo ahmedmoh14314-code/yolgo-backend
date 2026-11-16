@@ -15,7 +15,10 @@ use App\Services\Otp\WhatsAppN8nSender;
 use Illuminate\Auth\Notifications\VerifyEmail;
 use Illuminate\Cache\RateLimiting\Limit;
 use Illuminate\Http\Request;
+use Illuminate\Queue\Events\JobProcessing;
+use Illuminate\Support\Facades\App;
 use Illuminate\Support\Facades\Notification;
+use Illuminate\Support\Facades\Queue;
 use Illuminate\Support\Facades\RateLimiter;
 use Illuminate\Support\ServiceProvider;
 use RuntimeException;
@@ -60,6 +63,28 @@ class AppServiceProvider extends ServiceProvider
         $this->configureRateLimiters();
         $this->registerFcmChannel();
         $this->registerVerificationEmail();
+        $this->resetLocaleBeforeQueuedJobs();
+    }
+
+    /**
+     * A queue worker is a long-lived process: start every job from the
+     * default locale so one job's language can never leak into the next.
+     * Notifications and mailables still switch to their recipient's locale
+     * themselves (see User::preferredLocale()).
+     *
+     * `sync` jobs are skipped: they run inline inside the caller's HTTP
+     * request, and resetting there would switch the rest of that request's
+     * response away from the language the client asked for.
+     */
+    private function resetLocaleBeforeQueuedJobs(): void
+    {
+        Queue::before(static function (JobProcessing $event): void {
+            if ($event->connectionName === 'sync') {
+                return;
+            }
+
+            App::setLocale((string) config('app.default_locale', 'en'));
+        });
     }
 
     /**

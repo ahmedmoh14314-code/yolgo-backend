@@ -48,7 +48,7 @@ final class EnsureIdempotency
             }
 
             throw ValidationException::withMessages([
-                'Idempotency-Key' => ['رأس Idempotency-Key مطلوب لهذه العملية.'],
+                'Idempotency-Key' => [__('errors.idempotency_key_required')],
             ]);
         }
 

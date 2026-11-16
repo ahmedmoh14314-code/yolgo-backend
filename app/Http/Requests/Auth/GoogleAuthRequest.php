@@ -31,8 +31,8 @@ final class GoogleAuthRequest extends FormRequest
     public function messages(): array
     {
         return [
-            'id_token.required' => 'رمز Google مطلوب.',
-            'id_token.string' => 'رمز Google غير صالح.',
+            'id_token.required' => __('auth.validation.google_token_required'),
+            'id_token.string' => __('auth.validation.google_token_invalid'),
         ];
     }
 }

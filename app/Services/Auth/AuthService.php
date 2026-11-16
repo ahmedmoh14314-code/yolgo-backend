@@ -121,12 +121,12 @@ final class AuthService
     public function changeUnverifiedEmail(User $user, string $newEmail): User
     {
         if ($user->hasVerifiedEmail()) {
-            throw new StateConflictException('تم التحقق من البريد بالفعل — لا يمكن تغييره من هنا.');
+            throw new StateConflictException(__('auth.change_email.already_verified'));
         }
 
         $normalized = strtolower(trim($newEmail));
         if ($normalized === strtolower($user->email)) {
-            throw new StateConflictException('هذا هو البريد الحالي — أدخل بريداً مختلفاً.');
+            throw new StateConflictException(__('auth.change_email.same_email'));
         }
 
         // Race guard — the Form Request already validated uniqueness,
@@ -136,7 +136,7 @@ final class AuthService
             ->where('id', '!=', $user->id)
             ->exists();
         if ($taken) {
-            throw new StateConflictException('هذا البريد مستخدم من قبل مستخدم آخر.');
+            throw new StateConflictException(__('auth.change_email.taken'));
         }
 
         $user->email = $normalized;

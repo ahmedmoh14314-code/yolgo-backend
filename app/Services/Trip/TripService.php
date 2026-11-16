@@ -81,7 +81,7 @@ final class TripService
             }
 
             if ($trip->status === Trip::STATUS_CANCELLED || $trip->status === Trip::STATUS_COMPLETED) {
-                throw new StateConflictException('الرحلة منتهية ولا يمكن تعديلها.');
+                throw new StateConflictException(__('trips.errors.ended_cannot_edit'));
             }
 
             // Sum of seats actually booked by accepted requests. A single
@@ -104,7 +104,7 @@ final class TripService
                 : (int) strtotime((string) $trip->departure_at);
             if ($acceptedSeats > 0 && $departureTs - now()->getTimestamp() < 4 * 3600) {
                 throw new StateConflictException(
-                    'لا يمكن تعديل الرحلة قبل أقل من 4 ساعات من موعد الانطلاق.'
+                    __('trips.errors.edit_window_closed')
                 );
             }
 
@@ -121,13 +121,13 @@ final class TripService
                 $capacity = $trip->driver->vehicle?->seat_count;
                 if ($capacity !== null && $requested > $capacity) {
                     throw new StateConflictException(
-                        'عدد المقاعد لا يمكن أن يتجاوز سعة المركبة.'
+                        __('trips.errors.seats_exceed_capacity')
                     );
                 }
 
                 if ($requested < $acceptedSeats) {
                     throw new StateConflictException(
-                        'لا يمكن تقليل عدد المقاعد أقل من عدد الركاب المقبولين.'
+                        __('trips.errors.seats_below_accepted')
                     );
                 }
             }
@@ -185,19 +185,19 @@ final class TripService
             $lockedTrip = Trip::lockForUpdate()->findOrFail($trip->id);
 
             if ($lockedTrip->status === Trip::STATUS_CANCELLED) {
-                throw new StateConflictException('Trip is already cancelled.');
+                throw new StateConflictException(__('trips.errors.already_cancelled'));
             }
 
             if ($lockedTrip->status === Trip::STATUS_COMPLETED) {
-                throw new StateConflictException('Trip is already completed.');
+                throw new StateConflictException(__('trips.errors.already_completed'));
             }
 
             if ($lockedTrip->status === Trip::STATUS_EXPIRED) {
-                throw new StateConflictException('انتهت صلاحية الرحلة — لا يمكن إلغاؤها.');
+                throw new StateConflictException(__('trips.errors.expired_cannot_cancel'));
             }
 
             if ($lockedTrip->status === Trip::STATUS_IN_PROGRESS) {
-                throw new StateConflictException('لا يمكن إلغاء رحلة نشطة حالياً.');
+                throw new StateConflictException(__('trips.errors.active_cannot_cancel'));
             }
 
             // Collect accepted riders AFTER the trip lock and BEFORE the bulk
@@ -248,7 +248,7 @@ final class TripService
                 throw new AuthorizationException('Only the trip driver can start this trip.');
             }
 
-            $this->tripLifecycle->transition($trip, Trip::STATUS_IN_PROGRESS, 'لا يمكن بدء هذه الرحلة.');
+            $this->tripLifecycle->transition($trip, Trip::STATUS_IN_PROGRESS, __('trips.errors.cannot_start'));
 
             return $trip->fresh(['driver.vehicle.photos']);
         }, 3);
@@ -275,7 +275,7 @@ final class TripService
                 throw new AuthorizationException('Only the trip driver can complete this trip.');
             }
 
-            $this->tripLifecycle->transition($trip, Trip::STATUS_COMPLETED, 'الرحلة ليست نشطة حالياً.');
+            $this->tripLifecycle->transition($trip, Trip::STATUS_COMPLETED, __('trips.errors.not_in_progress'));
 
             return $trip->fresh(['driver.vehicle.photos']);
         }, 3);

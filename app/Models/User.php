@@ -7,6 +7,7 @@ namespace App\Models;
 use Database\Factories\UserFactory;
 use Illuminate\Auth\MustVerifyEmail;
 use Illuminate\Contracts\Auth\MustVerifyEmail as MustVerifyEmailContract;
+use Illuminate\Contracts\Translation\HasLocalePreference;
 use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Attributes\Hidden;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
@@ -25,10 +26,24 @@ use Laravel\Sanctum\HasApiTokens;
 // suspended_until are not hidden — they are harmless timestamps — but the
 // mobile UserResource is an allowlist and exposes none of these anyway.
 #[Hidden(['password', 'remember_token', 'suspension_reason', 'suspension_note', 'suspended_by_admin_id'])]
-class User extends Authenticatable implements MustVerifyEmailContract
+class User extends Authenticatable implements HasLocalePreference, MustVerifyEmailContract
 {
     /** @use HasFactory<UserFactory> */
     use HasApiTokens, HasFactory, MustVerifyEmail, Notifiable;
+
+    /**
+     * Language for notifications and emails sent TO this user.
+     *
+     * Laravel's notification sender renders every notification (push, email
+     * verification) inside this locale, so the copy follows the recipient —
+     * never the language of whoever's request triggered the event. There is
+     * no stored per-user preference yet, so every user gets the default
+     * locale; a future language setting only needs to change this method.
+     */
+    public function preferredLocale(): string
+    {
+        return (string) config('app.default_locale', 'en');
+    }
 
     /**
      * @return array<string, string>
