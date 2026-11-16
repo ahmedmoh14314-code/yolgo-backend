@@ -41,7 +41,7 @@ final class ModerationCaseActionService
         ?string $ip = null,
     ): ModerationCaseAction {
         if ($case->subject_type !== ModerationCase::SUBJECT_USER) {
-            throw new StateConflictException(__('admin.errors.case_not_about_user'));
+            throw StateConflictException::because('case_not_about_user', __('admin.errors.case_not_about_user'));
         }
 
         $user = User::findOrFail($case->subject_id);
@@ -73,7 +73,7 @@ final class ModerationCaseActionService
         ?string $ip = null,
     ): ModerationCaseAction {
         if ($case->subject_type !== ModerationCase::SUBJECT_TRIP) {
-            throw new StateConflictException(__('admin.errors.case_not_about_trip'));
+            throw StateConflictException::because('case_not_about_trip', __('admin.errors.case_not_about_trip'));
         }
 
         $trip = Trip::findOrFail($case->subject_id);
@@ -144,7 +144,7 @@ final class ModerationCaseActionService
         ?string $ip = null,
     ): ModerationCaseAction {
         if ($case->status !== ModerationCase::STATUS_OPEN) {
-            throw new StateConflictException(__('admin.errors.case_review_requires_open'));
+            throw StateConflictException::because('case_not_open', __('admin.errors.case_review_requires_open'));
         }
 
         $case->status = ModerationCase::STATUS_INVESTIGATING;
@@ -240,7 +240,7 @@ final class ModerationCaseActionService
         ?string $ip,
     ): ModerationCaseAction {
         if (in_array($case->status, [ModerationCase::STATUS_RESOLVED, ModerationCase::STATUS_DISMISSED], true)) {
-            throw new StateConflictException(__('admin.errors.case_already_closed'));
+            throw StateConflictException::because('case_already_closed', __('admin.errors.case_already_closed'));
         }
 
         $case->status = $status;

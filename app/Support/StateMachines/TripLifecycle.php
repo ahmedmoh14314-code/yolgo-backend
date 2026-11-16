@@ -58,19 +58,22 @@ final class TripLifecycle
     /**
      * Validate and apply a status transition, persisting the trip.
      *
-     * @param  string|null  $conflictMessage  Caller-supplied, user-facing
-     *                                        Arabic message surfaced when the transition is illegal. Lets each
+     * @param  string|null  $conflictMessage  Caller-supplied, user-facing (localized)
+     *                                        message surfaced when the transition is illegal. Lets each
      *                                        call site keep its specific wording; falls back to a generic message.
+     * @param  string|null  $conflictReason  Stable, language-neutral `error.reason`
+     *                                       for the conflict; defaults to trip_invalid_transition.
      *
      * @throws StateConflictException when `$to` is not reachable from the
      *                                trip's current status (maps to 409 state_conflict).
      */
-    public function transition(Trip $trip, string $to, ?string $conflictMessage = null): Trip
+    public function transition(Trip $trip, string $to, ?string $conflictMessage = null, ?string $conflictReason = null): Trip
     {
         $allowed = self::TRANSITIONS[$trip->status] ?? [];
 
         if (! in_array($to, $allowed, true)) {
-            throw new StateConflictException(
+            throw StateConflictException::because(
+                $conflictReason ?? 'trip_invalid_transition',
                 $conflictMessage ?? __('trips.errors.invalid_transition')
             );
         }

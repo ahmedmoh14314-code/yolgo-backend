@@ -183,6 +183,7 @@ return Application::configure(basePath: dirname(__DIR__))
                 code: 'state_conflict',
                 message: $e->getMessage() ?: __('errors.state_conflict'),
                 status: 409,
+                reason: $e->reason,
             );
         });
 

@@ -107,7 +107,8 @@ The API returns a consistent error shape:
 {
   "error": {
     "code": "machine_readable_string",
-    "message": "Human-readable Arabic message",
+    "message": "Human-readable message in the request language (Accept-Language)",
+    "reason": "trip_edit_window_closed",
     "details": [
       { "field": "phone", "code": "invalid_format", "message": "..." }
     ]
@@ -115,7 +116,23 @@ The API returns a consistent error shape:
 }
 ```
 
-The mobile client reads `error.code` for branching, never `error.message`.
+The mobile client reads `error.code` (and, for 409s, `error.reason`) for branching, never `error.message` — messages are translated.
+
+`reason` is optional and only present on `state_conflict` responses. It is a stable, language-neutral sub-code; status and `code` are unchanged:
+
+| reason | when |
+|---|---|
+| `trip_edit_window_closed` | editing a trip with accepted riders < 4h before departure |
+| `trip_seats_exceed_capacity` | available seats above vehicle capacity |
+| `trip_seats_below_accepted` | available seats below already-accepted seats |
+| `trip_ended` | editing a completed/cancelled trip |
+| `trip_already_cancelled`, `trip_already_completed`, `trip_expired`, `trip_in_progress` | cancelling a trip in those states |
+| `trip_cannot_start`, `trip_not_in_progress`, `trip_invalid_transition` | illegal start/complete/other transitions |
+| `trip_unavailable`, `trip_departed`, `not_enough_seats`, `duplicate_request` | creating/accepting a seat request |
+| `request_not_pending`, `request_not_cancellable`, `booking_cancel_window_closed`, `seat_request_invalid_transition` | seat request actions |
+| `vehicle_required`, `vehicle_photo_limit_reached` | driver vehicle photos |
+| `email_already_verified`, `email_unchanged`, `email_taken` | changing email |
+| `user_not_suspended`, `case_not_about_user`, `case_not_about_trip`, `case_not_open`, `case_already_closed` | admin API |
 
 Common codes (define more as needed, never invent ad hoc):
 - `unauthenticated` (401)

@@ -117,11 +117,11 @@ final class DriverProfileService
         $vehicle = $user->vehicle;
 
         if ($vehicle === null) {
-            throw new StateConflictException(__('drivers.errors.vehicle_required'));
+            throw StateConflictException::because('vehicle_required', __('drivers.errors.vehicle_required'));
         }
 
         if ($vehicle->photos()->count() >= self::MAX_PHOTOS_PER_VEHICLE) {
-            throw new StateConflictException(
+            throw StateConflictException::because('vehicle_photo_limit_reached',
                 __('drivers.errors.max_photos', ['max' => self::MAX_PHOTOS_PER_VEHICLE])
             );
         }
