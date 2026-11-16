@@ -11,7 +11,7 @@ it('creates a user and returns a token on valid registration', function () {
         'first_name' => 'أحمد',
         'last_name' => 'الخطيب',
         'email' => 'ahmad@example.com',
-        'phone' => '+963912345678',
+        'phone' => '+905312345678',
         'password' => 'password123',
         'password_confirmation' => 'password123',
     ]);
@@ -24,7 +24,7 @@ it('creates a user and returns a token on valid registration', function () {
         ],
     ]);
     $response->assertJsonPath('data.user.email', 'ahmad@example.com');
-    $response->assertJsonPath('data.user.phone', '+963912345678');
+    $response->assertJsonPath('data.user.phone', '+905312345678');
     $response->assertJsonPath('data.user.account_type', 'rider');
     $response->assertJsonPath('data.user.email_verified', false);
     $response->assertJsonPath('data.user.phone_verified', false);
@@ -39,7 +39,7 @@ it('does not return the password hash in the response', function () {
         'first_name' => 'علي',
         'last_name' => 'حسن',
         'email' => 'ali@example.com',
-        'phone' => '+963911111111',
+        'phone' => '+905311111111',
         'password' => 'password123',
         'password_confirmation' => 'password123',
     ]);
@@ -57,7 +57,7 @@ it('rejects a duplicate email', function () {
         'first_name' => 'Test',
         'last_name' => 'User',
         'email' => 'taken@example.com',
-        'phone' => '+963922222222',
+        'phone' => '+905322222222',
         'password' => 'password123',
         'password_confirmation' => 'password123',
     ]);
@@ -68,14 +68,14 @@ it('rejects a duplicate email', function () {
 });
 
 it('rejects a duplicate phone', function () {
-    User::factory()->create(['phone' => '+963933333333']);
+    User::factory()->create(['phone' => '+905333333333']);
 
     $response = $this->postJson('/v1/auth/register', [
         'account_type' => 'rider',
         'first_name' => 'Test',
         'last_name' => 'User',
         'email' => 'new@example.com',
-        'phone' => '+963933333333',
+        'phone' => '+905333333333',
         'password' => 'password123',
         'password_confirmation' => 'password123',
     ]);
@@ -111,7 +111,7 @@ it('rejects mismatched password confirmation', function () {
         'first_name' => 'Test',
         'last_name' => 'User',
         'email' => 'mismatch@example.com',
-        'phone' => '+963944444444',
+        'phone' => '+905344444444',
         'password' => 'password123',
         'password_confirmation' => 'different123',
     ]);
@@ -126,7 +126,7 @@ it('rejects a short password', function () {
         'first_name' => 'Test',
         'last_name' => 'User',
         'email' => 'short@example.com',
-        'phone' => '+963955555555',
+        'phone' => '+905355555555',
         'password' => 'short',
         'password_confirmation' => 'short',
     ]);
@@ -141,7 +141,7 @@ it('rejects mass assignment of verification fields via the request body', functi
         'first_name' => 'Sneaky',
         'last_name' => 'Hacker',
         'email' => 'sneaky@example.com',
-        'phone' => '+963966666666',
+        'phone' => '+905366666666',
         'password' => 'password123',
         'password_confirmation' => 'password123',
         'email_verified_at' => now()->toIso8601String(),
@@ -165,7 +165,7 @@ it('registration does not depend on WhatsApp/n8n — no outbound HTTP is made', 
         'first_name' => 'بلا',
         'last_name' => 'اتصال',
         'email' => 'noout@example.com',
-        'phone' => '+963988888888',
+        'phone' => '+905388888888',
         'password' => 'password123',
         'password_confirmation' => 'password123',
     ])->assertCreated();
@@ -179,7 +179,7 @@ it('the returned token works immediately on /v1/auth/me', function () {
         'first_name' => 'Fresh',
         'last_name' => 'User',
         'email' => 'fresh@example.com',
-        'phone' => '+963977777777',
+        'phone' => '+905377777777',
         'password' => 'password123',
         'password_confirmation' => 'password123',
     ]);

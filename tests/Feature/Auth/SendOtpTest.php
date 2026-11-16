@@ -85,14 +85,14 @@ it('response body is empty — the OTP code is never in the response', function 
 
 it('calls the bound OtpSenderContract exactly once with user phone + generated code', function () {
     $spy = sendOtpSpy();
-    $user = User::factory()->phoneUnverified()->create(['phone' => '+963911223344']);
+    $user = User::factory()->phoneUnverified()->create(['phone' => '+905311223344']);
     Sanctum::actingAs($user);
 
     $this->withHeader('Idempotency-Key', 'send-4')
         ->postJson('/v1/auth/send-otp');
 
     expect($spy->callCount)->toBe(1);
-    expect($spy->lastPhone)->toBe('+963911223344');
+    expect($spy->lastPhone)->toBe('+905311223344');
     expect($spy->lastCode)->toMatch('/^\d{6}$/');
 });
 
@@ -147,13 +147,13 @@ it('does not write the plaintext code to any log line', function () {
 
 it('ignores any phone field in the request body — phone comes from the authenticated user', function () {
     $spy = sendOtpSpy();
-    $user = User::factory()->phoneUnverified()->create(['phone' => '+963911111111']);
+    $user = User::factory()->phoneUnverified()->create(['phone' => '+905311111111']);
     Sanctum::actingAs($user);
 
     $this->withHeader('Idempotency-Key', 'send-8')
-        ->postJson('/v1/auth/send-otp', ['phone' => '+963999999999']);
+        ->postJson('/v1/auth/send-otp', ['phone' => '+905399999999']);
 
-    expect($spy->lastPhone)->toBe('+963911111111');
+    expect($spy->lastPhone)->toBe('+905311111111');
 });
 
 it('returns 401 when unauthenticated', function () {

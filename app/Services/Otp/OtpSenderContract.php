@@ -25,7 +25,7 @@ interface OtpSenderContract
     /**
      * Deliver an OTP code to the given phone number.
      *
-     * @param  string  $phone  E.164 Syrian format (+9639XXXXXXXX in MVP).
+     * @param  string  $phone  E.164 Turkish mobile format (+905XXXXXXXXX).
      * @param  string  $code  Plaintext 6-digit code.
      *
      * @throws \RuntimeException If delivery fails in a way the caller should surface.

@@ -103,7 +103,7 @@ it('logs in an existing user matched by google_id without creating a duplicate',
 it('links Google to an existing user matched by verified email, preserving their data', function () {
     $existing = User::factory()->driver()->create([
         'email' => 'link@gmail.com',
-        'phone' => '+963911112222',
+        'phone' => '+905311112222',
     ]);
     expect($existing->google_id)->toBeNull();
 
@@ -118,7 +118,7 @@ it('links Google to an existing user matched by verified email, preserving their
     $existing->refresh();
     expect($existing->google_id)->toBe('sub-link');     // linked
     expect($existing->account_type)->toBe('driver');    // preserved
-    expect($existing->phone)->toBe('+963911112222');    // preserved
+    expect($existing->phone)->toBe('+905311112222');    // preserved
     expect(User::count())->toBe(1);                       // no duplicate
 });
 
@@ -215,7 +215,7 @@ it('password registration still requires a phone (Google does not)', function ()
 });
 
 it('a null-phone Google user and a normal phone user coexist', function () {
-    User::factory()->create(['phone' => '+963911110000']); // normal password user
+    User::factory()->create(['phone' => '+905311110000']); // normal password user
 
     fakeGoogle(googleClaims());
     $this->postJson('/v1/auth/google', ['id_token' => 'x'])->assertOk();

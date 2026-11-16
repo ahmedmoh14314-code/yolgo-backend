@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Http\Requests\Auth;
 
+use App\Support\Phone\TurkishPhone;
 use Illuminate\Foundation\Http\FormRequest;
 use Illuminate\Validation\Rule;
 
@@ -17,6 +18,17 @@ final class RegisterRequest extends FormRequest
     /**
      * @return array<string, array<int, string>|string>
      */
+    /**
+     * Normalize common Turkish phone shapes to E.164 before validation, so
+     * the uniqueness check sees one canonical form.
+     */
+    protected function prepareForValidation(): void
+    {
+        if ($this->has('phone') && is_string($this->input('phone'))) {
+            $this->merge(['phone' => TurkishPhone::normalize($this->input('phone'))]);
+        }
+    }
+
     public function rules(): array
     {
         return [
@@ -24,14 +36,12 @@ final class RegisterRequest extends FormRequest
             'first_name' => ['required', 'string', 'min:1', 'max:100'],
             'last_name' => ['required', 'string', 'min:1', 'max:100'],
             'email' => ['required', 'string', 'email', 'max:255', 'unique:users,email'],
-            // International E.164: + followed by 8–15 digits.
-            // Syrian numbers (+963...) remain the common case but the
-            // gate now accepts any country. Real OTP / whatsapp
-            // verification lands in a later milestone.
+            // Turkish mobile in E.164 (+905XXXXXXXXX), normalized from common
+            // local formats in prepareForValidation().
             'phone' => [
                 'required',
                 'string',
-                'regex:/^\+[1-9]\d{7,14}$/',
+                'regex:'.TurkishPhone::E164_PATTERN,
                 'unique:users,phone',
             ],
             'password' => ['required', 'string', 'min:8', 'confirmed'],

@@ -26,7 +26,7 @@ class TripFactory extends Factory
             'destination_area' => fake()->word(),
             'departure_at' => now()->addDays(fake()->numberBetween(1, 14)),
             'available_seats' => fake()->numberBetween(1, 4),
-            'price' => fake()->numberBetween(10000, 200000),
+            'price' => fake()->numberBetween(100, 2000),
             'notes' => fake()->optional()->sentence(),
             'status' => Trip::STATUS_PUBLISHED,
         ];

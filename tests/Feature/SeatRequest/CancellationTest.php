@@ -53,7 +53,7 @@ it('rider cancels a pending request', function () {
 it('rider withdrawing a pending request notifies the driver only', function () {
     Notification::fake();
     [$driver, $trip] = tripWithDriver3();
-    $rider = User::factory()->create(['phone' => '+963955555555']);
+    $rider = User::factory()->create(['phone' => '+905355555555']);
     $stranger = User::factory()->create();
     $sr = SeatRequest::factory()->create([
         'user_id' => $rider->id,
@@ -76,7 +76,7 @@ it('rider withdrawing a pending request notifies the driver only', function () {
                 && $data['seat_request_id'] === $sr->id
                 && $data['trip_id'] === $trip->id
                 && $data['was_accepted'] === false
-                && ! str_contains((string) json_encode($data), '+963');
+                && ! str_contains((string) json_encode($data), '+905');
         },
     );
     Notification::assertNotSentTo([$rider, $stranger], BookingCancelled::class);
@@ -456,7 +456,7 @@ it('cannot cancel an already cancelled trip', function () {
 it('BookingCancelled is database + fcm capable and carries safe routing data', function () {
     Notification::fake();
     [$driver, $trip] = tripWithDriver3();
-    $rider = User::factory()->create(['phone' => '+963955555555']);
+    $rider = User::factory()->create(['phone' => '+905355555555']);
     $sr = SeatRequest::factory()->create([
         'user_id' => $rider->id,
         'trip_id' => $trip->id,
@@ -478,7 +478,7 @@ it('BookingCancelled is database + fcm capable and carries safe routing data', f
                 && $data['seat_request_id'] === $sr->id
                 && $data['trip_id'] === $trip->id
                 && $data['was_accepted'] === true
-                && ! str_contains((string) json_encode($data), '+963');
+                && ! str_contains((string) json_encode($data), '+905');
         },
     );
 });
@@ -486,7 +486,7 @@ it('BookingCancelled is database + fcm capable and carries safe routing data', f
 it('TripCancelled is database + fcm capable to accepted riders only', function () {
     Notification::fake();
     [$driver, $trip] = tripWithDriver3();
-    $accepted = User::factory()->create(['phone' => '+963955555555']);
+    $accepted = User::factory()->create(['phone' => '+905355555555']);
     $pending = User::factory()->create();
     SeatRequest::factory()->create([
         'user_id' => $accepted->id,
@@ -512,7 +512,7 @@ it('TripCancelled is database + fcm capable to accepted riders only', function (
                 && in_array('fcm', $channels, true)
                 && $data['type'] === 'trip_cancelled'
                 && $data['trip_id'] === $trip->id
-                && ! str_contains((string) json_encode($data), '+963');
+                && ! str_contains((string) json_encode($data), '+905');
         },
     );
     Notification::assertNotSentTo($pending, TripCancelled::class);

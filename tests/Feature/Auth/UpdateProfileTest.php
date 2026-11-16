@@ -15,21 +15,21 @@ it('updates name and phone without touching email or sending any verification', 
     $user = User::factory()->create([
         'first_name' => 'قديم',
         'last_name' => 'قديم',
-        'phone' => '+963911111111',
+        'phone' => '+905311111111',
     ]); // factory default = verified
     Sanctum::actingAs($user);
 
     $this->patchJson('/v1/auth/me', [
         'first_name' => 'جديد',
         'last_name' => 'جديد2',
-        'phone' => '+963922222222',
+        'phone' => '+905322222222',
     ])->assertOk()
         ->assertJsonPath('data.email_changed', false);
 
     $fresh = $user->fresh();
     expect($fresh->first_name)->toBe('جديد');
     expect($fresh->last_name)->toBe('جديد2');
-    expect($fresh->phone)->toBe('+963922222222');
+    expect($fresh->phone)->toBe('+905322222222');
     expect($fresh->phone_verified_at)->toBeNull();      // phone change resets phone verification
     expect($fresh->email_verified_at)->not->toBeNull(); // email untouched → still verified
     Notification::assertNothingSent();

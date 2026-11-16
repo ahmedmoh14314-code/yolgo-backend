@@ -34,14 +34,14 @@ beforeEach(function () {
  */
 function lifecycleAcceptedBooking(array $tripOverrides = []): array
 {
-    $driver = User::factory()->create(['phone' => '+963900000001']);
+    $driver = User::factory()->create(['phone' => '+905300000001']);
     Vehicle::factory()->for($driver)->create();
     $trip = Trip::factory()->create(array_merge([
         'driver_id' => $driver->id,
         'status' => Trip::STATUS_PUBLISHED,
         'available_seats' => 3,
     ], $tripOverrides));
-    $rider = User::factory()->create(['phone' => '+963900000002']);
+    $rider = User::factory()->create(['phone' => '+905300000002']);
     // `->accepted()` stamps `was_accepted_at`, mirroring the real accept.
     $sr = SeatRequest::factory()->accepted()->create([
         'user_id' => $rider->id,

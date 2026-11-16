@@ -100,7 +100,7 @@ final class SeatRequestResource extends JsonResource
                 'departure_at' => $this->trip->departure_at->toIso8601String(),
                 'available_seats' => $this->trip->available_seats,
                 'price' => $this->trip->price,
-                'currency' => $this->trip->currency ?? 'SYP',
+                'currency' => $this->trip->currency ?? Trip::CURRENCY_TRY,
                 'status' => $this->trip->status,
                 'driver' => [
                     'id' => $this->trip->driver->id,

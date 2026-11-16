@@ -36,13 +36,13 @@ it('POSTs {phone, code} as JSON to the configured webhook URL', function () {
     ]);
 
     $sender = new WhatsAppN8nSender(webhookUrl: 'https://n8n.example/webhook/otp');
-    $sender->send('+963912345678', '123456');
+    $sender->send('+905312345678', '123456');
 
     Http::assertSent(function ($request) {
         return $request->url() === 'https://n8n.example/webhook/otp'
             && $request->method() === 'POST'
             && $request->header('Content-Type')[0] === 'application/json'
-            && $request['phone'] === '+963912345678'
+            && $request['phone'] === '+905312345678'
             && $request['code'] === '123456';
     });
 });
@@ -54,7 +54,7 @@ it('throws a generic provider exception on a non-2xx response', function () {
 
     $sender = new WhatsAppN8nSender(webhookUrl: 'https://n8n.example/webhook/otp');
 
-    expect(fn () => $sender->send('+963912345678', '123456'))
+    expect(fn () => $sender->send('+905312345678', '123456'))
         ->toThrow(RuntimeException::class);
 });
 

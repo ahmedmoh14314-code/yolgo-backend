@@ -52,7 +52,7 @@ it('returns a 404 not_found envelope for a missing user', function () {
 
 it('returns a stable shape with intentional PII and no sensitive fields', function () {
     $user = User::factory()->driver()->create([
-        'email' => 'seen@example.com', 'phone' => '+963900222333',
+        'email' => 'seen@example.com', 'phone' => '+905300222333',
     ]);
     Vehicle::factory()->withPhoto()->for($user)->create();
 
@@ -72,7 +72,7 @@ it('returns a stable shape with intentional PII and no sensitive fields', functi
     ]);
 
     expect($res->json('data.email'))->toBe('seen@example.com')
-        ->and($res->json('data.phone'))->toBe('+963900222333');
+        ->and($res->json('data.phone'))->toBe('+905300222333');
 
     $data = $res->json('data');
     expect($data)->not->toHaveKey('password')

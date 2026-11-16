@@ -12,7 +12,7 @@ function acceptedBooking(): array
 {
     $driver = User::factory()->create([
         'profile_photo_path' => 'photos/driver.jpg',
-        'phone' => '+963911111111',
+        'phone' => '+905311111111',
     ]);
     Vehicle::factory()->for($driver)->create();
 
@@ -21,7 +21,7 @@ function acceptedBooking(): array
         'status' => Trip::STATUS_PUBLISHED,
     ]);
 
-    $rider = User::factory()->create(['phone' => '+963922222222']);
+    $rider = User::factory()->create(['phone' => '+905322222222']);
 
     $sr = SeatRequest::factory()->create([
         'user_id' => $rider->id,
@@ -43,7 +43,7 @@ it('rider gets driver phone after acceptance', function () {
     $response = $this->getJson("/v1/seat-requests/{$sr->id}/contact");
 
     $response->assertOk();
-    $response->assertJsonPath('data.phone', '+963911111111');
+    $response->assertJsonPath('data.phone', '+905311111111');
     $response->assertJsonPath('data.first_name', $driver->first_name);
 });
 
@@ -54,7 +54,7 @@ it('driver gets rider phone after acceptance', function () {
     $response = $this->getJson("/v1/seat-requests/{$sr->id}/contact");
 
     $response->assertOk();
-    $response->assertJsonPath('data.phone', '+963922222222');
+    $response->assertJsonPath('data.phone', '+905322222222');
     $response->assertJsonPath('data.first_name', $rider->first_name);
 });
 
@@ -107,8 +107,8 @@ it('phone is NOT in SeatRequestResource even when accepted', function () {
 
     $response->assertOk();
     $body = $response->getContent();
-    expect($body)->not->toContain('+963922222222');
-    expect($body)->not->toContain('+963911111111');
+    expect($body)->not->toContain('+905322222222');
+    expect($body)->not->toContain('+905311111111');
 });
 
 it('phone is NOT in trip detail response', function () {
@@ -118,13 +118,13 @@ it('phone is NOT in trip detail response', function () {
 
     $response->assertOk();
     $body = $response->getContent();
-    expect($body)->not->toContain('+963911111111');
+    expect($body)->not->toContain('+905311111111');
 });
 
 it('forbids revealing your own contact (self-dealing, forged self-booking)', function () {
     $driver = User::factory()->create([
         'profile_photo_path' => 'photos/driver.jpg',
-        'phone' => '+963911111111',
+        'phone' => '+905311111111',
     ]);
     Vehicle::factory()->for($driver)->create();
     $trip = Trip::factory()->create([

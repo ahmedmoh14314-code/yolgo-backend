@@ -73,14 +73,14 @@ it('issue invalidates prior unconsumed OTP rows for the same user', function () 
 });
 
 it('issue calls the sender exactly once with the user phone and plaintext code', function () {
-    $user = User::factory()->phoneUnverified()->create(['phone' => '+963912345678']);
+    $user = User::factory()->phoneUnverified()->create(['phone' => '+905312345678']);
     $sender = fakeSender();
     $service = new OtpService($sender, new AuditLogger);
 
     $service->issue($user);
 
     expect($sender->callCount)->toBe(1);
-    expect($sender->lastPhone)->toBe('+963912345678');
+    expect($sender->lastPhone)->toBe('+905312345678');
 });
 
 it('verify with correct code returns Verified and marks the user phone-verified', function () {

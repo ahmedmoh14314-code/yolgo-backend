@@ -40,7 +40,7 @@ final class DemoUsersSeeder extends Seeder
                 'first_name' => 'أحمد',
                 'last_name' => 'الدمشقي',
                 'email' => 'ahmad.driver@demo.test',
-                'phone' => '+963911000001',
+                'phone' => '+905311000001',
                 'city' => 'دمشق',
                 'vehicle' => [
                     'make' => 'تويوتا',
@@ -56,7 +56,7 @@ final class DemoUsersSeeder extends Seeder
                 'first_name' => 'محمد',
                 'last_name' => 'الحلبي',
                 'email' => 'mohammad.driver@demo.test',
-                'phone' => '+963911000002',
+                'phone' => '+905311000002',
                 'city' => 'حلب',
                 'vehicle' => [
                     'make' => 'هيونداي',
@@ -72,7 +72,7 @@ final class DemoUsersSeeder extends Seeder
                 'first_name' => 'فاطمة',
                 'last_name' => 'السورية',
                 'email' => 'fatima.driver@demo.test',
-                'phone' => '+963911000003',
+                'phone' => '+905311000003',
                 'city' => 'دمشق',
                 'vehicle' => [
                     'make' => 'كيا',
@@ -93,12 +93,12 @@ final class DemoUsersSeeder extends Seeder
     private function riderData(): array
     {
         return [
-            ['first_name' => 'حسن', 'last_name' => 'محمود', 'email' => 'hasan.rider@demo.test', 'phone' => '+963922000001', 'city' => 'دمشق'],
-            ['first_name' => 'عمر', 'last_name' => 'الأسعد', 'email' => 'omar.rider@demo.test', 'phone' => '+963922000002', 'city' => 'حلب'],
-            ['first_name' => 'خالد', 'last_name' => 'عيسى', 'email' => 'khaled.rider@demo.test', 'phone' => '+963922000003', 'city' => 'حمص'],
-            ['first_name' => 'عبدالرحمن', 'last_name' => 'ديب', 'email' => 'abdulrahman.rider@demo.test', 'phone' => '+963922000004', 'city' => 'طرطوس'],
-            ['first_name' => 'سارة', 'last_name' => 'العلي', 'email' => 'sara.rider@demo.test', 'phone' => '+963922000005', 'city' => 'دمشق'],
-            ['first_name' => 'ليلى', 'last_name' => 'أحمد', 'email' => 'layla.rider@demo.test', 'phone' => '+963922000006', 'city' => 'حلب'],
+            ['first_name' => 'حسن', 'last_name' => 'محمود', 'email' => 'hasan.rider@demo.test', 'phone' => '+905322000001', 'city' => 'دمشق'],
+            ['first_name' => 'عمر', 'last_name' => 'الأسعد', 'email' => 'omar.rider@demo.test', 'phone' => '+905322000002', 'city' => 'حلب'],
+            ['first_name' => 'خالد', 'last_name' => 'عيسى', 'email' => 'khaled.rider@demo.test', 'phone' => '+905322000003', 'city' => 'حمص'],
+            ['first_name' => 'عبدالرحمن', 'last_name' => 'ديب', 'email' => 'abdulrahman.rider@demo.test', 'phone' => '+905322000004', 'city' => 'طرطوس'],
+            ['first_name' => 'سارة', 'last_name' => 'العلي', 'email' => 'sara.rider@demo.test', 'phone' => '+905322000005', 'city' => 'دمشق'],
+            ['first_name' => 'ليلى', 'last_name' => 'أحمد', 'email' => 'layla.rider@demo.test', 'phone' => '+905322000006', 'city' => 'حلب'],
         ];
     }
 

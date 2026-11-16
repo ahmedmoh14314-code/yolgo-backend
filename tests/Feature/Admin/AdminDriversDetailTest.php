@@ -76,7 +76,7 @@ it('allows a former driver: a rider with trips as driver', function () {
 
 it('returns a stable driver detail shape with intentional PII and no sensitive fields', function () {
     $driver = User::factory()->driver()->create([
-        'email' => 'seen@example.com', 'phone' => '+963900222333',
+        'email' => 'seen@example.com', 'phone' => '+905300222333',
     ]);
     Vehicle::factory()->withPhoto()->for($driver)->create(['plate_number' => '424242']);
 
@@ -97,7 +97,7 @@ it('returns a stable driver detail shape with intentional PII and no sensitive f
     ]);
 
     expect($res->json('data.email'))->toBe('seen@example.com')
-        ->and($res->json('data.phone'))->toBe('+963900222333')
+        ->and($res->json('data.phone'))->toBe('+905300222333')
         ->and($res->json('data.vehicle_summary.plate_number'))->toBe('424242');
 
     $data = $res->json('data');

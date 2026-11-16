@@ -24,7 +24,7 @@ final class UpdateTripRequest extends FormRequest
     public function rules(): array
     {
         return [
-            'price' => ['sometimes', 'integer', 'min:1', 'max:99999999'],
+            'price' => ['sometimes', 'integer', 'min:1', 'max:'.Trip::PRICE_MAX],
             'currency' => ['sometimes', 'string', Rule::in(Trip::CURRENCIES)],
             'available_seats' => ['sometimes', 'integer', 'min:1', 'max:10'],
             'departure_at' => ['sometimes', 'date', 'after:now'],

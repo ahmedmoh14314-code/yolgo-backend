@@ -10,7 +10,7 @@ it('returns the authenticated user with verification flags', function () {
         'first_name' => 'سارة',
         'last_name' => 'الحلبي',
         'email' => 'sara@example.com',
-        'phone' => '+963988888888',
+        'phone' => '+905388888888',
     ]);
 
     Sanctum::actingAs($user);
@@ -21,7 +21,7 @@ it('returns the authenticated user with verification flags', function () {
     $response->assertJsonPath('data.first_name', 'سارة');
     $response->assertJsonPath('data.last_name', 'الحلبي');
     $response->assertJsonPath('data.email', 'sara@example.com');
-    $response->assertJsonPath('data.phone', '+963988888888');
+    $response->assertJsonPath('data.phone', '+905388888888');
     $response->assertJsonPath('data.email_verified', true);
     $response->assertJsonPath('data.phone_verified', false);
 });

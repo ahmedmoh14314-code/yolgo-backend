@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Http\Resources;
 
+use App\Models\Trip;
 use App\Models\User;
 use Illuminate\Http\Request;
 use Illuminate\Http\Resources\Json\JsonResource;
@@ -74,7 +75,7 @@ final class TripResource extends JsonResource
             // available_seats when the sum wasn't loaded (no accepts).
             'total_seats' => $this->available_seats + (int) ($this->accepted_seats_count ?? 0),
             'price' => $this->price,
-            'currency' => $this->currency ?? 'SYP',
+            'currency' => $this->currency ?? Trip::CURRENCY_TRY,
             'notes' => $this->notes,
             'features' => $this->features ?? [],
             'is_women_only' => (bool) $this->is_women_only,

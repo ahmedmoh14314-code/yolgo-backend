@@ -199,7 +199,7 @@ it('computes seats (available/accepted/total) and request counts', function () {
 
 it('includes the driver summary', function () {
     $driver = User::factory()->driver()->create([
-        'first_name' => 'Omar', 'last_name' => 'Saleh', 'phone' => '+963900000123',
+        'first_name' => 'Omar', 'last_name' => 'Saleh', 'phone' => '+905300000123',
     ]);
     $trip = Trip::factory()->create(['driver_id' => $driver->id]);
 
@@ -208,7 +208,7 @@ it('includes the driver summary', function () {
 
     expect($row['driver']['id'])->toBe($driver->id)
         ->and($row['driver']['full_name'])->toBe('Omar Saleh')
-        ->and($row['driver']['phone'])->toBe('+963900000123')
+        ->and($row['driver']['phone'])->toBe('+905300000123')
         ->and($row['driver']['account_type'])->toBe('driver');
 });
 

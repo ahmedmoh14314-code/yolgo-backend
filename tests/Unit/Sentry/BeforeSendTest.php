@@ -21,17 +21,17 @@ it('redacts email and OTP from the event message', function () {
 it('redacts a phone number inside an exception value', function () {
     $event = Event::createEvent();
     $event->setExceptions([
-        new ExceptionDataBag(new RuntimeException('insert phone +963912345678 failed')),
+        new ExceptionDataBag(new RuntimeException('insert phone +905312345678 failed')),
     ]);
 
     $out = BeforeSend::handle($event, null);
 
-    expect($out->getExceptions()[0]->getValue())->not->toContain('963912345678');
+    expect($out->getExceptions()[0]->getValue())->not->toContain('905312345678');
 });
 
 it('strips the request payload and user identity', function () {
     $event = Event::createEvent();
-    $event->setRequest(['data' => 'password=secret&phone=+963912345678']);
+    $event->setRequest(['data' => 'password=secret&phone=+905312345678']);
     $event->setUser(UserDataBag::createFromUserIdentifier('7'));
 
     $out = BeforeSend::handle($event, null);
