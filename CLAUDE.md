@@ -8,7 +8,7 @@
 
 ## 1. What This Project Is
 
-A mobile-first **intercity carpooling** app for Syria. Drivers publish planned trips with available seats. Riders browse, request seats, and — only after the driver accepts — communication unlocks.
+A mobile-first **intercity carpooling** app for Turkey (Yolgo): 81 provinces as stable ids (`resources/data/turkey-provinces.json`), Turkish lira (whole-lira integers), Turkish mobile numbers (E.164 `+905XXXXXXXXX`), English + Turkish (`lang/en`, `lang/tr`, per-user `users.locale`). Drivers publish planned trips with available seats. Riders browse, request seats, and — only after the driver accepts — communication unlocks.
 
 This is **not** a taxi app, **not** a delivery app, **not** a classifieds marketplace. It is a planned-trip coordination + trust marketplace.
 
@@ -61,7 +61,7 @@ Refuse or defer if asked to build any of these unless explicitly re-scoped:
 - Payments / wallets / escrow
 - Rider-initiated trip requests
 - Route optimization, smart matching, ML
-- Multi-language i18n beyond what's required for Syria
+- Languages beyond English and Turkish
 - Web client
 - Admin dashboard beyond the bare minimum needed to operate
 - Social login providers

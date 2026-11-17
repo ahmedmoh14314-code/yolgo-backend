@@ -81,7 +81,7 @@
             </ul>
             <a class="text-link" href="{{ route('privacy') }}">{{ __('site.home.trust.privacy_link') }} <x-icon name="arrow" size="18" /></a>
         </div>
-        <div class="map-frame"><img src="/images/site/syria-map.jpg" alt="{{ __('site.home.trust.map_alt') }}" loading="lazy"></div>
+        <div class="map-frame"><img src="/images/site/turkey-map.svg" alt="{{ __('site.home.trust.map_alt') }}" loading="lazy"></div>
     </div>
 </section>
 
