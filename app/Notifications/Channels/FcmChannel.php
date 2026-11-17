@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace App\Notifications\Channels;
 
 use App\Models\DeviceToken;
+use Closure;
 use Illuminate\Notifications\Notification;
 use Illuminate\Support\Facades\Log;
 use Kreait\Firebase\Contract\Messaging;
@@ -39,7 +40,41 @@ use Throwable;
  */
 final class FcmChannel
 {
-    public function __construct(private readonly Messaging $messaging) {}
+    private ?Messaging $resolved = null;
+
+    private bool $unavailable = false;
+
+    /**
+     * @param  Messaging|Closure(): Messaging  $messaging  the client, or a factory
+     *                                                     so a missing Firebase setup
+     *                                                     degrades instead of failing
+     */
+    public function __construct(private readonly Messaging|Closure $messaging) {}
+
+    /**
+     * The Firebase client, or null when Firebase is not configured (e.g. no
+     * service-account file in local development). Resolved once per channel;
+     * a missing configuration is logged once and only the push is skipped —
+     * the database notification is unaffected and nothing is retried.
+     */
+    private function messaging(): ?Messaging
+    {
+        if ($this->messaging instanceof Messaging) {
+            return $this->messaging;
+        }
+        if ($this->resolved === null && ! $this->unavailable) {
+            try {
+                $this->resolved = ($this->messaging)();
+            } catch (Throwable $e) {
+                $this->unavailable = true;
+                Log::warning('FcmChannel disabled: Firebase is not configured', [
+                    'error' => $e->getMessage(),
+                ]);
+            }
+        }
+
+        return $this->resolved;
+    }
 
     public function send(mixed $notifiable, Notification $notification): void
     {
@@ -57,10 +92,15 @@ final class FcmChannel
             return;
         }
 
+        $messaging = $this->messaging();
+        if ($messaging === null) {
+            return;
+        }
+
         $message = $this->buildMessage($payload);
 
         try {
-            $report = $this->messaging->sendMulticast($message, $tokens);
+            $report = $messaging->sendMulticast($message, $tokens);
         } catch (Throwable $e) {
             // Network/SDK failure — surface to logs but never throw.
             // The user's in-app notification (database channel) still

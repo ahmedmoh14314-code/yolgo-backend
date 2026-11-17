@@ -205,3 +205,41 @@ it('ensures non-priority notification classes are not touched', function () {
             ->toBeFalse("{$class} must not declare the fcm channel in v1.");
     }
 });
+
+it('skips the push with one warning when Firebase is not configured', function () {
+    Log::spy();
+    $seatRequest = SeatRequest::factory()
+        ->for(User::factory(), 'user')
+        ->for(Trip::factory()->for(User::factory(), 'driver'))
+        ->create();
+    $driver = $seatRequest->trip->driver;
+    $driver->deviceTokens()->create(['token' => 'tok-1', 'platform' => 'android', 'last_seen_at' => now()]);
+
+    $resolutions = 0;
+    $channel = new FcmChannel(function () use (&$resolutions) {
+        $resolutions++;
+        throw new RuntimeException('service-account.json missing');
+    });
+
+    $channel->send($driver, new SeatRequestCreated($seatRequest));
+    $channel->send($driver, new SeatRequestCreated($seatRequest));
+
+    expect($resolutions)->toBe(1);
+    Log::shouldHaveReceived('warning')->once()->withArgs(fn ($message) => str_contains($message, 'not configured'));
+});
+
+it('delivers in-app notifications exactly once when Firebase is not configured', function () {
+    // Real container wiring, no Firebase credentials in the test environment.
+    config(['queue.default' => 'sync']);
+    $seatRequest = SeatRequest::factory()
+        ->for(User::factory(), 'user')
+        ->for(Trip::factory()->for(User::factory(), 'driver'))
+        ->create();
+    $rider = $seatRequest->user;
+    $rider->deviceTokens()->create(['token' => 'tok-r', 'platform' => 'android', 'last_seen_at' => now()]);
+
+    $rider->notify(new SeatRequestAccepted($seatRequest));
+
+    expect($rider->notifications()->count())->toBe(1)
+        ->and($rider->notifications()->first()->data['type'])->toBe('seat_request_accepted');
+});

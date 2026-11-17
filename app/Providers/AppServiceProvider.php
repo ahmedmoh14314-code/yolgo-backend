@@ -21,6 +21,7 @@ use Illuminate\Support\Facades\Notification;
 use Illuminate\Support\Facades\Queue;
 use Illuminate\Support\Facades\RateLimiter;
 use Illuminate\Support\ServiceProvider;
+use Kreait\Firebase\Contract\Messaging;
 use RuntimeException;
 
 class AppServiceProvider extends ServiceProvider
@@ -111,6 +112,14 @@ class AppServiceProvider extends ServiceProvider
      */
     private function registerFcmChannel(): void
     {
+        // Firebase is resolved lazily inside the channel: without credentials
+        // (local development, before the owner configures FCM) pushes are
+        // skipped with one warning instead of failing every notification.
+        // A single channel instance is reused, so the check happens once.
+        $this->app->singleton(FcmChannel::class, static fn ($app): FcmChannel => new FcmChannel(
+            static fn () => $app->make(Messaging::class),
+        ));
+
         Notification::extend('fcm', function ($app): FcmChannel {
             return $app->make(FcmChannel::class);
         });
