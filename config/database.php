@@ -62,7 +62,7 @@ return [
             // Force UTC on every MySQL session so DDL `CURRENT_TIMESTAMP`
             // defaults (e.g. messages.created_at) match Laravel's UTC
             // app.timezone. Without this, MySQL's session TZ is `SYSTEM`
-            // (Damascus = UTC+3) and writes drift 3h ahead of Eloquent's
+            // (e.g. Europe/Istanbul = UTC+3) and writes drift 3h ahead of Eloquent's
             // Carbon::now() — breaking the unread comparison
             // `messages.created_at > seat_requests.*_last_read_at`.
             'timezone' => '+00:00',

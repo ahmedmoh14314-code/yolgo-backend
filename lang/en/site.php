@@ -100,12 +100,11 @@ return [
             'past_date' => 'July 12, 4:30 PM',
             'seats_left' => '3 seats available',
             'new_requests' => '2 new requests',
-            // Sample cities in the static UI mock-up. Replaced with Turkish
-            // provinces in the geography phase.
-            'city_a' => 'Damascus',
-            'city_b' => 'Aleppo',
-            'city_c' => 'Homs',
-            'city_d' => 'Latakia',
+            // Sample provinces in the static UI mock-up.
+            'city_a' => 'Istanbul',
+            'city_b' => 'Ankara',
+            'city_c' => 'Bursa',
+            'city_d' => 'Izmir',
         ],
         'trust' => [
             'eyebrow' => 'Built for trust',
@@ -115,8 +114,7 @@ return [
             'point_notifications' => 'Notifications when a request status changes',
             'point_reporting' => 'Tools to report problems and contact support',
             'privacy_link' => 'How we protect your data',
-            // Describes the current image file; replaced in the route-map phase.
-            'map_alt' => 'Map of Syria showing its main governorates',
+            'map_alt' => 'Map of Turkey with its 81 provinces',
         ],
         'closing' => [
             'eyebrow' => 'The road brings us together',

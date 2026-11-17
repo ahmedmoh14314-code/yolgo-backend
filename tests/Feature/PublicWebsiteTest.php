@@ -45,7 +45,7 @@ it('ships every static asset referenced by the public website', function (string
     'brand mark' => 'images/brand/mark.png',
     'hero image' => 'images/site/hero-car.jpg',
     'road image' => 'images/site/road-scene.jpg',
-    'map image' => 'images/site/syria-map.jpg',
+    'map image' => 'images/site/turkey-map.svg',
 ]);
 
 it('builds non-empty Vite files for every website entry point', function () {
@@ -136,6 +136,21 @@ it('keeps API validation responses in the JSON error envelope', function () {
     $this->postJson('/v1/auth/login', [])
         ->assertUnprocessable()
         ->assertJsonPath('error.code', 'validation_error');
+});
+
+it('presents Turkey on the landing page, not the inherited Syria content', function () {
+    $this->get('/')
+        ->assertOk()
+        ->assertSee('/images/site/turkey-map.svg', false)
+        ->assertSee('Istanbul')
+        ->assertDontSee('Syria')
+        ->assertDontSee('Damascus');
+
+    $this->withHeader('Accept-Language', 'tr')->get('/')
+        ->assertOk()
+        ->assertSee('İstanbul')
+        ->assertSee('81 iliyle Türkiye haritası')
+        ->assertDontSee('Suriye');
 });
 
 it('renders a branded HTML error page for unknown website routes', function () {

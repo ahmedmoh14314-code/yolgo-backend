@@ -64,7 +64,7 @@ function expiredTripWithRiders(): array
 }
 
 /**
- * A zombie in_progress trip (past the 24h window) with one accepted rider.
+ * A zombie in_progress trip (past the 36h window) with one accepted rider.
  *
  * @return array{driver: User, trip: Trip, accepted: User}
  */
@@ -74,7 +74,7 @@ function zombieTripWithRiders(): array
     $trip = Trip::factory()->create([
         'driver_id' => $driver->id,
         'status' => Trip::STATUS_IN_PROGRESS,
-        'departure_at' => Carbon::now()->subHours(25),
+        'departure_at' => Carbon::now()->subHours(37),
         'available_seats' => 5,
     ]);
 

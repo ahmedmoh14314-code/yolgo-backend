@@ -17,7 +17,7 @@ use Illuminate\Support\Facades\Config;
 |   (A) NEVER-STARTED EXPIRY
 |       published/full + departure_at < now-12h → status=expired, expired_at set
 |   (B) ZOMBIE AUTO-COMPLETE
-|       in_progress + departure_at < now-24h → status=completed, auto_completed_at set
+|       in_progress + departure_at < now-36h → status=completed, auto_completed_at set
 |
 | All tests freeze the clock via Carbon::setTestNow so cutoffs are exact,
 | and they assert on freshly-reloaded rows so the persisted state — not
@@ -25,7 +25,7 @@ use Illuminate\Support\Facades\Config;
 */
 
 beforeEach(function () {
-    // Lock the clock so "12h ago" / "24h ago" are exact thresholds, not
+    // Lock the clock so "12h ago" / "36h ago" are exact thresholds, not
     // wall-clock approximations that drift between create and command.
     Carbon::setTestNow('2026-05-15 12:00:00');
 });
@@ -87,9 +87,9 @@ it('expires a full trip past the 12h grace window', function () {
 // Rule (B) — zombie auto-complete
 // ──────────────────────────────────────────────────────────────────
 
-it('leaves an in_progress trip within the 24h zombie window alone', function () {
+it('leaves an in_progress trip within the 36h zombie window alone', function () {
     // Exactly 12h ago — past Rule (A) cutoff in_progress is exempt,
-    // and well inside Rule (B)'s 24h zombie window.
+    // and well inside Rule (B)'s 36h zombie window.
     $trip = makeTrip(Trip::STATUS_IN_PROGRESS, Carbon::now()->subHours(12));
 
     Artisan::call('trips:expire-stale');
@@ -100,8 +100,17 @@ it('leaves an in_progress trip within the 24h zombie window alone', function () 
         ->and($trip->auto_completed_at)->toBeNull();
 });
 
-it('auto-completes an in_progress trip past the 24h zombie window', function () {
-    $trip = makeTrip(Trip::STATUS_IN_PROGRESS, Carbon::now()->subHours(24)->subMinute());
+it('leaves a long cross-country trip (30h after departure) running', function () {
+    // Turkey: Edirne → Hakkari is ~21h of driving plus breaks.
+    $trip = makeTrip(Trip::STATUS_IN_PROGRESS, Carbon::now()->subHours(30));
+
+    Artisan::call('trips:expire-stale');
+
+    expect($trip->refresh()->status)->toBe(Trip::STATUS_IN_PROGRESS);
+});
+
+it('auto-completes an in_progress trip past the 36h zombie window', function () {
+    $trip = makeTrip(Trip::STATUS_IN_PROGRESS, Carbon::now()->subHours(36)->subMinute());
 
     Artisan::call('trips:expire-stale');
 
@@ -158,7 +167,7 @@ it('leaves an already-expired trip untouched (does not re-stamp expired_at)', fu
 
 it('is idempotent — second run does not re-stamp expired_at or auto_completed_at', function () {
     $stalePublished = makeTrip(Trip::STATUS_PUBLISHED, Carbon::now()->subHours(13));
-    $staleInProgress = makeTrip(Trip::STATUS_IN_PROGRESS, Carbon::now()->subHours(25));
+    $staleInProgress = makeTrip(Trip::STATUS_IN_PROGRESS, Carbon::now()->subHours(37));
 
     Artisan::call('trips:expire-stale');
     $stalePublished->refresh();
@@ -186,7 +195,7 @@ it('is idempotent — second run does not re-stamp expired_at or auto_completed_
 
 it('writes nothing when --dry-run is passed', function () {
     $stalePublished = makeTrip(Trip::STATUS_PUBLISHED, Carbon::now()->subHours(13));
-    $staleInProgress = makeTrip(Trip::STATUS_IN_PROGRESS, Carbon::now()->subHours(25));
+    $staleInProgress = makeTrip(Trip::STATUS_IN_PROGRESS, Carbon::now()->subHours(37));
 
     Artisan::call('trips:expire-stale', ['--dry-run' => true]);
 
@@ -206,7 +215,7 @@ it('writes nothing when trips.auto_expire_enabled is false', function () {
     Config::set('trips.auto_expire_enabled', false);
 
     $stalePublished = makeTrip(Trip::STATUS_PUBLISHED, Carbon::now()->subHours(13));
-    $staleInProgress = makeTrip(Trip::STATUS_IN_PROGRESS, Carbon::now()->subHours(25));
+    $staleInProgress = makeTrip(Trip::STATUS_IN_PROGRESS, Carbon::now()->subHours(37));
 
     Artisan::call('trips:expire-stale');
 

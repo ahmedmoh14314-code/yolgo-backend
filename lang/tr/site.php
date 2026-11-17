@@ -102,12 +102,11 @@ return [
             'past_date' => '12 Temmuz, 16:30',
             'seats_left' => '3 boş koltuk',
             'new_requests' => '2 yeni talep',
-            // Sample cities in the static UI mock-up (not Turkish provinces,
-            // so rendered with their usual Turkish exonyms).
-            'city_a' => 'Şam',
-            'city_b' => 'Halep',
-            'city_c' => 'Humus',
-            'city_d' => 'Lazkiye',
+            // Arayüz örneğindeki örnek iller.
+            'city_a' => 'İstanbul',
+            'city_b' => 'Ankara',
+            'city_c' => 'Bursa',
+            'city_d' => 'İzmir',
         ],
         'trust' => [
             'eyebrow' => 'Güven için tasarlandı',
@@ -117,7 +116,7 @@ return [
             'point_notifications' => 'Talep durumu değiştiğinde bildirimler',
             'point_reporting' => 'Sorun bildirme ve destekle iletişim araçları',
             'privacy_link' => 'Verilerinizi nasıl koruyoruz',
-            'map_alt' => 'Suriye\'nin başlıca muhafazalarını gösteren harita',
+            'map_alt' => '81 iliyle Türkiye haritası',
         ],
         'closing' => [
             'eyebrow' => 'Yol bizi bir araya getirir',
