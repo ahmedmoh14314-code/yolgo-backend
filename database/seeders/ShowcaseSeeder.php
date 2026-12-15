@@ -21,7 +21,7 @@ use Illuminate\Support\Facades\Hash;
  * outbound + return trips to realistic destinations (~330 trips).
  *
  *   - Prices scale with road distance (great-circle × 1.3), rounded to 25 ₺.
- *   - Departures fall on everyday slots (07:00 … 20:30) over the next 14 days.
+ *   - Departures fall on everyday slots (07:00 … 20:30, Turkish time) over the next 14 days.
  *   - Pick-up / drop-off areas use well-known districts and bus terminals.
  *   - Deterministic: the same driver always gets the same pattern.
  *
@@ -221,7 +221,7 @@ final class ShowcaseSeeder extends Seeder
             $backSlot = self::SLOTS[($i * 5 + $k + 2) % count(self::SLOTS)];
 
             foreach ([[$home, $destination, $day, $outSlot], [$destination, $home, $day + 1, $backSlot]] as $j => [$from, $to, $d, $slot]) {
-                $departure = Carbon::today()->addDays($d)->setTime($slot[0], $slot[1]);
+                $departure = self::departure($d, $slot[0], $slot[1]);
                 if ($departure->lessThan(now()->addHours(2))) {
                     $departure->addDay();
                 }
@@ -255,6 +255,13 @@ final class ShowcaseSeeder extends Seeder
         return $created;
     }
 
+    /** A Turkish wall-clock departure, $day days from today, in the app timezone. */
+    public static function departure(int $day, int $hour, int $minute = 0): Carbon
+    {
+        return Carbon::today('Europe/Istanbul')->addDays($day)->setTime($hour, $minute)
+            ->setTimezone(config('app.timezone'));
+    }
+
     /** Per-seat price in whole lira: ~1.5 ₺ per road km, rounded to 25, min 150. */
     public static function price(string $from, string $to): int
     {
@@ -275,7 +282,7 @@ final class ShowcaseSeeder extends Seeder
         return $areas[$n % count($areas)];
     }
 
-    private static function slug(string $name): string
+    public static function slug(string $name): string
     {
         return strtr(mb_strtolower($name), ['ç' => 'c', 'ğ' => 'g', 'ı' => 'i', 'i̇' => 'i', 'ö' => 'o', 'ş' => 's', 'ü' => 'u']);
     }
